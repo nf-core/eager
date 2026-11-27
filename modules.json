@@ -250,6 +250,11 @@
                         "git_sha": "ec833ac4c29db6005d18baccf3306f557c46b006",
                         "installed_by": ["modules"]
                     },
+                    "pmdshodh/filter": {
+                        "branch": "master",
+                        "git_sha": "515eb81e00c3b8ec5bb4cbe003319ad63131fc52",
+                        "installed_by": ["modules"]
+                    },
                     "pmdtools/filter": {
                         "branch": "master",
                         "git_sha": "3f5420aa22e00bd030a2556dfdffc9e164ec0ec5",
