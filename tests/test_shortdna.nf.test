@@ -97,7 +97,8 @@ nextflow_pipeline {
             def stable_name_genotyping          = getAllFilesFromDir("$outputDir/genotyping"        , includeDir: false         , ignore: null                   , ignoreFile: null                 , include: ['**/*.glf.gz'] )
 
             // Metagenomics
-            def unstable_patterns_meta = [ // contain the creation date
+            def unstable_patterns_meta = [ // contain the creation date, or are not reproducibly compressed (fastq.gz)
+                '**/*.fastq.gz',
                 '**/*.{biom,log,megan,rma6}',
                 '**/*table.tsv',
                 '**/log.txt'
@@ -133,8 +134,10 @@ nextflow_pipeline {
                 { assert snapshot( stable_content_metagenomics       , stable_name_metagenomics*.name     ).match("metagenomics") },
                 { assert snapshot( stable_name_multiqc*.name         ).match("multiqc") },
 
-                // Versions
-                { assert new File("$outputDir/pipeline_info/nf_core_eager_software_mqc_versions.yml").exists() },
+                { assert snapshot(
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_eager_software_mqc_versions.yml"),
+                ).match() },
 
             )
         }
