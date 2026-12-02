@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Added`
 
 - [#1006](https://github.com/nf-core/eager/issues/1006) Added feature to shard fastqs before mapping, allowing more flexibility in parallelisation of mapping.
-- [#1233](https://github.com/nf-core/eager/pull/1233) Added pmdshodh as an alternative to PMDtools for PMD filtering (`--damage_manipulation_filtering_tool pmdshodh`). By default it gives the same results as PMDtools (`--damage_manipulation_pmdshodh_pmdtools_compat`).
+- [#1233](https://github.com/nf-core/eager/pull/1233) Added pmdshodh as an alternative to PMDtools for PMD filtering (`--damage_manipulation_filtering_tool pmdshodh`). Experimental. By default it gives the same results as PMDtools; `--damage_manipulation_pmdshodh_native_scoring` switches to its native scoring.
 
 ### `Fixed`
 

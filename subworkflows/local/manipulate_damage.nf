@@ -110,12 +110,6 @@ workflow MANIPULATE_DAMAGE {
                         [ meta, fasta ]
                     }
 
-        ch_pmd_fastas = ch_masking_output.mix( ch_already_masked, ch_no_masking )
-                    .map {
-                        // Prepend a new meta that contains the meta.id value as the new_meta.reference attribute
-                        addNewMetaFromAttributes( it, "id" , "reference" , false )
-                    }
-
         if ( params.damage_manipulation_filtering_tool == 'pmdshodh' ) {
             // pmdshodh reads reference bases through the FASTA index, so each masked FASTA needs its own matching .fai
             ch_masked_fastas = ch_masking_output.mix( ch_already_masked )
@@ -144,6 +138,12 @@ workflow MANIPULATE_DAMAGE {
             PMDSHODH_FILTER( ch_pmdshodh_input.bam, params.damage_manipulation_pmdtools_threshold, ch_pmdshodh_input.reference )
             ch_pmd_filtered_unindexed = PMDSHODH_FILTER.out.bam
         } else {
+            ch_pmd_fastas = ch_masking_output.mix( ch_already_masked, ch_no_masking )
+                        .map {
+                            // Prepend a new meta that contains the meta.id value as the new_meta.reference attribute
+                            addNewMetaFromAttributes( it, "id" , "reference" , false )
+                        }
+
             ch_pmdtools_input = ch_bam_bai
                         .map { addNewMetaFromAttributes( it, "reference" , "reference" , false ) }
                         .combine( ch_pmd_fastas, by: 0 ) // [ [combine_meta], [meta], bam, bai, [ref_meta] fasta ]

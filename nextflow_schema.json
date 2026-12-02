@@ -1053,17 +1053,16 @@
                 "damage_manipulation_filtering_tool": {
                     "type": "string",
                     "default": "pmdtools",
-                    "description": "Specify which tool to use for PMD filtering.",
-                    "help_text": "Specify which tool to use for PMD-score based read filtering. `pmdtools` (default) runs `samtools calmd` and PMDtools. `pmdshodh` scores the reads directly against the reference FASTA, without `samtools calmd`.\n\nFor pmdshodh, the library type (`--library ds|ss`) and damage treatment (`--treatment none|half|full`) are set from the `strandedness` and `damage_treatment` columns of the input sheet, as for PMDtools. See `--damage_manipulation_pmdshodh_pmdtools_compat` to choose between PMDtools-identical results and pmdshodh's default scoring.",
+                    "description": "Specify which tool to use for PMD filtering. pmdshodh is experimental.",
+                    "help_text": "Specify which tool to use for PMD-score based read filtering. `pmdtools` (default) runs `samtools calmd` and PMDtools. `pmdshodh` scores the reads directly against the reference FASTA, without `samtools calmd`. pmdshodh is experimental: it is new and still in alpha.\n\nFor pmdshodh, the library type (`--library ds|ss`) and damage treatment (`--treatment none|half|full`) are set from the `strandedness` and `damage_treatment` columns of the input sheet, as for PMDtools. By default pmdshodh keeps the same reads as PMDtools; see `--damage_manipulation_pmdshodh_native_scoring` for its native scoring.",
                     "enum": ["pmdtools", "pmdshodh"],
                     "fa_icon": "fas fa-hammer"
                 },
-                "damage_manipulation_pmdshodh_pmdtools_compat": {
+                "damage_manipulation_pmdshodh_native_scoring": {
                     "type": "boolean",
-                    "default": true,
-                    "description": "Specify whether pmdshodh should give results identical to PMDtools.",
-                    "help_text": "When true (default), pmdshodh runs in its PMDtools compatibility mode and keeps the same reads as PMDtools. Set to false to use pmdshodh's default mode, which fixes known PMDtools scoring bugs, so the kept reads can differ from PMDtools. Only used when `--damage_manipulation_filtering_tool pmdshodh`.\n\n> Modifies pmdshodh parameter: `--pmdtools-compat`",
-                    "fa_icon": "fas fa-equals"
+                    "description": "Specify to use pmdshodh's native scoring instead of PMDtools-identical scoring (experimental).",
+                    "help_text": "By default, pmdshodh runs in its PMDtools compatibility mode and keeps the same reads as PMDtools. With this option, pmdshodh uses its native scoring, which fixes known PMDtools scoring bugs. Only used when `--damage_manipulation_filtering_tool pmdshodh`.\n\nDouble-stranded libraries keep nearly the same reads. Single-stranded libraries keep far fewer reads at the same threshold: native scoring counts each C site once, so their scores are on about half of PMDtools' scale. In pmdshodh's tests on two single-stranded libraries, native scoring kept 11-28% fewer reads at threshold 3 and 47-88% fewer at threshold 5 without UDG treatment, and over 90% fewer at threshold 5 with half or full UDG treatment. A PMDtools threshold of 3 corresponds to about 1.6 with native scoring.\n\n> Modifies pmdshodh parameter: `--pmdtools-compat` (left out when this option is set)",
+                    "fa_icon": "fas fa-flask"
                 },
                 "damage_manipulation_pmdtools_threshold": {
                     "type": "integer",

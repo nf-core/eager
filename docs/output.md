@@ -593,10 +593,12 @@ Be advised that this process introduces reference bias in the resulting rescaled
 <summary>Output files</summary>
 
 - `damage_manipulation/<pmdtools|pmdshodh>/`
-  - `*_pmdfiltered.bam`: Reads aligned to a reference genome that pass the post-mortem-damage threshold, in BAM format.
-  - `*_pmdfiltered.bam.{bai,csi}`: Index file corresponding to the BAM file.
-  - `*_pmdfiltered.flagstat`: Statistics of aligned reads after from SAMtools `flagstat`, after filtering for post-mortem damage.
-  - `*_pmdfiltered.pmdshodh.json`: pmdshodh only. Run summary with read counts, reads skipped by reason, PMD score and read length histograms, and damage tables by read position.
+  - `data/`
+    - `*_pmdfiltered.bam`: Reads aligned to a reference genome that pass the post-mortem-damage threshold, in BAM format.
+    - `*_pmdfiltered.bam.{bai,csi}`: Index file corresponding to the BAM file.
+  - `stats/`
+    - `*_pmdfiltered.flagstat`: Statistics of aligned reads after from SAMtools `flagstat`, after filtering for post-mortem damage.
+    - `*_pmdfiltered.pmdshodh.json`: pmdshodh only. Run summary with read counts, reads skipped by reason, PMD score and read length histograms, and damage tables by read position.
 
 </details>
 
@@ -604,7 +606,7 @@ Be advised that this process introduces reference bias in the resulting rescaled
 By filtering a BAM file for damaged reads in this way, it is possible to ameliorate the effects of present-day contamination, and isolate sequences of likely ancient origin to be used downstream.
 By default, all positions are assessed for damage, but it is possible to provide a FASTA file masked for specific references (`--damage_manipulation_pmdtools_masked_reference`) or a BED file to mask the reference FASTA within nf-core/eager (`--damage_manipulation_pmdtools_reference_mask`). This can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.
 
-PMDtools is used by default. With `--damage_manipulation_filtering_tool pmdshodh`, filtering is instead done by [pmdshodh](https://github.com/dpatel511/pmdshodh), which computes the same PMD score directly from the BAM file and the reference FASTA, without `samtools calmd`. The PMD score threshold (`--damage_manipulation_pmdtools_threshold`) and the reference masking options above apply to both tools. With `--damage_manipulation_pmdshodh_pmdtools_compat` (default: true), pmdshodh keeps the same reads as PMDtools; set it to false to use pmdshodh's default scoring, which fixes known PMDtools bugs. pmdshodh also writes a JSON run summary (not yet shown in MultiQC).
+PMDtools is used by default. With `--damage_manipulation_filtering_tool pmdshodh`, filtering is instead done by [pmdshodh](https://github.com/dpatel511/pmdshodh), which computes the same PMD score directly from the BAM file and the reference FASTA, without `samtools calmd`. pmdshodh is experimental: it is new and still in alpha. The PMD score threshold (`--damage_manipulation_pmdtools_threshold`) and the reference masking options above apply to both tools. By default, pmdshodh keeps the same reads as PMDtools. With `--damage_manipulation_pmdshodh_native_scoring`, it uses its own scoring, which fixes known PMDtools bugs: double-stranded libraries keep nearly the same reads, but single-stranded libraries keep far fewer reads at the same threshold, because their scores are on about half of PMDtools' scale (see the parameter help). pmdshodh also writes a JSON run summary (not yet shown in MultiQC).
 
 ### Base Trimming
 
