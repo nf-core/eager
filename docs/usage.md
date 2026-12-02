@@ -98,8 +98,8 @@ Only the `reference_name`, and `fasta` columns are mandatory, whereas all other 
 | pileupcaller_bedfile        | No       | Optional path to BED file with SNP capture positions for genotyping with pileupCaller                                      |
 | pileupcaller_snpfile        | No       | Optional path to EIGENSTRAT SNP panel file for genotyping with pileupCaller                                                |
 | hapmap_file                 | No       | Optional path to HapMap files for contamination estimation with ANGSD                                                      |
-| pmdtools_masked_fasta       | No       | Optional path to masked FASTA files for PMDtools                                                                           |
-| pmdtools_bed_for_masking    | No       | Optional path to SNP capture BED file to mask the reference for PMDtools                                                   |
+| pmdtools_masked_fasta       | No       | Optional path to masked FASTA files for PMDtools or pmdshodh                                                               |
+| pmdtools_bed_for_masking    | No       | Optional path to SNP capture BED file to mask the reference for PMDtools or pmdshodh                                       |
 | sexdeterrmine_snp_bed       | No       | Optional path to SNP capture bed files for genetic sex estimation with SexDetERRmine                                       |
 | bedtools_feature_file       | No       | Optional path to feature file for coverage calculation with bedtools                                                       |
 | genotyping_reference_ploidy | No       | Optional integer to specify organism ploidy for genotyping with GATK or FreeBayes                                          |

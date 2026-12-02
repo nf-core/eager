@@ -94,6 +94,10 @@
 
   > Skoglund P., Northoff B.H.,Shunkov M.V., Derevianko A., Pääbo S., Krause J., Jakobsson M. (2014) Separating ancient DNA from modern contamination in a Siberian Neandertal, Proceedings of the National Academy of Sciences USA doi: [10.1073/pnas.1318934111](https://doi.org/10.1073/pnas.1318934111)
 
+- [pmdshodh](https://github.com/dpatel511/pmdshodh)
+
+  > pmdshodh has no publication of its own; cite the repository (https://github.com/dpatel511/pmdshodh) with the version used, together with the PMD score's original description: Skoglund et al. (2014), doi: [10.1073/pnas.1318934111](https://doi.org/10.1073/pnas.1318934111)
+
 - [BamUtils](https://doi.org/10.1101/gr.176552.114)
 
   > Jun, G., Wing, M. K., Abecasis, G. R., & Kang, H. M. (2015). An efficient and scalable analysis framework for variant extraction and refinement from population-scale DNA sequence data. Genome Research, 25(6), 918–925. doi: [10.1101/gr.176552.114](https://doi.org/10.1101/gr.176552.114)

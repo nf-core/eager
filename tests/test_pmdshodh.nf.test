@@ -1,0 +1,45 @@
+nextflow_pipeline {
+
+    name "Test pipeline: NFCORE_EAGER"
+    script "main.nf"
+    tag "pipeline"
+    tag "nfcore_eager"
+    tag "test_pmdshodh"
+    profile "test_pmdshodh"
+
+    test("Test `test_pmdshodh` profile:") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+
+            // Generate with: nf-test test --tag test_pmdshodh --profile +docker --update-snapshot
+            // Test with:     nf-test test --tag test_pmdshodh --profile +docker
+            // This profile checks PMD filtering with pmdshodh, with the reference masked by a BED file
+            // (BEDTOOLS_MASKFASTA, SAMTOOLS_FAIDX_PMD, PMDSHODH_FILTER). Other sections are covered by the other profiles.
+            // NOTE: BAMs and BAIs are only stable in name, because the order of reads that share a start position is not stable.
+            //       The pmdshodh JSON records the tool version and command line, so it is also only checked by name.
+
+            // Check that no files are missing/added
+            def stable_name_all                     = getAllFilesFromDir("$outputDir/"                    , includeDir: false , ignore: ['pipeline_info/*'] , ignoreFile: null , include: ['*', '**/*'] )
+
+            // Damage manipulation
+            def stable_content_damage_manipulation  = getAllFilesFromDir("$outputDir/damage_manipulation" , includeDir: false , ignore: null                , ignoreFile: null , include: ['**/*.flagstat'] )
+            def stable_name_damage_manipulation     = getAllFilesFromDir("$outputDir/damage_manipulation" , includeDir: false , ignore: null                , ignoreFile: null , include: ['**/*.{bam,bai,json}'] )
+
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot( stable_name_all*.name ).match("all_files") },
+                { assert snapshot( stable_content_damage_manipulation , stable_name_damage_manipulation*.name ).match("damage_manipulation") },
+                { assert snapshot(
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_eager_software_mqc_versions.yml"),
+                ).match() },
+            )
+        }
+    }
+}

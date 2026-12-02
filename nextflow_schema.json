@@ -1046,22 +1046,36 @@
                 },
                 "run_pmd_filtering": {
                     "type": "boolean",
-                    "description": "Specify to turn on PMDtools filtering.",
-                    "help_text": "Specify to run PMDtools for damage-based read filtering in sequencing libraries.",
+                    "description": "Specify to turn on PMD filtering.",
+                    "help_text": "Specify to run damage-based read filtering by post-mortem damage (PMD) score in sequencing libraries. The tool used is set with `--damage_manipulation_filtering_tool`.",
                     "fa_icon": "fas fa-power-off"
+                },
+                "damage_manipulation_filtering_tool": {
+                    "type": "string",
+                    "default": "pmdtools",
+                    "description": "Specify which tool to use for PMD filtering. pmdshodh is experimental.",
+                    "help_text": "Specify which tool to use for PMD-score based read filtering. `pmdtools` (default) runs `samtools calmd` and PMDtools. `pmdshodh` scores the reads directly against the reference FASTA, without `samtools calmd`. pmdshodh is experimental: it is new and still in alpha.\n\nFor pmdshodh, the library type (`--library ds|ss`) and damage treatment (`--treatment none|half|full`) are set from the `strandedness` and `damage_treatment` columns of the input sheet, as for PMDtools. By default pmdshodh keeps the same reads as PMDtools; see `--damage_manipulation_pmdshodh_native_scoring` for its native scoring.",
+                    "enum": ["pmdtools", "pmdshodh"],
+                    "fa_icon": "fas fa-hammer"
+                },
+                "damage_manipulation_pmdshodh_native_scoring": {
+                    "type": "boolean",
+                    "description": "Specify to use pmdshodh's native scoring instead of PMDtools-identical scoring (experimental).",
+                    "help_text": "By default, pmdshodh runs in its PMDtools compatibility mode and keeps the same reads as PMDtools. With this option, pmdshodh uses its native scoring, which fixes known PMDtools scoring bugs. Only used when `--damage_manipulation_filtering_tool pmdshodh`.\n\nDouble-stranded libraries keep nearly the same reads. Single-stranded libraries keep far fewer reads at the same threshold: native scoring counts each C site once, so their scores are on about half of PMDtools' scale. In pmdshodh's tests on two single-stranded libraries, native scoring kept 11-28% fewer reads at threshold 3 and 47-88% fewer at threshold 5 without UDG treatment, and over 90% fewer at threshold 5 with half or full UDG treatment. A PMDtools threshold of 3 corresponds to about 1.6 with native scoring.\n\n> Modifies pmdshodh parameter: `--pmdtools-compat` (left out when this option is set)",
+                    "fa_icon": "fas fa-flask"
                 },
                 "damage_manipulation_pmdtools_threshold": {
                     "type": "integer",
                     "default": 3,
                     "fa_icon": "far fa-chart-bar",
-                    "description": "Specify PMD score threshold for PMDtools.",
-                    "help_text": "Specify the PMDScore threshold to use when filtering BAM files for DNA damage. Only reads which surpass this damage score are considered for downstream analysis.\n\n> Modifies PMDtools parameter: `--threshold`"
+                    "description": "Specify PMD score threshold for PMD filtering.",
+                    "help_text": "Specify the PMDScore threshold to use when filtering BAM files for DNA damage. Only reads which surpass this damage score are considered for downstream analysis. Used by both PMDtools and pmdshodh.\n\n> Modifies PMDtools and pmdshodh parameter: `--threshold`"
                 },
                 "damage_manipulation_pmdtools_masked_reference": {
                     "type": "string",
                     "fa_icon": "fas fa-mask",
                     "help_text": "Specify a FASTA file to use as reference for `samtools calmd` prior to PMD filtering.\nSetting the SNPs that are part of the used capture set as `N` can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.",
-                    "description": "Specify a masked FASTA file with positions to be used with PMDtools.",
+                    "description": "Specify a masked FASTA file with positions to be used with PMDtools or pmdshodh.",
                     "pattern": "^\\S+\\.fa?(\\sta)$",
                     "format": "file-path"
                 },
@@ -1069,7 +1083,7 @@
                     "type": "string",
                     "fa_icon": "fas fa-mask",
                     "help_text": "Specify a BED file to activate masking of the reference FASTA at the contained sites prior to running PMDtools. Positions that are in the provided BED file will be replaced by Ns in the reference genome.\nThis can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a transition SNP to be counted as damage. Masking of the reference is done using `bedtools maskfasta`.",
-                    "description": "Specify a BED file to be used to mask the reference FASTA prior to running PMDtools.",
+                    "description": "Specify a BED file to be used to mask the reference FASTA prior to running PMDtools or pmdshodh.",
                     "pattern": "^\\S+\\.bed?(\\.gz)$",
                     "format": "file-path"
                 },
