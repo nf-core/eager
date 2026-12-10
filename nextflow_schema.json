@@ -1070,7 +1070,7 @@
                     "fa_icon": "fas fa-mask",
                     "help_text": "Specify a BED file to activate masking of the reference FASTA at the contained sites prior to running PMDtools. Positions that are in the provided BED file will be replaced by Ns in the reference genome.\nThis can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a transition SNP to be counted as damage. Masking of the reference is done using `bedtools maskfasta`.",
                     "description": "Specify a BED file to be used to mask the reference FASTA prior to running PMDtools.",
-                    "pattern": "^\\S+\\.bed?(\\.gz)$",
+                    "pattern": "^\\S+\\.bed(\\.gz)?$",
                     "format": "file-path"
                 },
                 "run_trim_bam": {
