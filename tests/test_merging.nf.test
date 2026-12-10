@@ -35,7 +35,8 @@ nextflow_pipeline {
             // expected number AND to the number of tasks that publish them.
             //
             // Only file names of the BAM directories are in the snapshot. MultiQC files, software versions and md5sums
-            // are covered by the other tests, and are left out here on purpose.
+            // are covered by the other tests, and are left out here on purpose. For this reason the file is exempt from
+            // the `nf_test_content` check of `nf-core pipelines lint` (see .nf-core.yml).
 
             // Generate with: nf-test test --profile +docker --tag test_merging --update-snapshot
             // Test with:     nf-test test --profile +docker --tag test_merging
