@@ -65,7 +65,7 @@ workflow METAGENOMICS_POSTPROCESSING {
         MEGAN_RMA2INFO( ch_rma2info_input, true )
         ch_postprocessing_input = MEGAN_RMA2INFO.out.txt
 
-        ch_versions      = ch_versions.mix( MALTEXTRACT.out.versions.first(), AMPS.out.versions.first() )
+        ch_versions      = ch_versions.mix( MALTEXTRACT.out.versions.first(), AMPS.out.versions.first(), MEGAN_RMA2INFO.out.versions.first() )
         ch_multiqc_files = ch_multiqc_files.mix( AMPS.out.json )
     }
 
