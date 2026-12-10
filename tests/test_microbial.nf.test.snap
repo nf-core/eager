@@ -716,6 +716,13 @@
                 "BWA_INDEX_CIRCULARISED": {
                     "bwa": "0.7.19-r1273"
                 },
+                "BWA_SAMSE": {
+                    "bwa": "0.7.17-r1188",
+                    "samtools": 1.18
+                },
+                "CIRCULARMAPPER_CIRCULARGENERATOR": {
+                    "circulargenerator": "v1.0"
+                },
                 "CIRCULARMAPPER_REALIGNSAMFILE": {
                     "CircularMapper": "1.93.5"
                 },
@@ -745,6 +752,12 @@
                     "freebayes": "1.3.6"
                 },
                 "GUNZIP_FASTA": {
+                    "gunzip": 1.1
+                },
+                "GUNZIP_PMDBED": {
+                    "gunzip": 1.1
+                },
+                "GUNZIP_SNPBED": {
                     "gunzip": 1.1
                 },
                 "HOST_REMOVAL": {
@@ -782,10 +795,19 @@
                 "SAMTOOLS_FLAGSTAT_FILTERED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_INDEX": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_INDEX_DEDUPPED": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES": {
                     "samtools": 1.18
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
@@ -803,6 +825,9 @@
                 "SAMTOOLS_SORT_DEDUPPED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_SORT_MERGED_LANES": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
@@ -811,6 +836,12 @@
                 },
                 "SAMTOOLS_VIEW_GENOME": {
                     "samtools": 1.17
+                },
+                "TAXPASTA_MERGE": {
+                    "taxpasta": "0.6.1"
+                },
+                "UNTAR_METAGENOMICS": {
+                    "untar": 1.3
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"

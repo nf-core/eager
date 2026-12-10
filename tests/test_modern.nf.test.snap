@@ -244,6 +244,9 @@
                 "SAMTOOLS_FLAGSTAT_DEDUPPED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
@@ -256,6 +259,9 @@
                 "SAMTOOLS_INDEX_DEDUPPED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
@@ -266,6 +272,9 @@
                     "samtools": 1.18
                 },
                 "SAMTOOLS_SORT_DEDUPPED": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
                     "samtools": 1.18
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {

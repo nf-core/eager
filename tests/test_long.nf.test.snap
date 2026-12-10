@@ -276,6 +276,14 @@
                 "BWA_INDEX": {
                     "bwa": "0.7.19-r1273"
                 },
+                "BWA_SAMPE": {
+                    "bwa": "0.7.17-r1188",
+                    "samtools": 1.18
+                },
+                "BWA_SAMSE": {
+                    "bwa": "0.7.17-r1188",
+                    "samtools": 1.18
+                },
                 "ENDORSPY": {
                     "endorspy": 1.3
                 },
@@ -294,7 +302,16 @@
                 "SAMTOOLS_FAIDX": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_INDEX": {
                     "samtools": 1.18
                 },
                 "SAMTOOLS_INDEX_BAM_INPUT": {
@@ -303,10 +320,22 @@
                 "SAMTOOLS_INDEX_DAMAGE_RESCALED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_INDEX_MERGED_LANES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
                 "SAMTOOLS_MERGE_LIBRARIES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_SORT_MERGED_LANES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
                     "samtools": 1.18
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
