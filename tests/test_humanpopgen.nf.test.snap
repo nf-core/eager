@@ -387,6 +387,9 @@
                 "CALCULATE_MAPDAMAGE2": {
                     "mapdamage2": "2.2.1"
                 },
+                "CAT_FASTQ_CONVERTED_BAM": {
+                    "cat": 8.3
+                },
                 "COLLECT_GENOTYPES": {
                     "collect_genotypes.py": "1.0.0"
                 },
@@ -412,6 +415,13 @@
                 "GUNZIP_FASTA": {
                     "gunzip": 1.1
                 },
+                "GUNZIP_SNPBED": {
+                    "gunzip": 1.1
+                },
+                "KRAKEN2_KRAKEN2": {
+                    "kraken2": "2.1.2",
+                    "pigz": 2.6
+                },
                 "MTNUCRATIO": {
                     "mtnucratio": "0.7 Please provide the (coordinate) sorted input SAM File, as well as the MT identifier. No further parameters are necessary! Make sure that your input file has an appropriate SAM/BAM file header, or the SAMRecords will be set to '*'!"
                 },
@@ -433,6 +443,9 @@
                 "QUALIMAP_BAMQC_WITHBED": {
                     "qualimap": 2.3
                 },
+                "SAMTOOLS_CONVERT_BAM_INPUT": {
+                    "samtools": "1.19.2"
+                },
                 "SAMTOOLS_DEPTH_SEXDETERRMINE": {
                     "samtools": 1.17
                 },
@@ -451,6 +464,9 @@
                 "SAMTOOLS_FLAGSTAT_FILTERED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
@@ -464,6 +480,9 @@
                     "samtools": 1.18
                 },
                 "SAMTOOLS_INDEX_DEDUPPED": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES": {
                     "samtools": 1.18
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
@@ -484,6 +503,9 @@
                 "SAMTOOLS_SORT_DEDUPPED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_SORT_MERGED_LANES": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
@@ -498,6 +520,12 @@
                 },
                 "SEXDETERRMINE": {
                     "sexdeterrmine": "1.1.2"
+                },
+                "TAXPASTA_MERGE": {
+                    "taxpasta": "0.6.1"
+                },
+                "UNTAR_METAGENOMICS": {
+                    "untar": 1.3
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"

@@ -78,7 +78,7 @@ workflow REFERENCE_INDEXING {
                     }
     GUNZIP_PMDFASTA( ch_pmd_masked_fasta_gunzip.forgunzip )
     ch_pmd_masked_fasta = ch_pmd_masked_fasta_gunzip.skip.mix( GUNZIP_PMDFASTA.out.gunzip ).mix( ch_pmd_masked_fasta.skip )
-    ch_version = ch_versions.mix( GUNZIP_PMDFASTA.out.versions.first() )
+    ch_versions = ch_versions.mix( GUNZIP_PMDFASTA.out.versions.first() )
 
     ch_pmd_bed_for_masking = ch_pmd_bed_for_masking
                     .branch {
@@ -94,7 +94,7 @@ workflow REFERENCE_INDEXING {
                     }
     GUNZIP_PMDBED( ch_pmd_bed_for_masking_gunzip.forgunzip )
     ch_pmd_bed_for_masking = ch_pmd_bed_for_masking_gunzip.skip.mix( GUNZIP_PMDBED.out.gunzip ).mix( ch_pmd_bed_for_masking.skip )
-    ch_version = ch_versions.mix( GUNZIP_PMDBED.out.versions.first() )
+    ch_versions = ch_versions.mix( GUNZIP_PMDBED.out.versions.first() )
 
     ch_pmd_masking = ch_pmd_masked_fasta
                     .combine( by: 0, ch_pmd_bed_for_masking )
@@ -113,7 +113,7 @@ workflow REFERENCE_INDEXING {
                     }
     GUNZIP_SNPBED( ch_capture_bed_gunzip.forgunzip )
     ch_capture_bed = GUNZIP_SNPBED.out.gunzip.mix( ch_capture_bed_gunzip.skip ).mix( ch_capture_bed.skip )
-    ch_version = ch_versions.mix( GUNZIP_SNPBED.out.versions.first() )
+    ch_versions = ch_versions.mix( GUNZIP_SNPBED.out.versions.first() )
 
     ch_pileupcaller_bed_snp = ch_pileupcaller_bed_snp
                     .filter { it[1] != "" || it[2] != "" } // They go together or not at all.
@@ -143,7 +143,7 @@ workflow REFERENCE_INDEXING {
 
         // This ELONGATE_REFERENCE subworkflow also checks if the provided reference is gzipped, and unzips it if necessary.
         ELONGATE_REFERENCE( ch_reference_for_mapping, ch_reference_to_elongate )
-        ch_version = ch_versions.mix( ELONGATE_REFERENCE.out.versions )
+        ch_versions = ch_versions.mix( ELONGATE_REFERENCE.out.versions )
         ch_elongated_indexed_reference = ELONGATE_REFERENCE.out.circular_reference
         ch_elongated_chr_list = ELONGATE_REFERENCE.out.elongated_chr_list
 

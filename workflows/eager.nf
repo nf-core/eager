@@ -112,6 +112,7 @@ workflow EAGER {
     if (params.convert_inputbam) {
         // Convert input BAMs back to FastQ with non-interleaved output.
         SAMTOOLS_CONVERT_BAM_INPUT(ch_samplesheet_bams, [[], []], false)
+        ch_versions = ch_versions.mix(SAMTOOLS_CONVERT_BAM_INPUT.out.versions.first())
 
         // if BAM is single-end, pull R1 output as well as 'other' output and merge (in case collapsed reads have their R1 and R2 flags both set to 0 or 1)
         ch_single_end_reads = SAMTOOLS_CONVERT_BAM_INPUT.out.fastq
@@ -125,6 +126,7 @@ workflow EAGER {
 
         // Put all the converted FASTQs with single-end reads back together again
         CAT_FASTQ_CONVERTED_BAM(ch_single_end_reads)
+        ch_versions = ch_versions.mix(CAT_FASTQ_CONVERTED_BAM.out.versions.first())
 
         //if BAM is paired-end, pull R1 and R2 outputs, discarding 'other' output and singletons
         ch_paired_end_reads = SAMTOOLS_CONVERT_BAM_INPUT.out.fastq.filter { meta, reads ->
@@ -206,6 +208,7 @@ workflow EAGER {
         MERGE_LANES_INPUTBAM(ch_samplesheet_bams)
         ch_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.bam.join(MERGE_LANES_INPUTBAM.out.bai)
         ch_flagstat_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.flagstat
+        ch_versions = ch_versions.mix(MERGE_LANES_INPUTBAM.out.versions)
 
     } else {
         ch_bams_from_input_lanemerged           = channel.empty()
@@ -358,7 +361,7 @@ workflow EAGER {
         }
 
         METAGENOMICS(ch_bamfiltered_for_metagenomics, ch_database, ch_tax_list, ch_ncbi_dir)
-        ch_versions = ch_versions.mix(METAGENOMICS.out.versions.first())
+        ch_versions = ch_versions.mix(METAGENOMICS.out.versions)
         ch_multiqc_files = ch_multiqc_files.mix(METAGENOMICS.out.ch_multiqc_files)
     }
 
@@ -580,6 +583,7 @@ workflow EAGER {
             REFERENCE_INDEXING.out.mva,
             REFERENCE_INDEXING.out.reference,
         )
+        ch_versions = ch_versions.mix(CONSENSUS_SEQUENCE.out.versions)
     }
 
 

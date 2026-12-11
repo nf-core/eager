@@ -36,6 +36,7 @@ workflow METAGENOMICS_PROFILING {
     ch_untar_input = ch_database.untar.map{ [[], it] }
 
     UNTAR_METAGENOMICS( ch_untar_input )
+    ch_versions = ch_versions.mix( UNTAR_METAGENOMICS.out.versions.first() )
     ch_untar_output = UNTAR_METAGENOMICS.out.untar.map{ it[1] }
 
     // back to the original database channel...
@@ -118,7 +119,7 @@ workflow METAGENOMICS_PROFILING {
 
         CAT_CAT_MALT ( ch_log_for_cat )
 
-        ch_versions             = MALT_RUN.out.versions.first()
+        ch_versions             = ch_versions.mix( MALT_RUN.out.versions.first(), CAT_CAT_MALT.out.versions )
         ch_multiqc_files        = MALT_RUN.out.log
         ch_postprocessing_input = MALT_RUN.out.rma6
     }
@@ -133,7 +134,7 @@ workflow METAGENOMICS_PROFILING {
             }
 
         METAPHLAN_METAPHLAN ( ch_metaphlan_input.reads , ch_metaphlan_input.database )
-        ch_versions             = METAPHLAN_METAPHLAN.out.versions.first()
+        ch_versions             = ch_versions.mix( METAPHLAN_METAPHLAN.out.versions.first() )
         ch_postprocessing_input = METAPHLAN_METAPHLAN.out.profile
 
     }
@@ -174,7 +175,7 @@ workflow METAGENOMICS_PROFILING {
             params.metagenomics_kraken2_savereadclassifications
         )
 
-        ch_versions             = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.versions
+        ch_versions             = ch_versions.mix( KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.versions )
         ch_multiqc_files        = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.report
         ch_postprocessing_input = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.report
 
@@ -199,7 +200,7 @@ workflow METAGENOMICS_PROFILING {
         )
 
         ch_multiqc_files        = KRAKEN2_KRAKEN2.out.report
-        ch_versions             = KRAKEN2_KRAKEN2.out.versions.first()
+        ch_versions             = ch_versions.mix( KRAKEN2_KRAKEN2.out.versions.first() )
         ch_postprocessing_input = KRAKEN2_KRAKEN2.out.report
     }
 

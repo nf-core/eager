@@ -25,7 +25,7 @@ workflow MERGE_LANES_INPUTBAM {
                                 }
 
     SAMTOOLS_MERGE_LANES_BAMINPUT ( ch_input_for_lane_merge.merge, [[], []], [[], []] )
-    ch_versions.mix( SAMTOOLS_MERGE_LANES_BAMINPUT.out.versions )
+    ch_versions = ch_versions.mix( SAMTOOLS_MERGE_LANES_BAMINPUT.out.versions )
 
     // Then mix back merged and single lane libraries for everything downstream
     ch_mergedlanes_for_sorting = ch_input_for_lane_merge.skip
@@ -33,16 +33,16 @@ workflow MERGE_LANES_INPUTBAM {
 
     SAMTOOLS_SORT_MERGED_LANES_BAMINPUT ( ch_mergedlanes_for_sorting )
     ch_mapped_bam = SAMTOOLS_SORT_MERGED_LANES_BAMINPUT.out.bam
-    ch_versions.mix( SAMTOOLS_SORT_MERGED_LANES_BAMINPUT.out.versions )
+    ch_versions = ch_versions.mix( SAMTOOLS_SORT_MERGED_LANES_BAMINPUT.out.versions )
 
     SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT( ch_mapped_bam )
     ch_mapped_bai =  params.fasta_largeref ? SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT.out.csi : SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT.out.bai
-    ch_versions.mix( SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT.out.versions )
+    ch_versions = ch_versions.mix( SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT.out.versions )
 
     ch_input_for_flagstat = ch_mapped_bam.join( ch_mapped_bai, failOnMismatch: true )
 
     SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT( ch_input_for_flagstat )
-    ch_versions.mix(SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT.out.versions.first() )
+    ch_versions = ch_versions.mix(SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT.out.versions.first() )
     ch_multiqc_files = ch_multiqc_files.mix(SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT.out.flagstat )
 
     emit:
