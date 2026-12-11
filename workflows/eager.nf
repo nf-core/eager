@@ -300,6 +300,7 @@ workflow EAGER {
 
         QUALIMAP_BAMQC_NOBED(ch_qualimap_input_without, [])
         ch_qualimap_output = QUALIMAP_BAMQC_WITHBED.out.results.mix(QUALIMAP_BAMQC_NOBED.out.results)
+        ch_multiqc_files = ch_multiqc_files.mix(ch_qualimap_output.collect { _meta, results -> results }.ifEmpty([]))
         ch_versions = ch_versions.mix(QUALIMAP_BAMQC_NOBED.out.versions).mix(QUALIMAP_BAMQC_WITHBED.out.versions)
     }
 
