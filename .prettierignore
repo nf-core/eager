@@ -1,7 +1,6 @@
 email_template.html
 .nextflow*
 work/
-docs/manual_tests.md
 data/
 results/
 .DS_Store
