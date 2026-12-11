@@ -475,10 +475,16 @@ workflow EAGER {
 
         SAMTOOLS_VIEW_GENOME(ch_bedtools_input.bam)
 
-        ch_genome_for_bedtools = SAMTOOLS_VIEW_GENOME.out.genome
+        // Join on meta, so each BAM is paired with the genome file generated from its own header
+        ch_bedtools_coverage_input = ch_bedtools_input.withfeature
+            .join(SAMTOOLS_VIEW_GENOME.out.genome)
+            .multiMap { meta, bedtools_feature, bam, genome ->
+                withfeature: [meta, bedtools_feature, bam]
+                genome: genome
+            }
 
-        BEDTOOLS_COVERAGE_DEPTH(ch_bedtools_input.withfeature, ch_genome_for_bedtools)
-        BEDTOOLS_COVERAGE_BREADTH(ch_bedtools_input.withfeature, ch_genome_for_bedtools)
+        BEDTOOLS_COVERAGE_DEPTH(ch_bedtools_coverage_input.withfeature, ch_bedtools_coverage_input.genome)
+        BEDTOOLS_COVERAGE_BREADTH(ch_bedtools_coverage_input.withfeature, ch_bedtools_coverage_input.genome)
 
         ch_versions = ch_versions.mix(SAMTOOLS_VIEW_GENOME.out.versions)
         ch_versions = ch_versions.mix(BEDTOOLS_COVERAGE_BREADTH.out.versions)
