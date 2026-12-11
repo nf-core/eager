@@ -12,7 +12,7 @@ process BUILD_INTERVALS {
 
     output:
     tuple val(meta), path("*.bed")  , emit: bed
-    path "versions.yml"             , emit: versions
+    tuple val("${task.process}"), val('gawk'), eval("awk -Wversion | sed '1!d; s/.*Awk //; s/,.*//'"), topic: versions, emit: versions_gawk
 
     when:
     task.ext.when == null || task.ext.when
@@ -22,10 +22,5 @@ process BUILD_INTERVALS {
 
     """
     awk -v FS='\t' -v OFS='\t' '{ print \$1 }' ${index} > ${prefix}.bed
-
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        gawk: \$(awk -Wversion | sed '1!d; s/.*Awk //; s/,.*//')
-    END_VERSIONS
     """
 }

@@ -263,24 +263,24 @@
         "content": [
             {
                 "BCFTOOLS_INDEX_FREEBAYES": {
-                    "bcftools": 1.18
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS_GENOTYPING": {
-                    "bcftools": 1.18
+                    "bcftools": 1.25
                 },
                 "BWA_ALN": {
-                    "bwa": "0.7.18-r1243-dirty"
+                    "bwa": "0.7.19-r1273"
                 },
                 "BWA_INDEX": {
                     "bwa": "0.7.19-r1273"
                 },
                 "BWA_SAMPE": {
-                    "bwa": "0.7.17-r1188",
-                    "samtools": 1.18
+                    "bwa": "0.7.19-r1273",
+                    "samtools": "1.22.1"
                 },
                 "BWA_SAMSE": {
-                    "bwa": "0.7.17-r1188",
-                    "samtools": 1.18
+                    "bwa": "0.7.19-r1273",
+                    "samtools": "1.22.1"
                 },
                 "ENDORSPY": {
                     "endorspy": 1.3
@@ -289,55 +289,52 @@
                     "fastqc": "0.13.0"
                 },
                 "FREEBAYES": {
-                    "freebayes": "1.3.6"
+                    "freebayes": "1.3.10"
                 },
                 "MAPDAMAGE2": {
                     "mapdamage2": "2.2.1"
                 },
                 "PICARD_CREATESEQUENCEDICTIONARY": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.18
-                },
-                "SAMTOOLS_INDEX_BAM_INPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DAMAGE_RESCALED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"

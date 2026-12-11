@@ -12,7 +12,7 @@ process SAMTOOLS_VIEW_GENOME {
 
     output:
     tuple val(meta), path("genome.txt"), emit: genome
-    path  "versions.yml",            emit: versions
+    tuple val("${task.process}"), val('samtools'), eval("samtools version | sed '1!d;s/.* //'"), topic: versions, emit: versions_samtools
 
     when:
     task.ext.when == null || task.ext.when
@@ -25,10 +25,5 @@ process SAMTOOLS_VIEW_GENOME {
         --threads ${task.cpus-1} \\
         -H \\
         $input | grep '@SQ' | sed 's#@SQ\tSN:\\|LN:##g' > genome.txt
-
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        samtools: \$(echo \$(samtools --version 2>&1) | sed 's/^.*samtools //; s/Using.*\$//')
-    END_VERSIONS
     """
 }

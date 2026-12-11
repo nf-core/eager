@@ -13,7 +13,6 @@ workflow PREPROCESSING_ADAPTERREMOVAL {
     adapterlist
 
     main:
-    ch_versions = Channel.empty()
     ch_multiqc_files      = Channel.empty()
 
     ch_input_for_adapterremoval = reads
@@ -23,11 +22,9 @@ workflow PREPROCESSING_ADAPTERREMOVAL {
                                     }
 
     ADAPTERREMOVAL_SINGLE ( ch_input_for_adapterremoval.single, adapterlist )
-    ch_versions = ch_versions.mix( ADAPTERREMOVAL_SINGLE.out.versions.first() )
     ch_multiqc_files = ch_multiqc_files.mix(ADAPTERREMOVAL_SINGLE.out.settings)
 
     ADAPTERREMOVAL_PAIRED ( ch_input_for_adapterremoval.paired, adapterlist )
-    ch_versions = ch_versions.mix( ADAPTERREMOVAL_PAIRED.out.versions.first() )
     ch_multiqc_files = ch_multiqc_files.mix(ADAPTERREMOVAL_PAIRED.out.settings)
 
     /*
@@ -57,7 +54,6 @@ workflow PREPROCESSING_ADAPTERREMOVAL {
 
 
         CAT_FASTQ_ADAPTERREMOVAL(ch_concat_fastq)
-        ch_versions = ch_versions.mix( CAT_FASTQ_ADAPTERREMOVAL.out.versions.first() )
 
         ch_adapterremoval_reads_prepped = CAT_FASTQ_ADAPTERREMOVAL.out.reads
             .mix(ADAPTERREMOVAL_SINGLE.out.singles_truncated)
@@ -80,7 +76,6 @@ workflow PREPROCESSING_ADAPTERREMOVAL {
 
 
         CAT_FASTQ_ADAPTERREMOVAL(ch_concat_fastq)
-        ch_versions = ch_versions.mix( CAT_FASTQ_ADAPTERREMOVAL.out.versions.first() )
 
         ch_adapterremoval_reads_prepped = CAT_FASTQ_ADAPTERREMOVAL.out.reads
             .mix(ADAPTERREMOVAL_SINGLE.out.singles_truncated)
@@ -95,6 +90,5 @@ workflow PREPROCESSING_ADAPTERREMOVAL {
 
     emit:
     reads    = ch_adapterremoval_reads_prepped  // channel: [ val(meta), [ reads ] ]
-    versions = ch_versions  // channel: [ versions.yml ]
     mqc      = ch_multiqc_files
 }

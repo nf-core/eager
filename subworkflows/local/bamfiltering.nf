@@ -18,7 +18,6 @@ workflow FILTER_BAM {
     bam // [ [meta], [bam], [bai/csi] ]
 
     main:
-    ch_versions       = Channel.empty()
     ch_multiqc_files  = Channel.empty()
     ch_flagstats_file = Channel.empty()
 
@@ -33,11 +32,9 @@ workflow FILTER_BAM {
 
     if ( params.bamfiltering_minreadlength != 0  ) {
         FILTER_BAM_FRAGMENT_LENGTH ( bam )
-        ch_versions = ch_versions.mix( FILTER_BAM_FRAGMENT_LENGTH.out.versions.first() )
 
         SAMTOOLS_LENGTH_FILTER_INDEX ( FILTER_BAM_FRAGMENT_LENGTH.out.bam )
-        ch_length_filtered_index = params.fasta_largeref ? SAMTOOLS_LENGTH_FILTER_INDEX.out.csi : SAMTOOLS_LENGTH_FILTER_INDEX.out.bai
-        ch_versions = ch_versions.mix( SAMTOOLS_LENGTH_FILTER_INDEX.out.versions.first() )
+        ch_length_filtered_index = SAMTOOLS_LENGTH_FILTER_INDEX.out.index
 
         ch_bam_for_qualityfilter = FILTER_BAM_FRAGMENT_LENGTH.out.bam.join( ch_length_filtered_index )
 
@@ -48,19 +45,16 @@ workflow FILTER_BAM {
     // Generate BAM file of quality filtered and mapped-only reads,
     // optionally retaining unmapped reads, defined in modules.config
 
-    SAMTOOLS_VIEW_BAM_FILTERING ( ch_bam_for_qualityfilter, [[], []], [] ) // fasta isn't needed until we support CRAM
-    ch_versions = ch_versions.mix( SAMTOOLS_VIEW_BAM_FILTERING.out.versions.first() )
+    SAMTOOLS_VIEW_BAM_FILTERING ( ch_bam_for_qualityfilter, [[], [], []], [[], []], [[], []], [] ) // fasta isn't needed until we support CRAM
 
     SAMTOOLS_FILTER_INDEX ( SAMTOOLS_VIEW_BAM_FILTERING.out.bam )
-    ch_filtered_bam_index = params.fasta_largeref ? SAMTOOLS_FILTER_INDEX.out.csi : SAMTOOLS_FILTER_INDEX.out.bai
-    ch_versions = ch_versions.mix( SAMTOOLS_FILTER_INDEX.out.versions.first() )
+    ch_filtered_bam_index = SAMTOOLS_FILTER_INDEX.out.index
 
     ch_bam_for_genomics = SAMTOOLS_VIEW_BAM_FILTERING.out.bam.join( ch_filtered_bam_index )
 
     // Only run if we actually remove mapped reads
     if ( params.bamfiltering_mappingquality != 0 || params.bamfiltering_minreadlength != 0  ) {
         SAMTOOLS_FLAGSTAT_FILTERED ( ch_bam_for_genomics )
-        ch_versions      = ch_versions.mix( SAMTOOLS_FLAGSTAT_FILTERED.out.versions.first() )
         ch_multiqc_files = ch_multiqc_files.mix( SAMTOOLS_FLAGSTAT_FILTERED.out.flagstat )
         ch_flagstats_file = ch_flagstats_file.mix( SAMTOOLS_FLAGSTAT_FILTERED.out.flagstat )
     }
@@ -71,7 +65,6 @@ workflow FILTER_BAM {
     // Only possible with run_bamfiltering parameter set
     if ( params.bamfiltering_generatefastq ) {
         SAMTOOLS_FASTQ_SAVEBAMFILTERINGREADS ( SAMTOOLS_VIEW_BAM_FILTERING.out.bam, false )
-        ch_versions = ch_versions.mix ( SAMTOOLS_FASTQ_SAVEBAMFILTERINGREADS.out.versions.first() )
     }
 
     // FASTQ generation for metagenomics (OR just generation for saving mapped/unmapped reads)
@@ -82,7 +75,6 @@ workflow FILTER_BAM {
     if ( params.run_metagenomics )  {
         // Execute fastq generation on original bam mapping (independent of above bamfiltering)
         SAMTOOLS_FASTQ_METAGENOMICS ( bam.map{[ it[0], it[1] ]}, false )
-        ch_versions = ch_versions.mix( SAMTOOLS_FASTQ_METAGENOMICS.out.versions.first() )
 
         if ( params.preprocessing_skippairmerging ) {
             // Splitting of paired vs single end data
@@ -94,7 +86,6 @@ workflow FILTER_BAM {
                                         .filter{ it[0].single_end }
             CAT_FASTQ_METAGENOMICS ( ch_single_fastq_for_cat_metagenomics )
             ch_fastq_for_metagenomics = CAT_FASTQ_METAGENOMICS.out.reads.mix( ch_paired_fastq_for_cat_metagenomics )
-            ch_versions = ch_versions.mix( CAT_FASTQ_METAGENOMICS.out.versions.first() )
         }
         else {
             ch_fastq_for_metagenomics = SAMTOOLS_FASTQ_METAGENOMICS.out.other
@@ -106,7 +97,6 @@ workflow FILTER_BAM {
     emit:
     genomics         = ch_bam_for_genomics
     metagenomics     = ch_fastq_for_metagenomics
-    versions         = ch_versions
     flagstat         = ch_flagstats_file    // [ [ meta ], stats ]
     mqc              = ch_multiqc_files
 
