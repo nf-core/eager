@@ -366,6 +366,14 @@ Qualimap is ran on the merged BAM file of all libraries for a given sample, mean
 
 > ⚠️ Warning: If your library has no reads mapping to the reference, this will result in an empty BAM file. Qualimap will therefore not produce any output even if a BAM exists!
 
+#### MtNucRatio
+
+[MtNucRatioCalculator](https://github.com/apeltzer/MTNucRatioCalculator) calculates the ratio of the mean depth of coverage on the mitochondrial genome to the mean depth of coverage on the nuclear genome (i.e. all other sequences in the reference). Note that this is a ratio of mean coverages, not of read counts. It is only run if `--run_mtnucratio` is supplied, and requires the name of the mitochondrial sequence in the reference FASTA (`--mitochondrion_header`, or the `mitochondrion_header` column of the reference sheet).
+
+No output files are published to the results directory. The results are reported per library in the MultiQC report.
+
+The ratio will typically be high, but varies depending on the tissue type the DNA was extracted from.
+
 #### Bedtools
 
 <details markdown="1">
@@ -657,14 +665,6 @@ Deduplication is carried by two possible tools, as described below. However the 
 #### DeDup
 
 [DeDup](https://github.com/apeltzer/DeDup) is a merged-read deduplication tool capable of performing merged-read deduplication on paired-end sequencing data in BAM files.
-
-#### MtNucRatio
-
-[MtNucRatioCalculator](https://github.com/apeltzer/MTNucRatioCalculator) calculates the ratio of the mean depth of coverage on the mitochondrial genome to the mean depth of coverage on the nuclear genome (i.e. all other sequences in the reference). Note that this is a ratio of mean coverages, not of read counts. It is only run if `--run_mtnucratio` is supplied, and requires the name of the mitochondrial sequence in the reference FASTA (`--mitochondrion_header`, or the `mitochondrion_header` column of the reference sheet).
-
-No output files are published to the results directory. The results are reported per library in the MultiQC report.
-
-The ratio will typically be high, but varies depending on the tissue type the DNA was extracted from.
 
 ### Damage Manipulation
 
