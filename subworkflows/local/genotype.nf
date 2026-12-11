@@ -71,11 +71,10 @@ workflow GENOTYPE {
             .multiMap {
                 ignore_me, combo_meta, bams, bais, ref_meta, fasta, fai, dict, bed, snp ->
                     bams:  [ combo_meta, bams ]
-                    fasta: [ ref_meta, fasta ]
-                    fai:   [ ref_meta, fai ]
+                    fasta: [ ref_meta, fasta, fai ]
             }
 
-            PICARD_ADDORREPLACEREADGROUPS(ch_input_for_rewriting_readgroups.bams, ch_input_for_rewriting_readgroups.fasta, ch_input_for_rewriting_readgroups.fai)
+            PICARD_ADDORREPLACEREADGROUPS(ch_input_for_rewriting_readgroups.bams, ch_input_for_rewriting_readgroups.fasta)
 
             ch_mpileup_inputs_bams = PICARD_ADDORREPLACEREADGROUPS.out.bam
                 .map {
