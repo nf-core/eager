@@ -32,7 +32,7 @@ include { METAGENOMICS                                        } from '../subwork
 include { ESTIMATE_CONTAMINATION                              } from '../subworkflows/local/estimate_contamination'
 include { CALCULATE_DAMAGE                                    } from '../subworkflows/local/calculate_damage'
 include { RUN_SEXDETERRMINE                                   } from '../subworkflows/local/run_sex_determination'
-include { CLASSIFY_MTDNA_HAPLOGROUP                          } from '../subworkflows/local/classify_mtdna_haplogroup'
+include { CLASSIFY_MTDNA_HAPLOGROUP                           } from '../subworkflows/local/classify_mtdna_haplogroup'
 include { MERGE_LIBRARIES                                     } from '../subworkflows/local/merge_libraries'
 include { MERGE_LIBRARIES as MERGE_LIBRARIES_GENOTYPING       } from '../subworkflows/local/merge_libraries'
 include { GENOTYPE                                            } from '../subworkflows/local/genotype'
@@ -590,30 +590,11 @@ workflow EAGER {
     //
     // SUBWORKFLOW: Run mtDNA Haplogroup Classification
     //
-
-    if (params.run_mtdna_haplogroup) {
-        if (!params.run_genotyping) {
-            error "Cannot run mtDNA haplogroup classification (--run_mtdna_haplogroup) without running genotyping (--run_genotyping). VCF files are required as input."
-        }
-
-        ch_mito_header_for_filter = REFERENCE_INDEXING.out.mitochondrion_header
-            .map { meta, header -> [ meta.id, header ] }
-
-        ch_mtdna_haplogroup_input = GENOTYPE.out.vcf
-            .map { meta, vcf, tbi ->
-                def reference_id = meta.reference
-                [ reference_id, meta, vcf ]
-            }
-            .join(ch_mito_header_for_filter)
-            .filter { ref_id, meta, vcf, mito_header ->
-                vcf.name.contains(meta.id)
-            }
-            .map { ref_id, meta, vcf, mito_header ->
-                [ meta, vcf ]
-            }
-
-        CLASSIFY_MTDNA_HAPLOGROUP(ch_mtdna_haplogroup_input)
-        ch_versions = ch_versions.mix(CLASSIFY_MTDNA_HAPLOGROUP.out.versions)
+    if (params.run_mtdnahaplogroup) {
+        CLASSIFY_MTDNA_HAPLOGROUP(
+            GENOTYPE.out.vcf,
+            REFERENCE_INDEXING.out.mitochondrion_header,
+        )
     }
 
     //

@@ -312,6 +312,7 @@ def validateInputParameters() {
     if ( params.fasta                           && params.mapping_tool == "circularmapper"     && !params.fasta_circular_target ) { exit 1, ("[nf-core/eager] ERROR: Mapping with circularmapper requires --fasta_circular_target to be provided.") }
     if ( params.run_consensus                   && ! params.consensus_tool              ) { exit 1, ("[nf-core/eager] ERROR: --run_consensus was specified, but no --consensus_tool was specified.") }
     if ( params.run_consensus                   && params.consensus_tool == 'multivcfanalyzer' && ( ! params.run_genotyping || params.genotyping_tool != 'ug' ) ) { exit 1, ("[nf-core/eager] ERROR: Consensus sequence generation with multivcfanalyzer requires genotyping to be turned on with `--run_genotyping` and --genotyping_tool to be 'ug'.") }
+    if ( params.run_mtdnahaplogroup             && ( ! params.run_genotyping || ! ( params.genotyping_tool in ['ug', 'hc', 'freebayes'] ) ) ) { exit 1, ("[nf-core/eager] ERROR: mtDNA haplogroup classification (--run_mtdnahaplogroup) requires genotyping to be turned on with `--run_genotyping` and --genotyping_tool to be one that produces VCF files: 'ug', 'hc' or 'freebayes'.") }
 }
 
 //
@@ -422,11 +423,13 @@ def toolCitationText() {
         params.genotyping_tool == "freebayes" ? "FreeBayes (Garrison and Marth 2012)," : "",
         params.genotyping_tool == "pileupcaller" ? "pileupCaller (Schiffels 2026) and EigenStratDatabaseTools (Lamnidis, unpublished)," : "",
         params.genotyping_tool == "angsd" ? "ANGSD (Korneliussen et al. 2014)," : "",
-        params.genotyping_tool in ["ug", "freebayes"] || (params.genotyping_tool == "hc" && !params.skip_genotyping_bcftoolsstats) ? "BCFtools (Li 2011)," : "",
+        params.genotyping_tool in ["ug", "freebayes"] || (params.genotyping_tool == "hc" && (!params.skip_genotyping_bcftoolsstats || params.run_mtdnahaplogroup)) ? "BCFtools (Li 2011)," : "",
         ".",
     ].join(' ').trim()
 
     def text_consensus = "SNP tables and SNP alignments were generated with MultiVCFAnalyzer (Bos et al. 2014)."
+
+    def text_mtdnahaplogroup = "Human mitochondrial haplogroups were classified with Haplogrep 3 (Schönherr et al. 2023)."
 
     def text_metagenomics = [
         "Metagenomic screening was carried out with",
@@ -456,6 +459,7 @@ def toolCitationText() {
         params.run_contaminationestimation_angsd ? text_contamination : "",
         params.run_genotyping ? text_genotyping : "",
         params.run_consensus && params.consensus_tool == "multivcfanalyzer" ? text_consensus : "",
+        params.run_mtdnahaplogroup ? text_mtdnahaplogroup : "",
         params.run_metagenomics ? text_metagenomics : "",
         "Pipeline results statistics were summarised with MultiQC (Ewels et al. 2016).",
     ].join(' ').trim().replaceAll("[,|.] +\\.", ".").replaceAll(" {2,}", " ")
@@ -519,11 +523,15 @@ def toolBibliographyText() {
         params.genotyping_tool == "freebayes" ? "<li>Garrison, E., & Marth, G. (2012). Haplotype-based variant detection from short-read sequencing. arXiv, arXiv:1207.3907. doi: <a href='https://doi.org/10.48550/arXiv.1207.3907'>10.48550/arXiv.1207.3907</a></li>" : "",
         params.genotyping_tool == "pileupcaller" ? "<li>Schiffels, S. (2026). PileupCaller: A command-line tool to sample genotypes from low-coverage sequencing data of ancient DNA. Journal of Open Source Software, 11(121), 8634. doi: <a href='https://doi.org/10.21105/joss.08634'>10.21105/joss.08634</a></li>" : "",
         params.genotyping_tool == "pileupcaller" ? "<li>Lamnidis, T. C. (Unpublished). EigenStratDatabaseTools. URL: <a href='https://github.com/TCLamnidis/EigenStratDatabaseTools'>https://github.com/TCLamnidis/EigenStratDatabaseTools</a></li>" : "",
-        params.genotyping_tool in ["ug", "freebayes"] || (params.genotyping_tool == "hc" && !params.skip_genotyping_bcftoolsstats) ? "<li>Li, H. (2011). A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. Bioinformatics, 27(21), 2987–2993. doi: <a href='https://doi.org/10.1093/bioinformatics/btr509'>10.1093/bioinformatics/btr509</a></li>" : "",
+        params.genotyping_tool in ["ug", "freebayes"] || (params.genotyping_tool == "hc" && (!params.skip_genotyping_bcftoolsstats || params.run_mtdnahaplogroup)) ? "<li>Li, H. (2011). A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. Bioinformatics, 27(21), 2987–2993. doi: <a href='https://doi.org/10.1093/bioinformatics/btr509'>10.1093/bioinformatics/btr509</a></li>" : "",
     ].join(' ').trim()
 
     def text_consensus = [
         "<li>Bos, K. I., Harkins, K. M., Herbig, A., Coscolla, M., et al. (2014). Pre-Columbian mycobacterial genomes reveal seals as a source of New World human tuberculosis. Nature, 514(7523), 494–497. doi: <a href='https://doi.org/10.1038/nature13591'>10.1038/nature13591</a></li>",
+    ].join(' ').trim()
+
+    def text_mtdnahaplogroup = [
+        "<li>Schönherr, S., Weissensteiner, H., Kronenberg, F., & Forer, L. (2023). Haplogrep 3 - an interactive haplogroup classification and analysis platform. Nucleic Acids Research, 51(W1), W263–W268. doi: <a href='https://doi.org/10.1093/nar/gkad284'>10.1093/nar/gkad284</a></li>",
     ].join(' ').trim()
 
     def text_metagenomics = [
@@ -548,6 +556,7 @@ def toolBibliographyText() {
         params.run_contaminationestimation_angsd || (params.run_genotyping && params.genotyping_tool == "angsd") ? text_angsd : "",
         params.run_genotyping ? text_genotyping : "",
         params.run_consensus && params.consensus_tool == "multivcfanalyzer" ? text_consensus : "",
+        params.run_mtdnahaplogroup ? text_mtdnahaplogroup : "",
         text_metagenomics,
         "<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics, 32(19), 3047–3048. doi: <a href='https://doi.org/10.1093/bioinformatics/btw354'>10.1093/bioinformatics/btw354</a></li>",
     ].join(' ').trim()
