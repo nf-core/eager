@@ -1674,6 +1674,35 @@
                 }
             },
             "help_text": ""
+        },
+        "mtdna_haplogroup_options": {
+            "title": "mtDNA Haplogroup Classification",
+            "type": "object",
+            "description": "Options for classifying human mitochondrial haplogroups using Haplogrep3.",
+            "default": "",
+            "fa_icon": "fas fa-dna",
+            "properties": {
+                "run_mtdnahaplogroup": {
+                    "type": "boolean",
+                    "description": "Specify to run Haplogrep3 to determine human mitochondrial haplogroups.",
+                    "fa_icon": "fas fa-power-off",
+                    "help_text": "Classifies the human mitochondrial haplogroup of each sample with Haplogrep3 from the VCF file produced by genotyping. Requires `--run_genotyping` with a `--genotyping_tool` that produces VCF files (`ug`, `hc` or `freebayes`).\n\nOnly the variants on the mitochondrial contig of the reference genome are classified. The name of this contig is taken from `--mitochondrion_header` (or the `mitochondrion_header` column of the reference sheet) and must match the name in the reference FASTA. References without a mitochondrion header are skipped. The mitochondrial sequence of the reference genome must be rCRS or RSRS, see `--mtdnahaplogroup_reference`."
+                },
+                "mtdnahaplogroup_reference": {
+                    "type": "string",
+                    "description": "Specify the human mitochondrial reference sequence the reads were mapped to (rCRS or RSRS). Determines the default phylotree for Haplogrep3.",
+                    "fa_icon": "fas fa-dna",
+                    "enum": ["rcrs", "rsrs"],
+                    "default": "rcrs",
+                    "help_text": "Select 'rcrs' (revised Cambridge Reference Sequence) or 'rsrs' (Reconstructed Sapiens Reference Sequence). This choice influences the default phylotree used by Haplogrep3 if `--mtdnahaplogroup_haplogrep3_tree` is not explicitly set. Defaults are 'phylotree-fu-rcrs@1.2' for rCRS and 'phylotree-rsrs@17.1' for RSRS."
+                },
+                "mtdnahaplogroup_haplogrep3_tree": {
+                    "type": "string",
+                    "description": "Specify the exact phylotree and version for Haplogrep3 to use.",
+                    "fa_icon": "fas fa-project-diagram",
+                    "help_text": "Overrides the default phylotree selection based on `--mtdnahaplogroup_reference`. Provide the specific tree ID (e.g., 'phylotree-fu-rcrs@1.2'). Available trees can be listed with `haplogrep3 trees`.\n\n> Modifies Haplogrep3 parameter: `--tree`"
+                }
+            }
         }
     },
     "allOf": [
@@ -1733,6 +1762,9 @@
         },
         {
             "$ref": "#/$defs/consensus_sequence"
+        },
+        {
+            "$ref": "#/$defs/mtdna_haplogroup_options"
         }
     ]
 }

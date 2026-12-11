@@ -50,6 +50,11 @@
                         "git_sha": "b489eb2587cb508cc9eef65c53f04f7419b5f6d9",
                         "installed_by": ["modules"]
                     },
+                    "bcftools/view": {
+                        "branch": "master",
+                        "git_sha": "b489eb2587cb508cc9eef65c53f04f7419b5f6d9",
+                        "installed_by": ["modules"]
+                    },
                     "bedtools/coverage": {
                         "branch": "master",
                         "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
@@ -176,6 +181,11 @@
                         "installed_by": ["modules"]
                     },
                     "gunzip": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
+                    "haplogrep3/classify": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]

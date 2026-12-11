@@ -266,6 +266,11 @@ params {
     consensus_multivcfanalyzer_reference_gff_annotations: String?
     consensus_multivcfanalyzer_reference_gff_exclude: String?
     consensus_multivcfanalyzer_snpeff_results: String?
+
+    // mtDNA Haplogroup Classification
+    run_mtdnahaplogroup: Boolean
+    mtdnahaplogroup_reference: String
+    mtdnahaplogroup_haplogrep3_tree: String?
 }
 
 /*
