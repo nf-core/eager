@@ -334,13 +334,13 @@ You may also receive the files above if metagenomic screening is turned on.
 
 </details>
 
-The entropy filter of [BBDuk](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/) is used to remove reads from the fastq-files for metagenomics screening that don't pass the `--metagenomics_complexity_entropy` threshold. When ommiting the flag, a default value of 0.3 is applied. To cite the docs:
+The entropy filter of [BBDuk](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/) is used to remove reads from the fastq-files for metagenomics screening that don't pass the `--metagenomics_complexityfilter_entropy` threshold. When ommiting the flag, a default value of 0.3 is applied. To cite the docs:
 
 > A homopolymer such as AAAAAAAAAAAAAA would have entropy of zero; completely random sequence would have entropy approaching 1.
 
 Using complexity-filtered fastq-files as input for metagenomic classifiers can reduce the number of false positive classifications, resulting in more precise taxonomic assignments of the sample through removal of reads that can align equally well to multiple reference genomes. Save the complexity-filtered fastq-files to the output directory to perform additional downstream analyses, such as testing multiple metagenomic profilers (see the [nf-core/taxprofiler](https://github.com/nf-core/taxprofiler) pipeline).
 
-**Note:** To save output files, set the `--metagenomics_complexity_savefastq` flag
+**Note:** To save output files, set the `--metagenomics_complexityfilter_savefastq` flag
 
 #### PRINSEQ++
 
@@ -361,7 +361,7 @@ Using complexity-filtered fastq-files as input for metagenomic classifiers can r
 
 The saved files are the _good_ files, passing the `dust` or `entropy` filter treshold specified. The logs contain information about the amount of reads filtered.
 
-**Note:** To save output files, set the `--metagenomics_complexity_savefastq` flag
+**Note:** To save output files, set the `--metagenomics_complexityfilter_savefastq` flag
 
 ### Metagenomics Profiling
 
@@ -609,7 +609,7 @@ Be advised that this process introduces reference bias in the resulting rescaled
 
 [pmdtools](https://github.com/pontussk/PMDtools) implements a likelihood framework incorporating a postmortem damage (PMD) score, base quality scores and biological polymorphism to identify degraded DNA sequences that are unlikely to originate from modern contamination. Using the model, each sequence is assigned a PMD score, for which positive values indicate support for the sequence being genuinely ancient.
 By filtering a BAM file for damaged reads in this way, it is possible to ameliorate the effects of present-day contamination, and isolate sequences of likely ancient origin to be used downstream.
-By default, all positions are assessed for damage, but it is possible to provide a FASTA file masked for specific references (`--damage_manipulation_pmdtools_masked_reference`) or a BED file to mask the reference FASTA within nf-core/eager (`--damage_manipulation_pmdtools_reference_mask`). This can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.
+By default, all positions are assessed for damage, but it is possible to provide a FASTA file masked for specific references (`--damagemanipulation_pmdfilter_masked_reference`) or a BED file to mask the reference FASTA within nf-core/eager (`--damagemanipulation_pmdfilter_reference_mask`). This can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.
 
 ### Base Trimming
 
