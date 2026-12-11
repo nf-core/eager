@@ -323,9 +323,7 @@
                 "JK2067_downsampled_JK2067_downsampled_L1_fastqc.html",
                 "JK2067_downsampled_JK2067_downsampled_L1_fastqc.zip",
                 "JK2067_JK2067_hs37d5_chr21-MT_filtered.flagstat",
-                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_filtered.flagstat",
-                "JK2067.bam",
-                "JK2067_downsampled.bam"
+                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_filtered.flagstat"
             ]
         ],
         "timestamp": "2026-11-20T10:18:46.707738544",
