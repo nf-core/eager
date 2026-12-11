@@ -203,12 +203,12 @@ workflow PIPELINE_INITIALISATION {
     ch_samplesheet_test = ch_samplesheet
                             .map {
                                 meta, r1, r2, bam, vcf ->
-                                [ meta.subMap('library_id'), meta.subMap('damage_treatment') ]
+                                [ meta.subMap('sample_id', 'library_id'), meta.subMap('damage_treatment') ]
                             }
                             .groupTuple()
                             .map { meta, damage_treatment ->
                                     if ( damage_treatment.toList().unique().size() > 1 ) {
-                                        exit 1, "[nf-core] ERROR: Validation of 'input' file failed. Library IDs can only have a single UDG treatment across lanes."
+                                        exit 1, "[nf-core] ERROR: Validation of 'input' file failed. Library '${meta.library_id}' of sample '${meta.sample_id}' has more than one UDG treatment. Library IDs can only have a single UDG treatment across lanes."
                                     }
                                 [ meta, damage_treatment ]
                             }

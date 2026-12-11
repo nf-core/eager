@@ -55,7 +55,8 @@ workflow MANIPULATE_DAMAGE {
         ch_skip_rescale = ch_mapdamage_prep.skip
             .map {
                 ignore_me, meta, bam, bai, ref_meta, fasta ->
-                [ meta, bam, bai ]
+                // Not rescaled, but merged and published together with the rescaled libraries of the sample
+                [ meta + [ 'damage_manipulation' : 'rescaled' ], bam, bai ]
             }
 
         ch_mapdamage_input = ch_mapdamage_prep.no_skip
@@ -174,7 +175,7 @@ workflow MANIPULATE_DAMAGE {
 
     MERGE_LIBRARIES_DAMAGE_MANIPULATION(ch_for_merging)
     ch_merged_damage_manipulated_bams = MERGE_LIBRARIES_DAMAGE_MANIPULATION.out.bam_bai
-    ch_multiqc_files = ch_multiqc_files.mix(MERGE_LIBRARIES_DAMAGE_MANIPULATION.out.mqc.collect { it[1] }.ifEmpty([]))
+    ch_multiqc_files = ch_multiqc_files.mix(MERGE_LIBRARIES_DAMAGE_MANIPULATION.out.mqc) // [ meta, flagstat ], collected in the main workflow
 
     emit:
     rescaled    = ch_rescaled_bams                  // [ meta, bam, bai ]
