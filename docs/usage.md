@@ -183,7 +183,28 @@ If you wish to repeatedly use the same parameters for multiple runs, rather than
 Pipeline settings can be provided in a `yaml` or `json` file via `-params-file <file>`.
 
 > [!WARNING]
-> Do not use `-c <file>` to specify parameters as this will result in errors. Custom config files specified with `-c` must only be used for [tuning process resource specifications](https://nf-co.re/docs/running/run-pipelines#configuring-pipelines), other infrastructural tweaks (such as output directories), or module arguments (args).
+> Pipeline parameters must be given on the command line (`--<parameter>`) or with `-params-file`.
+> Do **not** set them in a custom config file given with `-c <file>`, neither in a top-level `params {}` block nor in a `params {}` block inside a profile.
+> This worked in nf-core/eager 2, but in nf-core/eager 3 such parameters are **silently ignored in parts of the pipeline**: the run finishes without an error and the parameter is shown as set in the run summary, but tool arguments and the selection of files to publish were already fixed before the custom config was read ([nextflow-io/nextflow#2662](https://github.com/nextflow-io/nextflow/issues/2662)).
+>
+> Custom config files specified with `-c` must only be used for [tuning process resource specifications](https://nf-co.re/docs/running/run-pipelines#configuring-pipelines), other infrastructural tweaks (such as output directories), or module arguments (args).
+
+For example, a custom config given with `-c` that contains
+
+```groovy
+params {
+    preprocessing_savepreprocessedreads = true
+    preprocessing_minlength             = 30
+}
+```
+
+does not cause an error, but the preprocessed reads are not saved to the results directory and reads are still filtered with the default minimum length of 25.
+The same settings in a params file work as expected:
+
+```yaml title="params.yaml"
+preprocessing_savepreprocessedreads: true
+preprocessing_minlength: 30
+```
 
 The above pipeline run specified with a params file in yaml format:
 
