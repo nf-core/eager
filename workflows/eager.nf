@@ -183,7 +183,24 @@ workflow EAGER {
         [meta, index, fasta]
     }
 
-    MAP(ch_reads_for_mapping, ch_reference_for_mapping, REFERENCE_INDEXING.out.elongated_reference, REFERENCE_INDEXING.out.elongated_chr_list)
+    // Unconverted input BAMs of a library that is also supplied as FASTQ are lane-merged with the mapped FASTQs of that library (in MAP),
+    // so that the library goes on as a single BAM. All other unconverted input BAMs go through MERGE_LANES_INPUTBAM.
+    ch_fastq_libraries = ch_samplesheet_fastqs
+        .map { meta, _reads -> meta.subMap('sample_id', 'library_id') }
+        .unique()
+        .toList()
+        .map { libraries -> [libraries] }
+
+    ch_unconverted_bams = (params.convert_inputbam ? channel.empty() : ch_samplesheet_bams)
+        .combine(ch_fastq_libraries)
+        .branch { meta, bam, fastq_libraries ->
+            with_fastq: meta.subMap('sample_id', 'library_id') in fastq_libraries
+                return [meta, bam]
+            bam_only: true
+                return [meta, bam]
+        }
+
+    MAP(ch_reads_for_mapping, ch_unconverted_bams.with_fastq, ch_reference_for_mapping, REFERENCE_INDEXING.out.elongated_reference, REFERENCE_INDEXING.out.elongated_chr_list)
 
     ch_multiqc_files = ch_multiqc_files.mix(MAP.out.mqc.collect { it[1] }.ifEmpty([]))
 
@@ -192,7 +209,7 @@ workflow EAGER {
     //
 
     if (!params.convert_inputbam) {
-        MERGE_LANES_INPUTBAM(ch_samplesheet_bams)
+        MERGE_LANES_INPUTBAM(ch_unconverted_bams.bam_only)
         ch_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.bam.join(MERGE_LANES_INPUTBAM.out.bai)
         ch_flagstat_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.flagstat
 
