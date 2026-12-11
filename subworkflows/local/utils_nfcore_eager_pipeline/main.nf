@@ -185,24 +185,6 @@ workflow PIPELINE_INITIALISATION {
             [ meta, r1, r2, bam, vcf ]
         }
 
-    // - No library of a sample provided as both FASTQ and BAM input, unless the BAMs are converted to FASTQ
-    //   (unconverted BAMs are lane-merged separately from the mapped FASTQs, so both would get the same output file names)
-    if ( !params.convert_inputbam ) {
-        ch_samplesheet_for_branch.fastq
-            .mix( ch_samplesheet_for_branch.bam )
-            .map {
-                meta, _r1, _r2, bam, _vcf ->
-                [ meta.subMap('sample_id', 'library_id'), bam.toString().endsWith(".bam") ? 'BAM' : 'FASTQ' ]
-            }
-            .groupTuple()
-            .map { meta, input_types ->
-                    if ( input_types.toList().unique().size() > 1 ) {
-                        exit 1, "[nf-core] ERROR: Validation of 'input' file failed. Library '${meta.library_id}' of sample '${meta.sample_id}' is provided as both FASTQ and BAM input. Without '--convert_inputbam', a library ID of a sample can only be used for either FASTQ or BAM input. Use a different library ID for the BAM input, or convert the BAM input to FASTQ with '--convert_inputbam'."
-                    }
-                [ meta, input_types ]
-            }
-    }
-
     // - No single- and double-stranded libraries with same sample ID
     ch_samplesheet_test = ch_samplesheet
                             .map {
