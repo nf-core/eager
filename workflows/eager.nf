@@ -152,8 +152,6 @@ workflow EAGER {
     REFERENCE_INDEXING(fasta_fn, fasta_fai, fasta_dict, fasta_mapperindexdir)
     ch_versions = ch_versions.mix(REFERENCE_INDEXING.out.versions)
 
-    REFERENCE_INDEXING.out.reference.dump(tag: "indexing_reference")
-
     //
     // MODULE: Run FastQC or Falco
     //
@@ -203,16 +201,9 @@ workflow EAGER {
         SAMTOOLS_INDEX_BAM_INPUT(ch_samplesheet_bams)
         ch_versions = ch_versions.mix(SAMTOOLS_INDEX_BAM_INPUT.out.versions)
 
-        if (params.fasta_largeref) {
-            ch_bams_from_input = ch_samplesheet_bams.join(SAMTOOLS_INDEX_BAM_INPUT.out.csi)
-        }
-        else {
-            ch_bams_from_input = ch_samplesheet_bams
-        }
+        // SUBWORKFLOW: Merging lanes for input BAMs. This (re-)sorts and indexes the BAMs, so the index above is not needed here.
 
-        // SUBWORKFLOW: Merging lanes for ch_bams_from_input
-
-        MERGE_LANES_INPUTBAM(ch_bams_from_input)
+        MERGE_LANES_INPUTBAM(ch_samplesheet_bams)
         ch_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.bam.join(MERGE_LANES_INPUTBAM.out.bai)
         ch_flagstat_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.flagstat
 
@@ -402,19 +393,22 @@ workflow EAGER {
 
     ch_flagstat_for_endorspy_raw = MAP.out.flagstat.mix(ch_flagstat_bams_from_input_lanemerged)
 
-    if (params.run_bamfiltering & !params.skip_deduplication) {
+    // FILTER_BAM only emits a flagstat when mapped reads can actually be removed (see bamfiltering.nf)
+    def has_filtered_flagstat = params.run_bamfiltering && (params.bamfiltering_mappingquality != 0 || params.bamfiltering_minreadlength != 0)
+
+    if (has_filtered_flagstat && !params.skip_deduplication) {
         ch_for_endorspy = ch_flagstat_for_endorspy_raw
             .join(FILTER_BAM.out.flagstat)
             .join(DEDUPLICATE.out.flagstat)
     }
-    else if (params.run_bamfiltering & params.skip_deduplication) {
+    else if (has_filtered_flagstat && params.skip_deduplication) {
         ch_for_endorspy = ch_flagstat_for_endorspy_raw
             .join(FILTER_BAM.out.flagstat)
             .map { meta, flags_raw, flags_filtered ->
                 [meta, flags_raw, flags_filtered, []]
             }
     }
-    else if (!params.run_bamfiltering & !params.skip_deduplication) {
+    else if (!has_filtered_flagstat && !params.skip_deduplication) {
         ch_for_endorspy = ch_flagstat_for_endorspy_raw
             .join(DEDUPLICATE.out.flagstat)
             .map { meta, flags_raw, flags_dedup ->
@@ -572,7 +566,6 @@ workflow EAGER {
     //
     // SUBWORKFLOW: Consensus sequence
     //
-    ch_samplesheet_vcfs.dump(tag: "vcfs_additional_samplesheet")
     if (params.run_consensus_sequence) {
         CONSENSUS_SEQUENCE(
             GENOTYPE.out.vcf,
