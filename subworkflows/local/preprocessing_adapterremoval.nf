@@ -57,6 +57,7 @@ workflow PREPROCESSING_ADAPTERREMOVAL {
 
 
         CAT_FASTQ_ADAPTERREMOVAL(ch_concat_fastq)
+        ch_versions = ch_versions.mix( CAT_FASTQ_ADAPTERREMOVAL.out.versions.first() )
 
         ch_adapterremoval_reads_prepped = CAT_FASTQ_ADAPTERREMOVAL.out.reads
             .mix(ADAPTERREMOVAL_SINGLE.out.singles_truncated)
@@ -79,6 +80,7 @@ workflow PREPROCESSING_ADAPTERREMOVAL {
 
 
         CAT_FASTQ_ADAPTERREMOVAL(ch_concat_fastq)
+        ch_versions = ch_versions.mix( CAT_FASTQ_ADAPTERREMOVAL.out.versions.first() )
 
         ch_adapterremoval_reads_prepped = CAT_FASTQ_ADAPTERREMOVAL.out.reads
             .mix(ADAPTERREMOVAL_SINGLE.out.singles_truncated)

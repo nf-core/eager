@@ -56,7 +56,7 @@ workflow MAP {
         ch_reads_for_mapping = ch_input_for_mapping
 
         FASTQ_ALIGN_BWAALN ( ch_reads_for_mapping, ch_index_for_mapping )
-        ch_versions        = ch_versions.mix ( FASTQ_ALIGN_BWAALN.out.versions.first() )
+        ch_versions        = ch_versions.mix ( FASTQ_ALIGN_BWAALN.out.versions )
         ch_mapped_lane_bam = FASTQ_ALIGN_BWAALN.out.bam
                                 .map{
                                     // create meta consistent with rest of workflow
@@ -170,7 +170,7 @@ workflow MAP {
                                 }
 
     SAMTOOLS_MERGE_LANES ( ch_input_for_lane_merge.merge, [[], []], [[], []] )
-    ch_versions.mix( SAMTOOLS_MERGE_LANES.out.versions )
+    ch_versions = ch_versions.mix( SAMTOOLS_MERGE_LANES.out.versions )
 
     // Then mix back merged and single lane libraries for everything downstream
     ch_mergedlanes_for_sorting = ch_input_for_lane_merge.skip
@@ -178,16 +178,16 @@ workflow MAP {
 
     SAMTOOLS_SORT_MERGED_LANES ( ch_mergedlanes_for_sorting )
     ch_mapped_bam = SAMTOOLS_SORT_MERGED_LANES.out.bam
-    ch_versions.mix( SAMTOOLS_SORT_MERGED_LANES.out.versions )
+    ch_versions = ch_versions.mix( SAMTOOLS_SORT_MERGED_LANES.out.versions )
 
     SAMTOOLS_INDEX_MERGED_LANES( ch_mapped_bam )
     ch_mapped_bai =  params.fasta_largeref ? SAMTOOLS_INDEX_MERGED_LANES.out.csi : SAMTOOLS_INDEX_MERGED_LANES.out.bai
-    ch_versions.mix( SAMTOOLS_INDEX_MERGED_LANES.out.versions )
+    ch_versions = ch_versions.mix( SAMTOOLS_INDEX_MERGED_LANES.out.versions )
 
     ch_input_for_flagstat = ch_mapped_bam.join( ch_mapped_bai, failOnMismatch: true )
 
     SAMTOOLS_FLAGSTAT_MERGED_LANES  ( ch_input_for_flagstat )
-    ch_versions.mix( SAMTOOLS_FLAGSTAT_MERGED_LANES .out.versions.first() )
+    ch_versions = ch_versions.mix( SAMTOOLS_FLAGSTAT_MERGED_LANES .out.versions.first() )
     ch_multiqc_files = ch_multiqc_files.mix( SAMTOOLS_FLAGSTAT_MERGED_LANES .out.flagstat )
 
     emit:
