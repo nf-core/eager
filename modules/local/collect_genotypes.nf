@@ -12,7 +12,8 @@ process COLLECT_GENOTYPES {
 
     output:
     tuple val(meta), path("*.geno"), path("*.snp"), path("*.ind")  , emit: collected
-    path "versions.yml"            , emit: versions
+    tuple val("${task.process}"), val('python'), eval("python --version | sed 's/Python //g'"), topic: versions, emit: versions_python
+    tuple val("${task.process}"), val('collect_genotypes.py'), eval("collect_genotypes.py -v"), topic: versions, emit: versions_collectgenotypes
 
     when:
     task.ext.when == null || task.ext.when
@@ -25,11 +26,6 @@ process COLLECT_GENOTYPES {
             mv ${geno[0]} ${prefix}.geno
             mv ${snp[0]}  ${prefix}.snp
             mv ${ind[0]}  ${prefix}.ind
-
-        cat <<-END_VERSIONS > versions.yml
-        "${task.process}":
-            collect_genotypes.py: \$(collect_genotypes.py -v)
-        END_VERSIONS
         """
     } else {
         """
@@ -41,12 +37,6 @@ process COLLECT_GENOTYPES {
                 --snpFn2 ${snp[1]} \
                 --indFn2 ${ind[1]} \
                 --output ${prefix}
-
-        cat <<-END_VERSIONS > versions.yml
-        "${task.process}":
-            python: \$(python --version | sed 's/Python //g')
-            collect_genotypes.py: \$(collect_genotypes.py -v)
-        END_VERSIONS
         """
     }
 }

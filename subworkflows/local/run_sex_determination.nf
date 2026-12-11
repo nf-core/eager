@@ -14,7 +14,6 @@ workflow RUN_SEXDETERRMINE {
     sexdeterrmine_bed // channel: [ [ meta2 ] [ intervals_bed ] ]
 
     main:
-    ch_versions       = Channel.empty()
     ch_multiqc_files  = Channel.empty()
 
     if ( params.run_sexdeterrmine ) {
@@ -42,25 +41,21 @@ workflow RUN_SEXDETERRMINE {
 
         ch_samtoolsdepth_input = ch_input_sexdeterrmine
                 .multiMap {
-                    combo_meta, bam, ref_meta, bed ->
-                        bam: [ combo_meta, bam ]
-                        bed: [ ref_meta, bed ]
+                    combo_meta, bam, _ref_meta, bed ->
+                        bam: [ combo_meta, bam, [], bed ]
                 }
 
-        SAMTOOLS_DEPTH_SEXDETERRMINE(ch_samtoolsdepth_input.bam, ch_samtoolsdepth_input.bed)
+        SAMTOOLS_DEPTH_SEXDETERRMINE(ch_samtoolsdepth_input.bam, [[], [], []])
         ch_sex_determine_input = SAMTOOLS_DEPTH_SEXDETERRMINE.out.tsv
-        ch_versions            = ch_versions.mix( SAMTOOLS_DEPTH_SEXDETERRMINE.out.versions )
 
         // Run sex determination with samtools depth input
         SEXDETERRMINE(ch_sex_determine_input, [])
         ch_coverages          = SEXDETERRMINE.out.tsv
         ch_multiqc_files      = ch_multiqc_files.mix( SEXDETERRMINE.out.json )
-        ch_versions           = ch_versions.mix( SEXDETERRMINE.out.versions )
 
         }
 
     emit:
     coverages          = ch_coverages     // channel: [ val(meta), path("*.tsv") ]
     mqc                = ch_multiqc_files // channel: [ val(meta), path("*.json") ]
-    versions           = ch_versions      // channel: path(versions.yml)
 }

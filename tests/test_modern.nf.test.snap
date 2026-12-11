@@ -190,7 +190,7 @@
     "genotyping": {
         "content": [
             [
-                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,d8d225da168bc52a01957fc4f38c8dd6"
+                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,c2bb7333bf154fa18271ae7d09129648"
             ],
             [
                 "JK2782_Mammoth_MT_Krause.vcf.gz.tbi"
@@ -206,7 +206,7 @@
         "content": [
             {
                 "BCFTOOLS_STATS_GENOTYPING": {
-                    "bcftools": 1.18
+                    "bcftools": 1.25
                 },
                 "BUILD_INTERVALS": {
                     "gawk": "5.1.0"
@@ -221,64 +221,64 @@
                     "endorspy": 1.3
                 },
                 "GATK4_HAPLOTYPECALLER": {
-                    "gatk4": "4.5.0.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "PICARD_CREATESEQUENCEDICTIONARY": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PICARD_MARKDUPLICATES": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PRESEQ_CCURVE": {
-                    "preseq": "3.1.1"
+                    "preseq": "3.2.0"
                 },
                 "QUALIMAP_BAMQC_NOBED": {
                     "qualimap": 2.3
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_BAM_INPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"

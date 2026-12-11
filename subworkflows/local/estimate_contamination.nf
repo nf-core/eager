@@ -14,7 +14,6 @@ workflow ESTIMATE_CONTAMINATION {
     hapmap_input        // channel: [ val(meta), [ hapmap_file ] ]
 
     main:
-    ch_versions       = Channel.empty()
     ch_multiqc_files  = Channel.empty()
 
     if ( params.run_contamination_estimation_angsd ) {
@@ -34,14 +33,12 @@ workflow ESTIMATE_CONTAMINATION {
             )
             .multiMap {
                 ignore_me, meta, bam, bai, meta2, hapmap ->
-                bam:    [ meta, bam ]
-                bai:    [ meta, bai ]
+                bam:    [ meta, bam, bai ]
                 hapmap: [ meta, hapmap ]
             }
 
-        BAM_DOCOUNTS_CONTAMINATION_ANGSD( angsd_input.bam, angsd_input.bai, angsd_input.hapmap )
+        BAM_DOCOUNTS_CONTAMINATION_ANGSD( angsd_input.bam, angsd_input.hapmap )
 
-        ch_versions     = ch_versions.mix( BAM_DOCOUNTS_CONTAMINATION_ANGSD.out.versions )
         ch_angsd_contam = BAM_DOCOUNTS_CONTAMINATION_ANGSD.out.txt
                             .map{ it[1] } //remove meta
 
@@ -50,11 +47,9 @@ workflow ESTIMATE_CONTAMINATION {
         PRINT_CONTAMINATION_ANGSD( ch_angsd_output )
         ch_contam_angsd_print = PRINT_CONTAMINATION_ANGSD.out.txt
         ch_multiqc_files      = ch_multiqc_files.mix( PRINT_CONTAMINATION_ANGSD.out.json )
-        ch_versions           = ch_versions.mix( PRINT_CONTAMINATION_ANGSD.out.versions )
     }
 
     emit:
     contam_angsd_print = ch_contam_angsd_print
     mqc                = ch_multiqc_files
-    versions           = ch_versions
 }

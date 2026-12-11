@@ -488,8 +488,8 @@
     "preprocessing": {
         "content": [
             [
-                "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.json:md5,63c38066b91b7a7d581ed44775319404",
-                "JK2802_JK2802_AGAATAACCTACCA_L2.fastp.json:md5,0257faf7f1e9e1d586bbf0831340b793"
+                "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.json:md5,3dccb1b009dadd373f1cea35e471d6fd",
+                "JK2802_JK2802_AGAATAACCTACCA_L2.fastp.json:md5,e2acb3d1fd803faccc103001b0a82f79"
             ],
             [
                 "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.html",
@@ -1049,19 +1049,19 @@
         "content": [
             {
                 "AMPS": {
-                    "amps": 0.33
+                    "hops": 0.33
                 },
                 "ANGSD_GL": {
                     "angsd": "0.940-dirty"
                 },
                 "BBMAP_BBDUK": {
-                    "bbmap": 39.01
+                    "bbmap": 40.06
                 },
                 "BUILD_INTERVALS": {
                     "gawk": "5.1.0"
                 },
                 "CAT_CAT_MALT": {
-                    "pigz": "2.3.4"
+                    "pigz": 2.8
                 },
                 "DAMAGEPROFILER": {
                     "damageprofiler": 1.1
@@ -1070,10 +1070,10 @@
                     "endorspy": 1.3
                 },
                 "FASTP_PAIRED": {
-                    "fastp": "0.23.4"
+                    "fastp": "1.4.0"
                 },
                 "FASTP_SINGLE": {
-                    "fastp": "0.23.4"
+                    "fastp": "1.4.0"
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
@@ -1085,113 +1085,113 @@
                     "maltextract": 1.7
                 },
                 "MALT_RUN": {
-                    "malt": "0.6.1"
+                    "malt": "0.6.2"
                 },
                 "MAPAD_INDEX": {
-                    "mapad": "0.44.1"
+                    "mapad": "0.45.0"
                 },
                 "MAPAD_MAP": {
-                    "mapad": "0.44.1"
+                    "mapad": "0.45.0"
                 },
                 "MEGAN_RMA2INFO": {
-                    "megan": "6.24.20"
+                    "megan": "6.25.10"
                 },
                 "PICARD_CREATESEQUENCEDICTIONARY": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PICARD_MARKDUPLICATES": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PMDTOOLS_FILTER": {
                     "pmdtools": 0.5,
                     "samtools": 1.14
                 },
                 "PRESEQ_CCURVE": {
-                    "preseq": "3.1.1"
+                    "preseq": "3.2.0"
                 },
                 "QUALIMAP_BAMQC_NOBED": {
                     "qualimap": 2.3
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FASTQ_METAGENOMICS": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FILTER_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_DAMAGE_FILTERED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_BAM_INPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DAMAGE_FILTERED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MAPAD": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MAPAD": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW_BAM_FILTERING": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "TAXPASTA_MERGE": {
-                    "taxpasta": "0.6.1"
+                    "taxpasta": "0.7.0"
                 },
                 "UNTAR_METAGENOMICS": {
-                    "untar": 1.3
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"

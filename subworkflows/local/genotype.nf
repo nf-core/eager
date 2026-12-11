@@ -25,7 +25,6 @@ workflow GENOTYPE {
     ch_dbsnp                  // [ [ meta ], dbsnp ]
 
     main:
-    ch_versions                        = Channel.empty()
     ch_multiqc_files                   = Channel.empty()
     ch_pileupcaller_genotypes          = Channel.empty()
     ch_eigenstrat_coverage_stats       = Channel.empty()
@@ -83,15 +82,14 @@ workflow GENOTYPE {
                 .multiMap {
                     ignore_me, combo_meta, bams, ref_meta, fasta, fai, dict, bed, snp ->
                         def bedfile = bed != "" ? bed : []
-                        bams:  [ combo_meta, bams, bedfile ]
-                        fasta: [ ref_meta, fasta ]
+                        bams:  [ combo_meta, bams, [], bedfile ]
+                        fasta: [ ref_meta, fasta, fai ]
                 }
 
             SAMTOOLS_MPILEUP_PILEUPCALLER(
                 ch_mpileup_inputs.bams,
                 ch_mpileup_inputs.fasta,
             )
-            // ch_versions = ch_versions.mix( SAMTOOLS_MPILEUP_PILEUPCALLER.out.versions.first() )
 
             ch_pileupcaller_input = SAMTOOLS_MPILEUP_PILEUPCALLER.out.mpileup
                 .map {
@@ -111,7 +109,6 @@ workflow GENOTYPE {
                 ch_pileupcaller_input.snpfile,
                 []
             )
-            ch_versions = ch_versions.mix( SEQUENCETOOLS_PILEUPCALLER.out.versions.first() )
 
             // Merge/rename genotyping datasets
             ch_final_genotypes = SEQUENCETOOLS_PILEUPCALLER.out.eigenstrat
@@ -131,14 +128,12 @@ workflow GENOTYPE {
                 meta, geno, snp, ind ->
                 [ meta + [ genotyper: "pileupcaller" ], geno , snp, ind ]
             }
-            ch_versions               = ch_versions.mix( COLLECT_GENOTYPES.out.versions.first() )
 
             // Calculate coverage stats for collected eigenstrat dataset
             EIGENSTRATDATABASETOOLS_EIGENSTRATSNPCOVERAGE(
                 ch_pileupcaller_genotypes
             )
             ch_eigenstrat_coverage_stats = EIGENSTRATDATABASETOOLS_EIGENSTRATSNPCOVERAGE.out.tsv
-            ch_versions                  = ch_versions.mix( EIGENSTRATDATABASETOOLS_EIGENSTRATSNPCOVERAGE.out.versions.first() )
             ch_multiqc_files             = ch_multiqc_files.mix( EIGENSTRATDATABASETOOLS_EIGENSTRATSNPCOVERAGE.out.json )
     }
 
@@ -183,7 +178,6 @@ workflow GENOTYPE {
             ch_input_for_targetcreator.dict,
             [[], []] // No known_vcf
         )
-        ch_versions = ch_versions.mix( GATK_REALIGNERTARGETCREATOR.out.versions.first() )
 
         // Join the bam/bai pairs to the intervals file, then redo multiMap to get the correct ordering for each bam/reference/intervals set.
         ch_input_for_indelrealigner = ch_bam_bai
@@ -208,7 +202,6 @@ workflow GENOTYPE {
             ch_input_for_indelrealigner.dict,
             [[], []] // No known_vcf
         )
-        ch_versions = ch_versions.mix( GATK_INDELREALIGNER.out.versions.first() )
 
         // Use realigned bams as input for UG. combine with reference info to get correct ordering.
         ch_bams_for_ug = GATK_INDELREALIGNER.out.bam
@@ -236,14 +229,12 @@ workflow GENOTYPE {
             [[], []]  // No comp
         )
         ch_gatk_ug_vcf = GATK_UNIFIEDGENOTYPER.out.vcf
-        ch_versions                        = ch_versions.mix( GATK_UNIFIEDGENOTYPER.out.versions.first() )
 
         // Index the VCFs
         BCFTOOLS_INDEX_UG( ch_gatk_ug_vcf )
-        ch_versions = ch_versions.mix( BCFTOOLS_INDEX_UG.out.versions.first() )
 
         // Add genotyper info to the meta
-        ch_genotypes_vcf = ch_gatk_ug_vcf.join(BCFTOOLS_INDEX_UG.out.tbi)
+        ch_genotypes_vcf = ch_gatk_ug_vcf.join(BCFTOOLS_INDEX_UG.out.index)
             .map {
                 meta, vcf, tbi ->
                 [ meta + [ genotyper: "ug" ], vcf , tbi ]
@@ -298,7 +289,6 @@ workflow GENOTYPE {
                 meta, vcf, tbi ->
                 [ meta + [ genotyper: "hc" ], vcf , tbi ]
             }
-        ch_versions                       = ch_versions.mix( GATK4_HAPLOTYPECALLER.out.versions.first() )
     }
 
     if ( params.genotyping_tool == 'freebayes' ) {
@@ -344,14 +334,12 @@ workflow GENOTYPE {
             [ [], [] ]  // No CNV file
             )
         ch_freebayes_genotypes = FREEBAYES.out.vcf
-        ch_versions            = ch_versions.mix( FREEBAYES.out.versions.first() )
 
         // Index the VCFs
         BCFTOOLS_INDEX_FREEBAYES( ch_freebayes_genotypes )
-        ch_versions = ch_versions.mix( BCFTOOLS_INDEX_FREEBAYES.out.versions.first() )
 
         // Add genotyper info to the meta
-        ch_genotypes_vcf = ch_freebayes_genotypes.join(BCFTOOLS_INDEX_FREEBAYES.out.tbi)
+        ch_genotypes_vcf = ch_freebayes_genotypes.join(BCFTOOLS_INDEX_FREEBAYES.out.index)
             .map {
                 meta, vcf, tbi ->
                 [ meta + [ genotyper: "freebayes" ], vcf , tbi ]
@@ -398,16 +386,15 @@ workflow GENOTYPE {
             .combine( ch_fasta_for_multimap , by:0 )
             .multiMap {
                 ignore_me, meta, bam, bai, ref_meta, fasta, fai, dict, dbsnp ->
-                    bam:   [ meta, bam ]
+                    bam:   [ meta, bam, bai ]
             }
 
         ANGSD_GL(
             ch_input_for_angsd.bam,
-            [[], []], // No fasta file
+            [[], [], []], // No fasta file
             [[], []], // No errors file
         )
         ch_angsd_genotype_likelihoods = ANGSD_GL.out.genotype_likelihood
-        ch_versions                   = ch_versions.mix( ANGSD_GL.out.versions.first() )
 
         // Add genotyper info to the meta
         ch_angsd_genotype_likelihoods = ch_angsd_genotype_likelihoods
@@ -440,7 +427,6 @@ workflow GENOTYPE {
         )
         ch_bcftools_stats = BCFTOOLS_STATS_GENOTYPING.out.stats
         ch_multiqc_files  = ch_multiqc_files.mix(BCFTOOLS_STATS_GENOTYPING.out.stats)
-        ch_versions       = ch_versions.mix( BCFTOOLS_STATS_GENOTYPING.out.versions.first() )
     }
 
     emit:
@@ -449,6 +435,5 @@ workflow GENOTYPE {
     vcf_stats           = ch_bcftools_stats             // [ [ meta ], stats ]
     glf                 = ch_angsd_genotype_likelihoods // [ [ meta ], glf ]
     eigenstrat_coverage = ch_eigenstrat_coverage_stats  // [ [ meta ], stats ]
-    versions            = ch_versions
     mqc                 = ch_multiqc_files
 }
