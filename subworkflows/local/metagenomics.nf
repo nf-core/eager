@@ -27,7 +27,6 @@ workflow METAGENOMICS {
         METAGENOMICS_COMPLEXITYFILTER( ch_bamfiltered_for_metagenomics )
         ch_reads_for_metagenomics = METAGENOMICS_COMPLEXITYFILTER.out.fastq
         ch_versions = ch_versions.mix(METAGENOMICS_COMPLEXITYFILTER.out.versions.first())
-        ch_multiqc_files = ch_multiqc_files.mix(METAGENOMICS_COMPLEXITYFILTER.out.fastq.collect{it[1]}.ifEmpty([]))
     } else {
         ch_reads_for_metagenomics = ch_bamfiltered_for_metagenomics
     }
