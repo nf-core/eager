@@ -340,13 +340,17 @@
                 "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.json",
                 "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.log",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_filtered.flagstat",
-                "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT_filtered.flagstat"
+                "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT_filtered.flagstat",
+                "JK2782_Mammoth_MT_Krause_hostremoved.r1.fq.gz",
+                "JK2782_Mammoth_MT_Krause_hostremoved.r2.fq.gz",
+                "JK2782_hs37d5_chr21-MT_hostremoved.r1.fq.gz",
+                "JK2782_hs37d5_chr21-MT_hostremoved.r2.fq.gz"
             ]
         ],
-        "timestamp": "2026-09-25T09:22:44.797759307",
+        "timestamp": "2026-11-27T14:34:04.62330978",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "read_filtering": {
@@ -432,10 +436,10 @@
                 "JK2782_hs37d5_chr21-MT.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-10-09T10:23:00.526060636",
+        "timestamp": "2026-11-27T14:34:04.859740673",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.7"
+            "nextflow": "26.10.7"
         }
     },
     "final_bams": {
@@ -744,6 +748,11 @@
                 "GUNZIP_FASTA": {
                     "gunzip": 1.1
                 },
+                "HOST_REMOVAL": {
+                    "pysam": "0.16.0",
+                    "python": "3.9.15",
+                    "xopen": "1.1.0"
+                },
                 "KRAKENUNIQ_PRELOADEDKRAKENUNIQ": {
                     "krakenuniq": "1.0.4"
                 },
@@ -809,10 +818,10 @@
                 }
             }
         ],
-        "timestamp": "2026-09-11T19:28:12.309673",
+        "timestamp": "2026-11-27T14:34:05.133918948",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.4"
+            "nextflow": "26.10.7"
         }
     },
     "authentication": {
@@ -937,10 +946,10 @@
                 "qualimapReport.html"
             ]
         ],
-        "timestamp": "2026-09-11T19:28:11.86939",
+        "timestamp": "2026-11-27T14:34:04.768337623",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.4"
+            "nextflow": "26.10.7"
         }
     }
 }

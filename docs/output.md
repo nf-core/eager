@@ -84,10 +84,10 @@ In many cases indexing the reference genome for alignment can be the longest ste
 
 - `reference/`
   - `<reference_id>/`
-    - `fasta/`: _Only present if no elongated fasta was provided._
-      - `*.{fasta,fna,fa,fa}`: Uncompressed elongated FASTA file.
-    - `bwa/`: _Only present if no elongated fasta index dir was provided._
-      - `*.fasta.{amb,ann,bwt,pac,sa}`: BWA aligner(s) elongated reference index files from `bwa index`.
+    - `fasta/`
+      - `*_<elongation_factor>.{fasta,fna,fas,fa}`: Elongated reference FASTA file.
+    - `elongated/bwa/`:
+      - `*_<elongation_factor>.{amb,ann,bwt,pac,sa}`: BWA reference index files of the elongated reference from `bwa index`.
 
 </details>
 
@@ -617,7 +617,7 @@ maltExtract applies various heuristics of ancient authenticity and presence to M
 <details markdown="1">
 <summary>Output files</summary>
 
-- `metagenomics/postprocessing/maltextract/`
+- `metagenomics/maltextract/`
   - `stats/`: Results output by maltextract
     - `ancient/`: Directory containing summary TSV tables for reads with evidence of aDNA damage
     - `default/`: Directory containing summary TSV tables for all reads
