@@ -193,6 +193,11 @@
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.flagstat",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.flagstat",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.flagstat",
+                "heatmap_overview_Wevid.json",
+                "heatmap_overview_Wevid.pdf",
+                "heatmap_overview_Wevid.tsv",
+                "stp1_JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_complexity.rma6_Homo_sapiens_summary.pdf",
+                "stp1_JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_complexity.rma6_Homo_sapiens_summary.pdf",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_complexity.fastq.gz",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_complexity.fastq.gz",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_complexity.fastq.gz",
@@ -515,6 +520,8 @@
     "metagenomics": {
         "content": [
             [
+                "heatmap_overview_Wevid.json:md5,e582a8bb65b9eb1f988c4bff054df4b2",
+                "heatmap_overview_Wevid.tsv:md5,2e973f4d2c749c6e2e892298198ec736",
                 "RunSummary.txt:md5,440262f771c816c12f73c9907676f0a7",
                 "TotalCount.txt:md5,a86598fa53e5a210ec056b0b92f9d50f",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_complexity.rma6_coverageHist.txt:md5,0dfeef0e05d01e17a39abe414f97e132",
@@ -591,6 +598,9 @@
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_complexity.txt.gz:md5,a122f5a89977814fcc91fc49653576a9"
             ],
             [
+                "heatmap_overview_Wevid.pdf",
+                "stp1_JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_complexity.rma6_Homo_sapiens_summary.pdf",
+                "stp1_JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_complexity.rma6_Homo_sapiens_summary.pdf",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_complexity.fastq.gz",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_complexity.fastq.gz",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_complexity.fastq.gz",
