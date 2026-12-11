@@ -692,15 +692,15 @@
                 },
                 "bamfiltering_genomicbamfilterflag": {
                     "type": "integer",
-                    "default": 4,
+                    "default": 0,
                     "fa_icon": "fas fa-flag",
-                    "description": "Specify the SAM format flag of reads to remove during BAM filtering for downstream genomic steps.",
-                    "help_text": "Specify to customise the exact SAM format flag of reads you wish to _remove_ from your BAM file to for downstream _genomic_ analyses.\n\nYou can explore more using a tool from the Broad Institute [here](https://broadinstitute.github.io/picard/explain-flags.html)\n\n> ⚠️ Modify at your own risk, alternative flags are not necessarily supported in downstream steps!\n\n> Modifies samtools parameter: `-F`"
+                    "description": "Specify an additional SAM format flag of reads to remove during BAM filtering for downstream genomic steps.",
+                    "help_text": "Specify the SAM format flag of reads you wish to _remove_ from your BAM file for downstream _genomic_ analyses, in addition to unmapped reads. For example, `256` removes secondary alignments and `512` removes reads failing platform/vendor quality checks. To combine several flags supply their sum (e.g. `768`).\n\nBy default this is set to `0`, i.e., no additional reads are removed.\n\nThis filter is independent of the removal of unmapped reads (flag `4`), which is controlled with `--bamfiltering_retainunmappedgenomicbam`: unless that parameter is supplied, unmapped reads are removed regardless of the value given here. Supplying a flag that includes `4` together with `--bamfiltering_retainunmappedgenomicbam` is contradictory and will result in an error.\n\nYou can explore more using a tool from the Broad Institute [here](https://broadinstitute.github.io/picard/explain-flags.html)\n\n> ⚠️ Modify at your own risk, alternative flags are not necessarily supported in downstream steps!\n\n> Modifies samtools view parameter: `-F`"
                 },
                 "bamfiltering_retainunmappedgenomicbam": {
                     "type": "boolean",
                     "description": "Specify to retain unmapped reads in the BAM file used for downstream genomic analyses.",
-                    "help_text": "Specify to retain unmapped reads (optionally also length filtered) in the genomic BAM for downstream analysis. By default, the pipeline only keeps mapped reads for downstream analysis.\n\nThis is also turned on if `--metagenomics_input` is set to `all`.\n\n> ⚠️ This will likely slow down run time of downstream pipeline steps!\n\n> Modifies tool parameter(s):\n> - samtools view: `-f 4` / `-F 4`",
+                    "help_text": "Specify to retain unmapped reads (optionally also length filtered) in the genomic BAM for downstream analysis. By default, the pipeline only keeps mapped reads for downstream analysis.\n\nThis only controls the removal of unmapped reads (SAM flag `4`). Any additional flag given with `--bamfiltering_genomicbamfilterflag` is still applied, and that flag must not include `4` when this parameter is supplied.\n\nThis is also turned on if `--metagenomics_input` is set to `all`.\n\n> ⚠️ This will likely slow down run time of downstream pipeline steps!\n\n> Modifies tool parameter(s):\n> - samtools view: `-F 4`",
                     "fa_icon": "fas fa-piggy-bank"
                 },
                 "bamfiltering_generatefastq": {
