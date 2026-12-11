@@ -15,7 +15,7 @@ process PRINT_CONTAMINATION_ANGSD {
     tuple val("${task.process}"), val('python'), eval("python --version | sed 's/Python //g'"), topic: versions, emit: versions_python
 
     when:
-    params.run_contamination_estimation_angsd
+    params.run_contaminationestimation_angsd
 
     script:
 

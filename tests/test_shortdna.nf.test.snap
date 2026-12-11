@@ -474,9 +474,7 @@
                 "JK2782_JK2782_TGGCCGATCAACGA_L1_2_fastqc.html",
                 "JK2782_JK2782_TGGCCGATCAACGA_L1_2_fastqc.zip",
                 "JK2802_JK2802_AGAATAACCTACCA_L2_fastqc.html",
-                "JK2802_JK2802_AGAATAACCTACCA_L2_fastqc.zip",
-                "JK2782.bam",
-                "JK2802.bam"
+                "JK2802_JK2802_AGAATAACCTACCA_L2_fastqc.zip"
             ]
         ],
         "timestamp": "2026-11-27T15:40:52.736301199",

@@ -80,9 +80,9 @@ workflow REFERENCE_INDEXING_SINGLE {
                                 .join(ch_fasta_mapperindexdir, failOnMismatch: true)
                                 .map{
                                     meta, fasta_, fai, dict, mapper_index ->
-                                    def contamination_estimation_angsd_hapmap = params.contamination_estimation_angsd_hapmap != null ? file( params.contamination_estimation_angsd_hapmap, checkIfExists: true ) : ""
-                                    def pmd_masked_fasta                      = params.damage_manipulation_pmdtools_masked_reference != null ? file(params.damage_manipulation_pmdtools_masked_reference, checkIfExists: true ) : ""
-                                    def pmd_bed_for_masking                   = params.damage_manipulation_pmdtools_reference_mask != null ? file(params.damage_manipulation_pmdtools_reference_mask, checkIfExists: true ) : ""
+                                    def contamination_estimation_angsd_hapmap = params.contaminationestimation_angsd_hapmap != null ? file( params.contaminationestimation_angsd_hapmap, checkIfExists: true ) : ""
+                                    def pmd_masked_fasta                      = params.damagemanipulation_pmdfilter_masked_reference != null ? file(params.damagemanipulation_pmdfilter_masked_reference, checkIfExists: true ) : ""
+                                    def pmd_bed_for_masking                   = params.damagemanipulation_pmdfilter_reference_mask != null ? file(params.damagemanipulation_pmdfilter_reference_mask, checkIfExists: true ) : ""
                                     def capture_bed                           = params.snpcapture_bed != null ? file(params.snpcapture_bed, checkIfExists: true ) : ""
                                     def pileupcaller_bed                      = params.genotyping_pileupcaller_bedfile != null ? file(params.genotyping_pileupcaller_bedfile, checkIfExists: true ) : ""
                                     def pileupcaller_snp                      = params.genotyping_pileupcaller_snpfile != null ? file(params.genotyping_pileupcaller_snpfile, checkIfExists: true ) : ""

@@ -16,7 +16,7 @@ workflow ESTIMATE_CONTAMINATION {
     main:
     ch_multiqc_files  = Channel.empty()
 
-    if ( params.run_contamination_estimation_angsd ) {
+    if ( params.run_contaminationestimation_angsd ) {
         angsd_input_hapmap = hapmap_input
             .map {
                 // Prepend a new meta that contains the meta.id value as the new_meta.reference attribute

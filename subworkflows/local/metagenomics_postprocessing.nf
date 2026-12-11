@@ -15,7 +15,7 @@ workflow METAGENOMICS_POSTPROCESSING {
     ch_multiqc_files = Channel.empty()
 
     // For MALT we have an additional step that includes maltextract+amps
-    if ( params.metagenomics_run_postprocessing && params.metagenomics_profiling_tool == 'malt' ) {
+    if ( params.run_metagenomics_postprocessing && params.metagenomics_profiling_tool == 'malt' ) {
 
         // Malt could have been executed multiple times (group_size paramter and strandedness)
         // We want to combine the chunks, but run MaltExtract on double and singlestranded individually

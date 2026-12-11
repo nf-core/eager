@@ -27,7 +27,7 @@ workflow MAP {
     main:
     ch_multiqc_files  = Channel.empty()
 
-    if ( params.run_fastq_sharding ) {
+    if ( params.run_fastqsharding ) {
 
         ch_input_for_sharding = reads
 
@@ -149,9 +149,15 @@ workflow MAP {
                                 .map {
                                     meta, bam ->
                                     def new_meta = meta.clone().findAll{ it.key !in ['lane', 'colour_chemistry', 'shard_number'] }
-                                    [ new_meta, bam ]
+                                    // Group without single_end: lanes of a library differ in it when read pairs were not merged
+                                    [ new_meta - new_meta.subMap('single_end'), new_meta, bam ]
                                 }
                                 .groupTuple()
+                                .map {
+                                    // A library with at least one paired-end lane is paired-end from here on
+                                    _key, metas, bam ->
+                                    [ metas[0] + [ single_end: metas.every { lane_meta -> lane_meta.single_end } ], bam ]
+                                }
                                 .branch {
                                     meta, bam ->
                                         merge: bam.size() > 1

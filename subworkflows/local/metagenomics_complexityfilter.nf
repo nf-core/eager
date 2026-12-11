@@ -11,11 +11,11 @@ workflow METAGENOMICS_COMPLEXITYFILTER {
     // Take the selected complexity filter tool
     //
 
-    if (params.metagenomics_complexity_tool == 'bbduk') {
+    if (params.metagenomics_complexityfilter_tool == 'bbduk') {
         BBMAP_BBDUK( ch_bamfiltered_for_metagenomics, [] )
         ch_reads_for_metagenomics = BBMAP_BBDUK.out.reads
     }
-    else if ( params.metagenomics_complexity_tool == 'prinseq' ) {
+    else if ( params.metagenomics_complexityfilter_tool == 'prinseq' ) {
         PRINSEQPLUSPLUS ( ch_bamfiltered_for_metagenomics )
         ch_reads_for_metagenomics = PRINSEQPLUSPLUS.out.good_reads
     }
