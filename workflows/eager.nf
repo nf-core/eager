@@ -391,7 +391,7 @@ workflow EAGER {
             }
 
         MTNUCRATIO(mtnucratio_input.bam, mtnucratio_input.mito_header.map { it[1] })
-        ch_multiqc_files = ch_multiqc_files.mix(MTNUCRATIO.out.mtnucratio.collect { it[1] }.ifEmpty([]))
+        ch_multiqc_files = ch_multiqc_files.mix(MTNUCRATIO.out.json.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(MTNUCRATIO.out.versions)
     }
 
