@@ -459,13 +459,13 @@
             "description": "Options for aligning reads against reference genome(s)",
             "default": "",
             "properties": {
-                "run_fastq_sharding": {
+                "run_fastqsharding": {
                     "type": "boolean",
                     "description": "Specify to turn on FASTQ sharding.",
                     "fa_icon": "fas fa-power-off",
                     "help_text": "Sharding will split the FASTQs into smaller chunks before mapping. These chunks are then mapped in parallel. This approach can speed up the mapping process for larger FASTQ files."
                 },
-                "fastq_shard_size": {
+                "fastqsharding_size": {
                     "type": "integer",
                     "default": 1000000,
                     "description": "Specify the number of reads in each shard when splitting.",
@@ -742,29 +742,29 @@
                     "type": "boolean",
                     "description": "Specify to turn on saving of input for metagenomics.",
                     "fa_icon": "fas fa-power-off",
-                    "help_text": "Specify to turn on the saving of input files used for metagenomics screening subworkflow of the pipeline.\n\nThe reads saved will be PRIOR to any complexity filtering steps part of the metagenomics pipeline. Please see `metagenomics_complexity_savefastq` if you are interesting in saving only post-complexity filtered reads."
+                    "help_text": "Specify to turn on the saving of input files used for metagenomics screening subworkflow of the pipeline.\n\nThe reads saved will be PRIOR to any complexity filtering steps part of the metagenomics pipeline. Please see `metagenomics_complexityfilter_savefastq` if you are interesting in saving only post-complexity filtered reads."
                 },
-                "run_metagenomics_complexityfiltering": {
+                "run_metagenomics_complexityfilter": {
                     "type": "boolean",
                     "fa_icon": "fas fa-power-off",
-                    "help_text": "Specify to turn on a subworkflow of the pipeline that filters the FASTQ files for complexity before the metagenomics profiling.\nUse the `--metagenomics_complexity_tool` parameter to select a method.",
+                    "help_text": "Specify to turn on a subworkflow of the pipeline that filters the FASTQ files for complexity before the metagenomics profiling.\nUse the `--metagenomics_complexityfilter_tool` parameter to select a method.",
                     "description": "Specify to run a complexity filter on the metagenomics input files before classification."
                 },
-                "metagenomics_complexity_savefastq": {
+                "metagenomics_complexityfilter_savefastq": {
                     "type": "boolean",
                     "fa_icon": "fas fa-save",
                     "description": "Specify to save FASTQ files containing the complexity-filtered reads before metagenomic classification.",
                     "help_text": "Specify to save the complexity-filtered FASTQ files to the results directory."
                 },
-                "metagenomics_complexity_tool": {
+                "metagenomics_complexityfilter_tool": {
                     "type": "string",
                     "default": "bbduk",
                     "description": "Specify which tool to use for trimming, filtering or reformatting of FASTQ reads that go into metagenomics screening.",
                     "enum": ["bbduk", "prinseq"],
                     "fa_icon": "fas fa-hammer",
-                    "help_text": "Specify to select which tool is used to generate a final set of reads for the metagenomic classifier after any necessary trimming, filtering or reformatting of the reads.\n\nThis intermediate file is not saved in the results directory unless marked with `--metagenomics_complexity_savefastq`."
+                    "help_text": "Specify to select which tool is used to generate a final set of reads for the metagenomic classifier after any necessary trimming, filtering or reformatting of the reads.\n\nThis intermediate file is not saved in the results directory unless marked with `--metagenomics_complexityfilter_savefastq`."
                 },
-                "metagenomics_complexity_entropy": {
+                "metagenomics_complexityfilter_entropy": {
                     "type": "number",
                     "fa_icon": "fas fa-sort-numeric-up",
                     "description": "Specify the entropy threshold under which a sequencing read will be complexity-filtered out.",
@@ -777,7 +777,7 @@
                     "enum": ["entropy", "dust"],
                     "fa_icon": "fas fa-toggle-on",
                     "description": "Specify the complexity filter mode for PRINSEQ++.",
-                    "help_text": "Specify the complexity filter mode for PRINSEQ++.\n\nUse the selected mode together with the correct flag:\n'dust' requires the `--metagenomics_prinseq_dustscore` parameter set\n'entropy' requires the `--metagenomics_complexity_entropy` parameter set\n\n> Modifies parameters:\n> - PRINSEQ++: `-lc_entropy`\n> - PRINSEQ++: `-lc_dust`"
+                    "help_text": "Specify the complexity filter mode for PRINSEQ++.\n\nUse the selected mode together with the correct flag:\n'dust' requires the `--metagenomics_prinseq_dustscore` parameter set\n'entropy' requires the `--metagenomics_complexityfilter_entropy` parameter set\n\n> Modifies parameters:\n> - PRINSEQ++: `-lc_entropy`\n> - PRINSEQ++: `-lc_dust`"
                 },
                 "metagenomics_prinseq_dustscore": {
                     "type": "number",
@@ -905,7 +905,7 @@
                     "fa_icon": "fas fa-barcode",
                     "help_text": "Very many (large) fastq files run through MALT at the same time can lead to excessively long runtimes. This parameter allows for parallelization of MALT runs. Please note, MALT is resource heavy and setting this value N above the default (0) will spawn multiple metagenomics_malt_group_size jobs where N is the number of samples per group. Please only use this if it is necessary to avoid runtime limits on your HPC cluster since the overhead of loading a database is high."
                 },
-                "metagenomics_run_postprocessing": {
+                "run_metagenomics_postprocessing": {
                     "type": "boolean",
                     "description": "Activate post-processing of metagenomics profiling tool selected.",
                     "help_text": "Activate the corresponding post-processing tool for your metagenomics profiling software. \n\nmalt --> maltextract\nkrakenuniq/kraken2/metaphlan --> taxpasta\n\nNote: Postprocessing is automatically carried out when using  `kraken2` and `krakenuniq` ",
@@ -914,13 +914,13 @@
                 "metagenomics_maltextract_taxonlist": {
                     "type": "string",
                     "description": "Path to a text file with taxa of interest (one taxon per row, NCBI taxonomy name format)",
-                    "help_text": "Path to a `.txt` file with taxa of interest you wish to assess for aDNA characteristics. In `.txt` file should be one taxon per row, and the taxon should be in a valid [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) name format corresponding to a taxonomic node in your MALT database. An example can be found on the [HOPS github](https://raw.githubusercontent.com/rhuebler/HOPS/external/Resources/default_list.txt).\\n\\nNecessary when `--metagenomics_profiling_tool malt` specified and `--metagenomics_run_postprocessing` flagged.\n\n Modifies tool parameter(s):\n> - MaltExtract: `-t`",
+                    "help_text": "Path to a `.txt` file with taxa of interest you wish to assess for aDNA characteristics. In `.txt` file should be one taxon per row, and the taxon should be in a valid [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) name format corresponding to a taxonomic node in your MALT database. An example can be found on the [HOPS github](https://raw.githubusercontent.com/rhuebler/HOPS/external/Resources/default_list.txt).\\n\\nNecessary when `--metagenomics_profiling_tool malt` specified and `--run_metagenomics_postprocessing` flagged.\n\n Modifies tool parameter(s):\n> - MaltExtract: `-t`",
                     "fa_icon": "fas fa-align-left"
                 },
                 "metagenomics_maltextract_ncbidir": {
                     "type": "string",
                     "description": "Path to directory containing containing NCBI resource files (ncbi.tre and ncbi.map; available: https://github.com/rhuebler/HOPS/)",
-                    "help_text": "Path to directory containing containing the NCBI resource tree and taxonomy table files (ncbi.tre and ncbi.map; available at the [HOPS repository](https://github.com/rhuebler/HOPS/Resources)).\\n\\nNecessary when `--metagenomics_profiling_tool malt` and `--metagenomics_run_postprocessing` specified.\n\n Modifies tool parameter(s):\n> - MaltExtract: `-r`",
+                    "help_text": "Path to directory containing containing the NCBI resource tree and taxonomy table files (ncbi.tre and ncbi.map; available at the [HOPS repository](https://github.com/rhuebler/HOPS/Resources)).\\n\\nNecessary when `--metagenomics_profiling_tool malt` and `--run_metagenomics_postprocessing` specified.\n\n Modifies tool parameter(s):\n> - MaltExtract: `-r`",
                     "fa_icon": "fab fa-buffer"
                 },
                 "metagenomics_maltextract_filter": {
@@ -1017,47 +1017,47 @@
             "default": "",
             "fa_icon": "fas fa-chart-line",
             "properties": {
-                "run_mapdamage_rescaling": {
+                "run_damagemanipulation_rescale": {
                     "type": "boolean",
                     "fa_icon": "fas fa-power-off",
                     "description": "Specify to turn on damage rescaling of BAM files using mapDamage2 to probabilistically remove damage.",
                     "help_text": "Specify to turn on mapDamage2's BAM rescaling functionality. This probabilistically replaces Ts back to Cs depending on the likelihood this reference-mismatch was originally caused by damage. If the library is specified to be single-stranded, this will automatically use the `--single-stranded` mode.\nThis process will ameliorate the effects of aDNA damage, but also increase reference-bias.\n\n**This functionality does not have any MultiQC output.**\n ⚠️ Rescaled libraries will not be merged with non-scaled libraries of the same sample for downstream genotyping, as the model may be different for each library. If you wish to merge these, please do this manually and re-run nf-core/eager using the merged BAMs as input.\n\n> Modifies mapDamage2 parameter: `--rescale`"
                 },
-                "damage_manipulation_rescale_seqlength": {
+                "damagemanipulation_rescale_seqlength": {
                     "type": "integer",
                     "default": 12,
                     "description": "Specify the length of read sequence to use from each side for rescaling.",
                     "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale at both ends. This can be overridden by `--rescalelength*p`.\n\n> Modifies mapDamage2 parameter: `--seq-length`",
                     "fa_icon": "fas fa-ruler-horizontal"
                 },
-                "damage_manipulation_rescale_length_5p": {
+                "damagemanipulation_rescale_length_5p": {
                     "type": "integer",
                     "default": 0,
                     "description": "Specify the length of read for mapDamage2 to rescale from 5 prime end.",
                     "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--rescale_seqlength`.\n\n> Modifies mapDamage2 parameter: `--rescale-length-5p`",
                     "fa_icon": "fas fa-balance-scale-right"
                 },
-                "damage_manipulation_rescale_length_3p": {
+                "damagemanipulation_rescale_length_3p": {
                     "type": "integer",
                     "default": 0,
                     "description": "Specify the length of read for mapDamage2 to rescale from 3 prime end.",
                     "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--rescale_seqlength`.\n\n> Modifies mapDamage2 parameter `--rescale-length-3p`",
                     "fa_icon": "fas fa-balance-scale-left"
                 },
-                "run_pmd_filtering": {
+                "run_damagemanipulation_pmdtools": {
                     "type": "boolean",
                     "description": "Specify to turn on PMDtools filtering.",
                     "help_text": "Specify to run PMDtools for damage-based read filtering in sequencing libraries.",
                     "fa_icon": "fas fa-power-off"
                 },
-                "damage_manipulation_pmdtools_threshold": {
+                "damagemanipulation_pmdtools_threshold": {
                     "type": "integer",
                     "default": 3,
                     "fa_icon": "far fa-chart-bar",
                     "description": "Specify PMD score threshold for PMDtools.",
                     "help_text": "Specify the PMDScore threshold to use when filtering BAM files for DNA damage. Only reads which surpass this damage score are considered for downstream analysis.\n\n> Modifies PMDtools parameter: `--threshold`"
                 },
-                "damage_manipulation_pmdtools_masked_reference": {
+                "damagemanipulation_pmdtools_masked_reference": {
                     "type": "string",
                     "fa_icon": "fas fa-mask",
                     "help_text": "Specify a FASTA file to use as reference for `samtools calmd` prior to PMD filtering.\nSetting the SNPs that are part of the used capture set as `N` can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.",
@@ -1065,7 +1065,7 @@
                     "pattern": "^\\S+\\.fa(sta)?$",
                     "format": "file-path"
                 },
-                "damage_manipulation_pmdtools_reference_mask": {
+                "damagemanipulation_pmdtools_reference_mask": {
                     "type": "string",
                     "fa_icon": "fas fa-mask",
                     "help_text": "Specify a BED file to activate masking of the reference FASTA at the contained sites prior to running PMDtools. Positions that are in the provided BED file will be replaced by Ns in the reference genome.\nThis can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a transition SNP to be counted as damage. Masking of the reference is done using `bedtools maskfasta`.",
@@ -1073,69 +1073,69 @@
                     "pattern": "^\\S+\\.bed(\\.gz)?$",
                     "format": "file-path"
                 },
-                "run_trim_bam": {
+                "run_damagemanipulation_bamutils": {
                     "type": "boolean",
                     "fa_icon": "fas fa-power-off",
                     "description": "Specify to turn on BAM trimming for non-UDG or half-UDG libraries.",
                     "help_text": "Specify to turn on the BAM trimming of [n] bases from reads in the deduplicated BAM file. Damage assessment in PMDtools or DamageProfiler remains untouched, as data is routed through this independently. BAM trimming is typically performed to reduce errors during genotyping that can be caused by aDNA damage.\n\nBAM trimming will only affect libraries with 'damage_treatment' of  'none' or 'half'. Complete UDG treatment ('full') should have removed all damage during library construction, so trimming of 0 bp is performed. The amount of bases that will be trimmed off from each side of the molecule should be set separately for libraries depending on their 'strandedness' and 'damage_treatment'.\n\n> Note: additional artefacts such as barcodes or adapters should be removed prior to mapping and not in this step."
                 },
-                "damage_manipulation_bamutils_trim_double_stranded_none_udg_left": {
+                "damagemanipulation_bamutils_trim_double_stranded_none_udg_left": {
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-cut",
                     "description": "Specify the number of bases to clip off reads from 'left' (5 prime) end of reads for double-stranded non-UDG libraries.",
                     "help_text": "Specify the number of bases to clip off reads from 'left' (5 prime) end of reads for double-stranded non-UDG libraries. By default, this is set to 0, and therefore clips off no bases on the left side of reads from double-stranded libraries whose UDG treatment is set to 'none'. Note that reverse reads will automatically be clipped off at the reverse side with this (automatically reverses left and right for the reverse read).\n\n> Modifies bamUtil's trimBam parameter: `-L`"
                 },
-                "damage_manipulation_bamutils_trim_double_stranded_none_udg_right": {
+                "damagemanipulation_bamutils_trim_double_stranded_none_udg_right": {
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-cut",
                     "description": "Specify the number of bases to clip off reads from 'right' (3 prime) end of reads for double-stranded non-UDG libraries.",
                     "help_text": "Specify the number of bases to clip off reads from 'right' (3 prime) end of reads for double-stranded non-UDG libraries. By default, this is set to 0, and therefore clips off no bases on the right side of reads from double-stranded libraries whose UDG treatment is set to 'none'. Note that reverse reads will automatically be clipped off at the reverse side with this (automatically reverses left and right for the reverse read).\n\n> Modifies bamUtil's trimBam parameter: `-R`"
                 },
-                "damage_manipulation_bamutils_trim_double_stranded_half_udg_left": {
+                "damagemanipulation_bamutils_trim_double_stranded_half_udg_left": {
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-cut",
                     "help_text": "Specify the number of bases to clip off reads from 'left' (5 prime) end of read for double-stranded half-UDG libraries. By default, this is set to 0, and therefore clips off no bases on the left side of reads from double-stranded libraries whose UDG treatment is set to 'half'. Note that reverse reads will automatically be clipped off at the reverse side with this (automatically reverses left and right for the reverse read).\n\n> Modifies bamUtil's trimBam parameter: `-L`",
                     "description": "Specify the number of bases to clip off reads from 'left' (5 prime) end of read for double-stranded half-UDG libraries."
                 },
-                "damage_manipulation_bamutils_trim_double_stranded_half_udg_right": {
+                "damagemanipulation_bamutils_trim_double_stranded_half_udg_right": {
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-cut",
                     "description": "Specify the number of bases to clip off reads from 'right' (3 prime) end of read for double-stranded half-UDG libraries.",
                     "help_text": "Specify the number of bases to clip off reads from 'right' (3 prime) end of read for double-stranded half-UDG libraries. By default, this is set to 0, and therefore clips off no bases on the right side of reads from double-stranded libraries whose UDG treatment is set to 'half'. Note that reverse reads will automatically be clipped off at the reverse side with this (automatically reverses left and right for the reverse read).\n\n> Modifies bamUtil's trimBam parameter: `-R`"
                 },
-                "damage_manipulation_bamutils_trim_single_stranded_none_udg_left": {
+                "damagemanipulation_bamutils_trim_single_stranded_none_udg_left": {
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-cut",
                     "help_text": "Specify the number of bases to clip off reads from 'left' (5 prime) end of read for single-stranded non-UDG libraries. By default, this is set to 0, and therefore clips off no bases on the left side of reads from single-stranded libraries whose UDG treatment is set to 'none'. Note that reverse reads will automatically be clipped off at the reverse side with this (automatically reverses left and right for the reverse read).\n\n> Modifies bamUtil's trimBam parameter: `-L`",
                     "description": "Specify the number of bases to clip off reads from 'left' (5 prime) end of read for single-stranded non-UDG libraries."
                 },
-                "damage_manipulation_bamutils_trim_single_stranded_none_udg_right": {
+                "damagemanipulation_bamutils_trim_single_stranded_none_udg_right": {
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-cut",
                     "description": "Specify the number of bases to clip off reads from 'right' (3 prime) end of read for single-stranded non-UDG libraries.",
                     "help_text": "Specify the number of bases to clip off reads from 'right' (3 prime) end of read for single-stranded non-UDG libraries. By default, this is set to 0, and therefore clips off no bases on the right side of reads from single-stranded libraries whose UDG treatment is set to 'none'. Note that reverse reads will automatically be clipped off at the reverse side with this (automatically reverses left and right for the reverse read).\n\n> Modifies bamUtil's trimBam parameter: `-R`"
                 },
-                "damage_manipulation_bamutils_trim_single_stranded_half_udg_left": {
+                "damagemanipulation_bamutils_trim_single_stranded_half_udg_left": {
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-cut",
                     "help_text": "Specify the number of bases to clip off reads from 'left' (5 prime) end of read for single-stranded half-UDG libraries. By default, this is set to 0, and therefore clips off no bases on the left side of reads from single-stranded libraries whose UDG treatment is set to 'half'. Note that reverse reads will automatically be clipped off at the reverse side with this (automatically reverses left and right for the reverse read).\n\n> Modifies bamUtil's trimBam parameter: `-L`",
                     "description": "Specify the number of bases to clip off reads from 'left' (5 prime) end of read for single-stranded half-UDG libraries."
                 },
-                "damage_manipulation_bamutils_trim_single_stranded_half_udg_right": {
+                "damagemanipulation_bamutils_trim_single_stranded_half_udg_right": {
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-cut",
                     "description": "Specify the number of bases to clip off reads from 'right' (3 prime) end of read for single-stranded half-UDG libraries.",
                     "help_text": "Specify the number of bases to clip off reads from 'right' (3 prime) end of read for single-stranded half-UDG libraries. By default, this is set to 0, and therefore clips off no bases on the right side of reads from single-stranded libraries whose UDG treatment is set to 'half'. Note that reverse reads will automatically be clipped off at the reverse side with this (automatically reverses left and right for the reverse read).\n\n> Modifies bamUtil's trimBam parameter: `-R`"
                 },
-                "damage_manipulation_bamutils_softclip": {
+                "damagemanipulation_bamutils_softclip": {
                     "type": "boolean",
                     "fa_icon": "fas fa-mask",
                     "description": "Specify to turn on soft-trimming instead of hard masking.",
@@ -1169,7 +1169,7 @@
                     "help_text": "Specify which genotyper to use. Current options are: pileupCaller, ANGSD, GATK UnifiedGenotyper (v3.5), GATK HaplotypeCaller (v4) or FreeBayes.\n\n> Note that while UnifiedGenotyper is more suitable for low-coverage ancient DNA (HaplotypeCaller does de novo assembly around each variant site), be aware GATK v3.5 it is officially deprecated by the Broad Institute (but is used here for compatibility with MultiVCFAnalyzer).",
                     "description": "Specify which genotyper to use."
                 },
-                "skip_bcftools_stats": {
+                "skip_genotyping_bcftoolsstats": {
                     "type": "boolean",
                     "fa_icon": "fas fa-forward",
                     "description": "Specify to skip generation of VCF-based variant calling statistics with bcftools.",
@@ -1357,7 +1357,7 @@
             "description": "Options for the calculation of mapping statistics",
             "default": "",
             "properties": {
-                "mapstats_skip_preseq": {
+                "skip_mapstats_preseq": {
                     "type": "boolean",
                     "help_text": "Specify to turn off the computation of library complexity estimation.",
                     "description": "Specify to turn off the computation of library complexity estimation with preseq.",
@@ -1482,7 +1482,7 @@
             "description": "Options for calculating reference annotation statistics (e.g. gene coverages)",
             "default": "",
             "properties": {
-                "run_bedtools_coverage": {
+                "run_mapstats_bedtools": {
                     "type": "boolean",
                     "description": "Specify to turn on calculation of number of reads, depth and breadth coverage of features in reference with bedtools.",
                     "fa_icon": "fas fa-power-off",
@@ -1504,13 +1504,13 @@
             "description": "Options for removing host-mapped reads",
             "default": "",
             "properties": {
-                "run_host_removal": {
+                "run_hostremoval": {
                     "type": "boolean",
                     "description": "Specify to turn on creation of pre-adapter-removal and/or read-pair-merging FASTQ files without reads that mapped to reference (e.g. for public upload of privacy sensitive non-host data).",
                     "help_text": "Specify to recreate pre-adapter-removal and/or read-pair-merging FASTQ files but without reads that mapped to reference (e.g. for public upload of privacy-sensitive non-host data)",
                     "fa_icon": "fas fa-power-off"
                 },
-                "host_removal_mode": {
+                "hostremoval_mode": {
                     "type": "string",
                     "default": "remove",
                     "description": "Specify the host-mapped read removal mode.",
@@ -1528,48 +1528,48 @@
             "default": "",
             "fa_icon": "fas fa-radiation-alt",
             "properties": {
-                "run_contamination_estimation_angsd": {
+                "run_contaminationestimation_angsd": {
                     "type": "boolean",
                     "description": "Specify to turn on nuclear contamination estimation for genomes with ANGSD.",
                     "help_text": "Specify to run nuclear DNA contamination estimation with ANGSD.",
                     "fa_icon": "fas fa-power-off"
                 },
-                "contamination_estimation_angsd_chrom_name": {
+                "contaminationestimation_angsd_chrom_name": {
                     "type": "string",
                     "default": "X",
                     "description": "Specify the name of the chromosome to be used for contamination estimation with ANGSD.",
                     "help_text": "Specify the name of the chromosome to be used for contamination estimation with ANGSD as specified in your FASTA/BAM header, e.g. 'X' for hs37d5 or 'chrX' for hg19",
                     "fa_icon": "fas fa-address-card"
                 },
-                "contamination_estimation_angsd_range_from": {
+                "contaminationestimation_angsd_range_from": {
                     "type": "integer",
                     "default": 5000000,
                     "description": "Specify the first position on the chromosome to be used for contamination estimation with ANGSD.",
                     "help_text": "Specify the beginning of the genetic range that should be utilised for nuclear contamination estimation with ANGSD.",
                     "fa_icon": "fas fa-map-marker-alt"
                 },
-                "contamination_estimation_angsd_range_to": {
+                "contaminationestimation_angsd_range_to": {
                     "type": "integer",
                     "default": 154900000,
                     "help_text": "Specify the end of the genetic range that should be utilised for nuclear contamination estimation with ANGSD.",
                     "description": "Specify the last position on the chromosome to be used for contamination estimation with ANGSD.",
                     "fa_icon": "fas fa-map-marker-alt"
                 },
-                "contamination_estimation_angsd_mapq": {
+                "contaminationestimation_angsd_mapq": {
                     "type": "integer",
                     "default": 30,
                     "help_text": "Specify the minimum mapping quality reads should have for contamination estimation with ANGSD.\n\n> Modifies ANGSD parameter: `-minMapQ`",
                     "description": "Specify the minimum mapping quality reads should have for contamination estimation with ANGSD.",
                     "fa_icon": "fas fa-filter"
                 },
-                "contamination_estimation_angsd_minq": {
+                "contaminationestimation_angsd_minq": {
                     "type": "integer",
                     "default": 30,
                     "description": "Specify the minimum base quality reads should have for contamination estimation with ANGSD.",
                     "help_text": "Specify the minimum base quality reads should have for contamination estimation with ANGSD.\n\n> Modifies ANGSD parameter: `-minQ`",
                     "fa_icon": "fas fa-filter"
                 },
-                "contamination_estimation_angsd_hapmap": {
+                "contaminationestimation_angsd_hapmap": {
                     "type": "string",
                     "default": "${projectDir}/assets/angsd_resources/HapMapChrX.gz",
                     "description": "Specify path to HapMap file of chromosome for contamination estimation with ANGSD.",
@@ -1607,7 +1607,7 @@
             "default": "",
             "fa_icon": "far fa-handshake",
             "properties": {
-                "run_consensus_sequence": {
+                "run_consensus": {
                     "type": "boolean",
                     "description": "Specify to create consensus sequence from VCF files",
                     "fa_icon": "fas fa-power-off",

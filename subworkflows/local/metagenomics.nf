@@ -23,7 +23,7 @@ workflow METAGENOMICS {
     // Run the complexity filter subworkflow
     //
 
-    if ( params.run_metagenomics_complexityfiltering ) {
+    if ( params.run_metagenomics_complexityfilter ) {
         METAGENOMICS_COMPLEXITYFILTER( ch_bamfiltered_for_metagenomics )
         ch_reads_for_metagenomics = METAGENOMICS_COMPLEXITYFILTER.out.fastq
         ch_versions = ch_versions.mix(METAGENOMICS_COMPLEXITYFILTER.out.versions.first())
@@ -43,7 +43,7 @@ workflow METAGENOMICS {
     // Run the post profiling subworkflow (optionally run for malt, mandatory for kraken2/krakenuniq)
     //
 
-    if ( params.metagenomics_run_postprocessing || ['kraken2', 'krakenuniq'].contains(params.metagenomics_profiling_tool) ) {
+    if ( params.run_metagenomics_postprocessing || ['kraken2', 'krakenuniq'].contains(params.metagenomics_profiling_tool) ) {
 
         METAGENOMICS_POSTPROCESSING ( METAGENOMICS_PROFILING.out.postprocessing_input, ch_tax_list, ch_ncbi_dir )
 

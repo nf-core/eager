@@ -311,7 +311,7 @@ workflow EAGER {
     // MODULE: remove reads mapping to the host from the raw fastq
     //
 
-    if (params.run_host_removal) {
+    if (params.run_hostremoval) {
         // Preparing bam channel for host removal to be combined with the input fastq channel
         // The bam channel consist of [meta, bam, bai] and in the meta we have in addition 'single_end' always set as TRUE and 'reference' set
         // To be able to combine it with fastq channel, we need to remove them from the meta (done in map) and stored in new_meta
@@ -355,7 +355,7 @@ workflow EAGER {
         ch_tax_list = channel.empty()
         ch_ncbi_dir = channel.empty()
 
-        if (params.metagenomics_run_postprocessing && params.metagenomics_profiling_tool == 'malt') {
+        if (params.run_metagenomics_postprocessing && params.metagenomics_profiling_tool == 'malt') {
             ch_tax_list = channel.fromPath(params.metagenomics_maltextract_taxonlist, checkIfExists: true)
             ch_ncbi_dir = channel.fromPath(params.metagenomics_maltextract_ncbidir, checkIfExists: true)
         }
@@ -434,12 +434,12 @@ workflow EAGER {
     // MODULE: PreSeq
     //
 
-    if (!params.mapstats_skip_preseq && params.mapstats_preseq_mode == 'c_curve') {
+    if (!params.skip_mapstats_preseq && params.mapstats_preseq_mode == 'c_curve') {
         PRESEQ_CCURVE(ch_reads_for_deduplication.map { [it[0], it[1]] })
         ch_multiqc_files = ch_multiqc_files.mix(PRESEQ_CCURVE.out.c_curve.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(PRESEQ_CCURVE.out.versions)
     }
-    else if (!params.mapstats_skip_preseq && params.mapstats_preseq_mode == 'lc_extrap') {
+    else if (!params.skip_mapstats_preseq && params.mapstats_preseq_mode == 'lc_extrap') {
         PRESEQ_LCEXTRAP(ch_reads_for_deduplication.map { [it[0], it[1]] })
         ch_multiqc_files = ch_multiqc_files.mix(PRESEQ_LCEXTRAP.out.lc_extrap.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(PRESEQ_LCEXTRAP.out.versions)
@@ -449,7 +449,7 @@ workflow EAGER {
     // MODULE: Bedtools coverage
     //
 
-    if (params.run_bedtools_coverage) {
+    if (params.run_mapstats_bedtools) {
 
         ch_bedtools_feature = REFERENCE_INDEXING.out.bedtools_feature.map {
             addNewMetaFromAttributes(it, "id", "reference", false)
@@ -526,7 +526,7 @@ workflow EAGER {
     // SUBWORKFLOW: Contamination estimation
     //
 
-    if (params.run_contamination_estimation_angsd) {
+    if (params.run_contaminationestimation_angsd) {
         contamination_input = ch_dedupped_bams
 
         ESTIMATE_CONTAMINATION(contamination_input, REFERENCE_INDEXING.out.hapmap)
@@ -538,7 +538,7 @@ workflow EAGER {
     // SUBWORKFLOW: aDNA Damage Manipulation
     //
 
-    if (params.run_mapdamage_rescaling || params.run_pmd_filtering || params.run_trim_bam) {
+    if (params.run_damagemanipulation_rescale || params.run_damagemanipulation_pmdtools || params.run_damagemanipulation_bamutils) {
         MANIPULATE_DAMAGE(ch_dedupped_bams, ch_fasta_for_deduplication.fasta, REFERENCE_INDEXING.out.pmd_masking)
         ch_multiqc_files = ch_multiqc_files.mix(MANIPULATE_DAMAGE.out.flagstat.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(MANIPULATE_DAMAGE.out.versions)
@@ -576,7 +576,7 @@ workflow EAGER {
     //
     // SUBWORKFLOW: Consensus sequence
     //
-    if (params.run_consensus_sequence) {
+    if (params.run_consensus) {
         CONSENSUS_SEQUENCE(
             GENOTYPE.out.vcf,
             ch_samplesheet_vcfs.ifEmpty([["vcf_reference_id":""], []]),

@@ -15,7 +15,7 @@ process PRINT_CONTAMINATION_ANGSD {
     path "versions.yml"                  , emit: versions
 
     when:
-    params.run_contamination_estimation_angsd
+    params.run_contaminationestimation_angsd
 
     script:
 

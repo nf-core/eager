@@ -101,8 +101,8 @@ params {
     preprocessing_adapterremoval_qualitymax: Integer
 
     // Mapping
-    run_fastq_sharding: Boolean
-    fastq_shard_size: Integer
+    run_fastqsharding: Boolean
+    fastqsharding_size: Integer
     mapping_tool: String
     mapping_bwaaln_k: Integer
     mapping_bwaaln_l: Integer
@@ -132,9 +132,9 @@ params {
     run_metagenomics: Boolean
     metagenomics_input: String
     metagenomics_input_savefastq: Boolean
-    run_metagenomics_complexityfiltering: Boolean
-    metagenomics_complexity_savefastq: Boolean
-    metagenomics_complexity_tool: String
+    run_metagenomics_complexityfilter: Boolean
+    metagenomics_complexityfilter_savefastq: Boolean
+    metagenomics_complexityfilter_tool: String
     metagenomics_prinseq_mode: String
     metagenomics_profiling_tool: String?
     metagenomics_profiling_database: String?
@@ -152,7 +152,7 @@ params {
     metagenomics_malt_memorymode: String
     metagenomics_malt_savereads: Boolean
     metagenomics_malt_group_size: Integer
-    metagenomics_run_postprocessing: Boolean
+    run_metagenomics_postprocessing: Boolean
     metagenomics_maltextract_taxonlist: String?
     metagenomics_maltextract_ncbidir: String?
     metagenomics_maltextract_filter: String
@@ -169,30 +169,30 @@ params {
     deduplication_tool: String
 
     // Damage Manipulation
-    run_mapdamage_rescaling: Boolean
-    damage_manipulation_rescale_seqlength: Integer
-    damage_manipulation_rescale_length_5p: Integer
-    damage_manipulation_rescale_length_3p: Integer
-    run_pmd_filtering: Boolean
-    damage_manipulation_pmdtools_threshold: Integer
-    damage_manipulation_pmdtools_masked_reference: String?
-    damage_manipulation_pmdtools_reference_mask: String?
-    run_trim_bam: Boolean
-    damage_manipulation_bamutils_trim_double_stranded_none_udg_left: Integer
-    damage_manipulation_bamutils_trim_double_stranded_none_udg_right: Integer
-    damage_manipulation_bamutils_trim_double_stranded_half_udg_left: Integer
-    damage_manipulation_bamutils_trim_double_stranded_half_udg_right: Integer
-    damage_manipulation_bamutils_trim_single_stranded_none_udg_left: Integer
-    damage_manipulation_bamutils_trim_single_stranded_none_udg_right: Integer
-    damage_manipulation_bamutils_trim_single_stranded_half_udg_left: Integer
-    damage_manipulation_bamutils_trim_single_stranded_half_udg_right: Integer
-    damage_manipulation_bamutils_softclip: Boolean
+    run_damagemanipulation_rescale: Boolean
+    damagemanipulation_rescale_seqlength: Integer
+    damagemanipulation_rescale_length_5p: Integer
+    damagemanipulation_rescale_length_3p: Integer
+    run_damagemanipulation_pmdtools: Boolean
+    damagemanipulation_pmdtools_threshold: Integer
+    damagemanipulation_pmdtools_masked_reference: String?
+    damagemanipulation_pmdtools_reference_mask: String?
+    run_damagemanipulation_bamutils: Boolean
+    damagemanipulation_bamutils_trim_double_stranded_none_udg_left: Integer
+    damagemanipulation_bamutils_trim_double_stranded_none_udg_right: Integer
+    damagemanipulation_bamutils_trim_double_stranded_half_udg_left: Integer
+    damagemanipulation_bamutils_trim_double_stranded_half_udg_right: Integer
+    damagemanipulation_bamutils_trim_single_stranded_none_udg_left: Integer
+    damagemanipulation_bamutils_trim_single_stranded_none_udg_right: Integer
+    damagemanipulation_bamutils_trim_single_stranded_half_udg_left: Integer
+    damagemanipulation_bamutils_trim_single_stranded_half_udg_right: Integer
+    damagemanipulation_bamutils_softclip: Boolean
 
     // Genotyping
     run_genotyping: Boolean
     genotyping_source: String?
     genotyping_tool: String?
-    skip_bcftools_stats: Boolean
+    skip_genotyping_bcftoolsstats: Boolean
     genotyping_reference_ploidy: Integer
     genotyping_pileupcaller_min_base_quality: Integer
     genotyping_pileupcaller_min_map_quality: Integer
@@ -219,7 +219,7 @@ params {
     mitochondrion_header: String
 
     // Mapping statistics
-    mapstats_skip_preseq: Boolean
+    skip_mapstats_preseq: Boolean
     mapstats_preseq_mode: String
     mapstats_preseq_stepsize: Integer
     mapstats_preseq_terms: Integer
@@ -237,28 +237,28 @@ params {
     damagecalculation_mapdamage_downsample: Integer
 
     // Feature Annotation Statistics
-    run_bedtools_coverage: Boolean
+    run_mapstats_bedtools: Boolean
     mapstats_bedtools_featurefile: String?
 
     // Host Removal
-    run_host_removal: Boolean
-    host_removal_mode: String
+    run_hostremoval: Boolean
+    hostremoval_mode: String
 
     // Contamination estimation
-    run_contamination_estimation_angsd: Boolean
-    contamination_estimation_angsd_chrom_name: String
-    contamination_estimation_angsd_range_from: Integer
-    contamination_estimation_angsd_range_to: Integer
-    contamination_estimation_angsd_mapq: Integer
-    contamination_estimation_angsd_minq: Integer
-    contamination_estimation_angsd_hapmap: String
+    run_contaminationestimation_angsd: Boolean
+    contaminationestimation_angsd_chrom_name: String
+    contaminationestimation_angsd_range_from: Integer
+    contaminationestimation_angsd_range_to: Integer
+    contaminationestimation_angsd_mapq: Integer
+    contaminationestimation_angsd_minq: Integer
+    contaminationestimation_angsd_hapmap: String
 
     // Human Sex Determination
     run_sexdeterrmine: Boolean
     sexdeterrmine_bedfile: String?
 
     // Consensus sequence
-    run_consensus_sequence: Boolean
+    run_consensus: Boolean
     consensus_tool: String?
     consensus_multivcfanalyzer_write_allele_frequencies: Boolean
     consensus_multivcfanalyzer_min_genotype_quality: Integer

@@ -28,7 +28,7 @@ workflow MAP {
     ch_versions       = Channel.empty()
     ch_multiqc_files  = Channel.empty()
 
-    if ( params.run_fastq_sharding ) {
+    if ( params.run_fastqsharding ) {
 
         ch_input_for_sharding = reads
 
