@@ -15,7 +15,6 @@ workflow CONSENSUS_SEQUENCE {
     ch_fasta            // [ meta, fasta ]
 
     main:
-    ch_versions = Channel.empty()
     ch_multiqc_files = Channel.empty()
     if (params.consensus_tool == 'multivcfanalyzer') {
         // Prepare VCF sets for MVCFA input.
@@ -86,7 +85,6 @@ workflow CONSENSUS_SEQUENCE {
         ch_snp_table_uncertainty_mva         = MULTIVCFANALYZER.out.snptable_uncertainty
         ch_structure_genotypes_mva           = MULTIVCFANALYZER.out.structure_genotypes
         ch_structure_genotypes_nomissing_mva = MULTIVCFANALYZER.out.structure_genotypes_nomissing
-        // ch_versions                          = ch_versions.mix(MULTIVCFANALYZER.out.versions, MULTIVCFANALYZER.out.versions)
         ch_multiqc_files                     = ch_multiqc_files.mix(MULTIVCFANALYZER.out.json)
     }
 
@@ -101,6 +99,5 @@ workflow CONSENSUS_SEQUENCE {
     snp_table_uncertainty_mva         = ch_snp_table_uncertainty_mva         // channel: [ val(meta), path("snpTableWithUncertaintyCalls.tsv") ]
     structure_genotypes_mva           = ch_structure_genotypes_mva           // channel: [ val(meta), path("structureGenotypes.tsv") ]
     structure_genotypes_nomissing_mva = ch_structure_genotypes_nomissing_mva // channel: [ val(meta), path("structureGenotypes_noMissingData-Columns.tsv") ]
-    versions                          = ch_versions                          // channel: [path(versions.yml)]
     mqc                               = ch_multiqc_files                     // channel: [ val(meta), path("MultiVCFAnalyzer.json") ]
 }

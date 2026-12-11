@@ -12,7 +12,6 @@ workflow METAGENOMICS_POSTPROCESSING {
     ch_ncbi_dir
 
     main:
-    ch_versions      = Channel.empty()
     ch_multiqc_files = Channel.empty()
 
     // For MALT we have an additional step that includes maltextract+amps
@@ -65,7 +64,6 @@ workflow METAGENOMICS_POSTPROCESSING {
         MEGAN_RMA2INFO( ch_rma2info_input, true )
         ch_postprocessing_input = MEGAN_RMA2INFO.out.txt
 
-        ch_versions      = ch_versions.mix( MALTEXTRACT.out.versions.first(), AMPS.out.versions.first(), MEGAN_RMA2INFO.out.versions.first() )
         ch_multiqc_files = ch_multiqc_files.mix( AMPS.out.json )
     }
 
@@ -96,19 +94,16 @@ workflow METAGENOMICS_POSTPROCESSING {
         [meta, reports]
     }
 
-    TAXPASTA_STANDARDISE( ch_standardise_input, [] )
-    ch_versions = ch_versions.mix(TAXPASTA_STANDARDISE.out.versions)
+    TAXPASTA_STANDARDISE( ch_standardise_input, ch_standardise_input.map{ meta, _reports -> meta.profiler }, 'tsv', [] )
 
     ch_merge_input = ch_postprocessing_input.merge.map{ meta, reports, count ->
         [meta, reports]
     }
 
-    TAXPASTA_MERGE( ch_merge_input, [], [] )
-    ch_versions = ch_versions.mix(TAXPASTA_MERGE.out.versions)
+    TAXPASTA_MERGE( ch_merge_input, ch_merge_input.map{ meta, _reports -> meta.profiler }, 'tsv', [], [] )
 
 
     emit:
-    versions = ch_versions
     mqc      = ch_multiqc_files
 
 }

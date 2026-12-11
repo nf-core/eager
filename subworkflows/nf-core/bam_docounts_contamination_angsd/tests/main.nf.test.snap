@@ -1,0 +1,40 @@
+{
+    "homo_sapiens - bam bai - hapmap -- stub": {
+        "content": [
+            {
+                "txt": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-03-13T13:07:07.676883",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - bam bai - hapmap": {
+        "content": [
+            {
+                "txt": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.txt:md5,148b2fc19ae67f1ea4e4301c056d6707"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-10-30T11:42:48.840264",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    }
+}
