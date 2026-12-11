@@ -12,7 +12,6 @@ workflow MERGE_LANES_INPUTBAM {
     bams // [ [meta], [bams] ]
 
     main:
-    ch_versions       = Channel.empty()
     ch_multiqc_files  = Channel.empty()
 
     ch_input_for_lane_merge = bams
@@ -24,25 +23,21 @@ workflow MERGE_LANES_INPUTBAM {
                                         skip: true
                                 }
 
-    SAMTOOLS_MERGE_LANES_BAMINPUT ( ch_input_for_lane_merge.merge, [[], []], [[], []] )
-    ch_versions = ch_versions.mix( SAMTOOLS_MERGE_LANES_BAMINPUT.out.versions )
+    SAMTOOLS_MERGE_LANES_BAMINPUT ( ch_input_for_lane_merge.merge.map{ meta, bam -> [ meta, bam, [] ] }, [[], [], [], []], '' )
 
     // Then mix back merged and single lane libraries for everything downstream
     ch_mergedlanes_for_sorting = ch_input_for_lane_merge.skip
                                     .mix( SAMTOOLS_MERGE_LANES_BAMINPUT.out.bam )
 
-    SAMTOOLS_SORT_MERGED_LANES_BAMINPUT ( ch_mergedlanes_for_sorting )
+    SAMTOOLS_SORT_MERGED_LANES_BAMINPUT ( ch_mergedlanes_for_sorting, [[], [], []], '' )
     ch_mapped_bam = SAMTOOLS_SORT_MERGED_LANES_BAMINPUT.out.bam
-    ch_versions = ch_versions.mix( SAMTOOLS_SORT_MERGED_LANES_BAMINPUT.out.versions )
 
     SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT( ch_mapped_bam )
-    ch_mapped_bai =  params.fasta_largeref ? SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT.out.csi : SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT.out.bai
-    ch_versions = ch_versions.mix( SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT.out.versions )
+    ch_mapped_bai =  SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT.out.index
 
     ch_input_for_flagstat = ch_mapped_bam.join( ch_mapped_bai, failOnMismatch: true )
 
     SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT( ch_input_for_flagstat )
-    ch_versions = ch_versions.mix(SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT.out.versions.first() )
     ch_multiqc_files = ch_multiqc_files.mix(SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT.out.flagstat )
 
     emit:
@@ -50,6 +45,5 @@ workflow MERGE_LANES_INPUTBAM {
     bai        = ch_mapped_bai                            // [ [ meta ], bai/csi ]
     flagstat   = SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT.out.flagstat    // [ [ meta ], stats ]
     mqc        = ch_multiqc_files
-    versions   = ch_versions
 
 }

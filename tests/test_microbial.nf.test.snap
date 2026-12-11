@@ -172,6 +172,7 @@
                 "fastp-seq-quality-plot_Read_1_Before_filtering.txt",
                 "fastp-seq-quality-plot_Read_2_Before_filtering.txt",
                 "fastp_filtered_reads_plot.txt",
+                "fastqc_sequence_length_distribution_plot.txt",
                 "fiveprime_misinc_plot.txt",
                 "length-distribution-Forward.txt",
                 "length-distribution-Reverse.txt",
@@ -229,6 +230,7 @@
                 "fastp-seq-quality-plot_Read_2_Before_filtering.pdf",
                 "fastp_filtered_reads_plot-cnt.pdf",
                 "fastp_filtered_reads_plot-pct.pdf",
+                "fastqc_sequence_length_distribution_plot.pdf",
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
@@ -271,6 +273,7 @@
                 "fastp-seq-quality-plot_Read_2_Before_filtering.png",
                 "fastp_filtered_reads_plot-cnt.png",
                 "fastp_filtered_reads_plot-pct.png",
+                "fastqc_sequence_length_distribution_plot.png",
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
@@ -313,6 +316,7 @@
                 "fastp-seq-quality-plot_Read_2_Before_filtering.svg",
                 "fastp_filtered_reads_plot-cnt.svg",
                 "fastp_filtered_reads_plot-pct.svg",
+                "fastqc_sequence_length_distribution_plot.svg",
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
@@ -324,7 +328,7 @@
                 "samtools-flagstat-table.svg",
                 "threeprime_misinc_plot.svg",
                 "multiqc_report.html",
-                "JK2782_JK2782_TGGCCGATCAACGA_L1_data.txt",
+                "JK2782_JK2782_TGGCCGATCAACGA_L1_fastqc_data.txt",
                 "JK2782_JK2782_TGGCCGATCAACGA_L1_report.html",
                 "JK2782_JK2782_TGGCCGATCAACGA_L1_summary.txt",
                 "JK2782_TGGCCGATCAACGA_L008_R1_001.fastq.gz.tengrand.fq.gz_fastqc_data.txt",
@@ -382,13 +386,13 @@
     "preprocessing": {
         "content": [
             [
-                "JK2782_JK2782_TGGCCGATCAACGA_L1_data.txt:md5,59a2b8a41a68e90cf1ce8490973eb55a",
-                "JK2782_JK2782_TGGCCGATCAACGA_L1_summary.txt:md5,32133b6c95c4307ec05287b2626fe962",
-                "JK2782_TGGCCGATCAACGA_L008_R1_001.fastq.gz.tengrand.fq.gz_fastqc_data.txt:md5,81e758dc2ae45da2522e723d61534ed8",
-                "JK2782_TGGCCGATCAACGA_L008_R1_001.fastq.gz.tengrand.fq.gz_summary.txt:md5,14ac35d492f82bea791844ebc85dac4b",
-                "JK2782_TGGCCGATCAACGA_L008_R2_001.fastq.gz.tengrand.fq.gz_fastqc_data.txt:md5,e4a62b746b9ba6889a1a31cde7831b3c",
-                "JK2782_TGGCCGATCAACGA_L008_R2_001.fastq.gz.tengrand.fq.gz_summary.txt:md5,9463c4fbc53f6c588cb1652d59566402",
-                "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.json:md5,01c46d45bc778d06c0320e2707822d37"
+                "JK2782_JK2782_TGGCCGATCAACGA_L1_fastqc_data.txt:md5,764bdeea48d06b15f56f15f3e8c26998",
+                "JK2782_JK2782_TGGCCGATCAACGA_L1_summary.txt:md5,49312399bf54e975431370fb4b073b67",
+                "JK2782_TGGCCGATCAACGA_L008_R1_001.fastq.gz.tengrand.fq.gz_fastqc_data.txt:md5,dc2116c97cead4ab02e62cab546066d2",
+                "JK2782_TGGCCGATCAACGA_L008_R1_001.fastq.gz.tengrand.fq.gz_summary.txt:md5,94084072099cf808f6400797249516ce",
+                "JK2782_TGGCCGATCAACGA_L008_R2_001.fastq.gz.tengrand.fq.gz_fastqc_data.txt:md5,58502a630d08f36efbc33a0589252492",
+                "JK2782_TGGCCGATCAACGA_L008_R2_001.fastq.gz.tengrand.fq.gz_summary.txt:md5,933f618ff5b432e1e395d930f119ff15",
+                "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.json:md5,601a28a93c230d7523d39e773f991073"
             ],
             [
                 "JK2782_JK2782_TGGCCGATCAACGA_L1_report.html",
@@ -507,6 +511,7 @@
                 "fastp-seq-quality-plot_Read_1_Before_filtering.txt",
                 "fastp-seq-quality-plot_Read_2_Before_filtering.txt",
                 "fastp_filtered_reads_plot.txt",
+                "fastqc_sequence_length_distribution_plot.txt",
                 "fiveprime_misinc_plot.txt",
                 "length-distribution-Forward.txt",
                 "length-distribution-Reverse.txt",
@@ -564,6 +569,7 @@
                 "fastp-seq-quality-plot_Read_2_Before_filtering.pdf",
                 "fastp_filtered_reads_plot-cnt.pdf",
                 "fastp_filtered_reads_plot-pct.pdf",
+                "fastqc_sequence_length_distribution_plot.pdf",
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
@@ -606,6 +612,7 @@
                 "fastp-seq-quality-plot_Read_2_Before_filtering.png",
                 "fastp_filtered_reads_plot-cnt.png",
                 "fastp_filtered_reads_plot-pct.png",
+                "fastqc_sequence_length_distribution_plot.png",
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
@@ -648,6 +655,7 @@
                 "fastp-seq-quality-plot_Read_2_Before_filtering.svg",
                 "fastp_filtered_reads_plot-cnt.svg",
                 "fastp_filtered_reads_plot-pct.svg",
+                "fastqc_sequence_length_distribution_plot.svg",
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
@@ -670,8 +678,8 @@
     "mapping_output": {
         "content": [
             [
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.flagstat:md5,1b7e5d27190dc712f107f4e274d43378",
-                "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT_sorted.flagstat:md5,f5b65baf228adddd68359f5dad5162a6"
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.flagstat:md5,f039c691a0d6d9df2e1c8588ff362236",
+                "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT_sorted.flagstat:md5,dcc00ecb73f5c300dac9c2b2177add42"
             ],
             [
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.bam",
@@ -690,19 +698,19 @@
         "content": [
             {
                 "BCFTOOLS_INDEX_FREEBAYES": {
-                    "bcftools": 1.18
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS_GENOTYPING": {
-                    "bcftools": 1.18
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_COVERAGE_BREADTH": {
-                    "bedtools": "2.31.1)"
+                    "bedtools": "2.31.1"
                 },
                 "BEDTOOLS_COVERAGE_DEPTH": {
-                    "bedtools": "2.31.1)"
+                    "bedtools": "2.31.1"
                 },
                 "BWA_ALN": {
-                    "bwa": "0.7.18-r1243-dirty"
+                    "bwa": "0.7.19-r1273"
                 },
                 "BWA_INDEX": {
                     "bwa": "0.7.19-r1273"
@@ -711,51 +719,51 @@
                     "bwa": "0.7.19-r1273"
                 },
                 "BWA_SAMSE": {
-                    "bwa": "0.7.17-r1188",
-                    "samtools": 1.18
+                    "bwa": "0.7.19-r1273",
+                    "samtools": "1.22.1"
                 },
                 "CIRCULARMAPPER_CIRCULARGENERATOR": {
-                    "circulargenerator": "v1.0"
+                    "circulargenerator": 1.0
                 },
                 "CIRCULARMAPPER_REALIGNSAMFILE": {
-                    "CircularMapper": "1.93.5"
+                    "circularmapper": "1.93.5"
                 },
                 "DAMAGEPROFILER": {
                     "damageprofiler": 1.1
                 },
                 "DEDUP": {
-                    "dedup": "0.12.8"
+                    "dedup": "0.12.9"
                 },
                 "ENDORSPY": {
                     "endorspy": 1.3
                 },
                 "FALCO": {
-                    "falco": "1.2.1"
+                    "falco": "1.2.5"
                 },
                 "FALCO_PROCESSED": {
-                    "falco": "1.2.1"
+                    "falco": "1.2.5"
                 },
                 "FASTP_PAIRED": {
-                    "fastp": "0.23.4"
+                    "fastp": "1.4.0"
                 },
                 "FILTER_BAM_FRAGMENT_LENGTH": {
                     "pysam": "0.20.0",
                     "python": "3.9.15"
                 },
                 "FREEBAYES": {
-                    "freebayes": "1.3.6"
+                    "freebayes": "1.3.10"
                 },
                 "GUNZIP_FASTA": {
-                    "gunzip": 1.1
+                    "gunzip": 1.13
                 },
                 "GUNZIP_PMDBED": {
-                    "gunzip": 1.1
+                    "gunzip": 1.13
                 },
                 "GUNZIP_SNPBED": {
-                    "gunzip": 1.1
+                    "gunzip": 1.13
                 },
                 "HOST_REMOVAL": {
-                    "pysam": "0.16.0",
+                    "pysam": "0.16.0.1",
                     "python": "3.9.15",
                     "xopen": "1.1.0"
                 },
@@ -763,10 +771,10 @@
                     "krakenuniq": "1.0.4"
                 },
                 "PICARD_CREATESEQUENCEDICTIONARY": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PRESEQ_CCURVE": {
-                    "preseq": "3.1.1"
+                    "preseq": "3.2.0"
                 },
                 "QUALIMAP_BAMQC_NOBED": {
                     "qualimap": 2.3
@@ -775,67 +783,67 @@
                     "qualimap": 2.3
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FASTQ_METAGENOMICS": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FILTER_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_FILTERED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_REALIGNED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_LENGTH_FILTER_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW_BAM_FILTERING": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW_GENOME": {
                     "samtools": 1.17
                 },
                 "TAXPASTA_MERGE": {
-                    "taxpasta": "0.6.1"
+                    "taxpasta": "0.7.0"
                 },
                 "UNTAR_METAGENOMICS": {
-                    "untar": 1.3
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"
@@ -863,8 +871,8 @@
                 "dmgprof.json:md5,9220a6e588b97dc37d643b4c5b11361d",
                 "editDistance.txt:md5,97f16676725302ebe8ceeede42a8d7fd",
                 "lgdistribution.txt:md5,173232f3c31bc70869f0069b9694e6e8",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_percent_on_target_mqc.json:md5,a0ba9e85a612bc78341a40d7c37913d7",
-                "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT_percent_on_target_mqc.json:md5,cc397422fe920aae9a50c6f176320fd3",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_percent_on_target_mqc.json:md5,a42323b4f78c4c859a58d69dba6e01b7",
+                "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT_percent_on_target_mqc.json:md5,23a202c0c9b1cb9cb2f842f0d56d4cc3",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.c_curve.txt:md5,07edc21d807f0ba05e1ebc25dbf1a6f5",
                 "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT.c_curve.txt:md5,cf4743abdd355595d6ec1fb3f38e66e5",
                 "agogo.css:md5,bd757b1a7ce6fdc0288ba148680f4583",

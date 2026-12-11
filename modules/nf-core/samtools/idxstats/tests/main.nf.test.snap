@@ -1,5 +1,32 @@
 {
-    "BAM": {
+    "bam - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test",
+                        "single_end": false
+                    },
+                    "test.idxstats:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            {
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_IDXSTATS",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-10-28T07:04:40.510473",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
+    },
+    "bam": {
         "content": [
             [
                 [
@@ -9,8 +36,21 @@
                     },
                     "test.idxstats:md5,df60a8c8d6621100d05178c93fb053a2"
                 ]
-            ]
+            ],
+            {
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_IDXSTATS",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-11-14T15:52:19.875194"
+        "timestamp": "2026-10-28T07:04:34.749399",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
     }
 }

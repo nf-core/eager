@@ -12,7 +12,9 @@ process HOST_REMOVAL {
 
     output:
     tuple val(meta), path("*.fq.gz"), emit: fastqs
-    path "versions.yml"             , emit: versions
+    tuple val("${task.process}"), val('python'), eval("python --version | sed 's/Python //g'"), topic: versions, emit: versions_python
+    tuple val("${task.process}"), val('pysam'), eval("python -c 'import pysam; print(pysam.__version__)'"), topic: versions, emit: versions_pysam
+    tuple val("${task.process}"), val('xopen'), eval("python -c 'import xopen; print(xopen.__version__)'"), topic: versions, emit: versions_xopen
 
     when:
     task.ext.when == null || task.ext.when
@@ -20,8 +22,6 @@ process HOST_REMOVAL {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}_${meta.reference}"
-    def VERSION_PYSAM = '0.16.0'
-    def VERSION_XOPEN = '1.1.0'
     def fastqs_input = [fastqs].flatten().sort().size() > 1 ? "${fastqs[0]} -rev ${fastqs[1]}" : "${fastqs[0]}"
     def output_r2 = [fastqs].flatten().sort().size() > 1 ? "-or ${prefix}_hostremoved.r2.fq.gz" : ''
 
@@ -33,13 +33,6 @@ process HOST_REMOVAL {
         -t $task.cpus \\
         $bam \\
         $fastqs_input
-
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        python: \$(python --version | sed 's/Python //g')
-        pysam: $VERSION_PYSAM
-        xopen: $VERSION_XOPEN
-    END_VERSIONS
     """
 
 }

@@ -429,32 +429,32 @@
         "content": [
             {
                 "ADAPTERREMOVAL_PAIRED": {
-                    "adapterremoval": "2.3.2"
+                    "AdapterRemoval": "2.3.4"
                 },
                 "ADAPTERREMOVAL_SINGLE": {
-                    "adapterremoval": "2.3.2"
+                    "AdapterRemoval": "2.3.4"
                 },
                 "BCFTOOLS_INDEX_UG": {
-                    "bcftools": 1.18
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS_GENOTYPING": {
-                    "bcftools": 1.18
+                    "bcftools": 1.25
                 },
                 "BUILD_INTERVALS": {
                     "gawk": "5.1.0"
                 },
                 "BWA_ALN": {
-                    "bwa": "0.7.18-r1243-dirty"
+                    "bwa": "0.7.19-r1273"
                 },
                 "BWA_INDEX": {
                     "bwa": "0.7.19-r1273"
                 },
                 "BWA_SAMSE": {
-                    "bwa": "0.7.17-r1188",
-                    "samtools": 1.18
+                    "bwa": "0.7.19-r1273",
+                    "samtools": "1.22.1"
                 },
                 "CAT_FASTQ_ADAPTERREMOVAL": {
-                    "cat": 8.3
+                    "cat": 9.5
                 },
                 "DAMAGEPROFILER": {
                     "damageprofiler": 1.1
@@ -482,104 +482,101 @@
                     "gatk": "3.5-0-g36282e4"
                 },
                 "METAPHLAN_METAPHLAN": {
-                    "metaphlan": "4.0.6"
+                    "metaphlan": "4.1.1"
                 },
                 "MULTIVCFANALYZER": {
                     "multivcfanalyzer": "0.89.0",
-                    "tabix": 1.23
+                    "tabix": "1.23.1"
                 },
                 "PICARD_CREATESEQUENCEDICTIONARY": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PICARD_MARKDUPLICATES": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PRESEQ_CCURVE": {
-                    "preseq": "3.1.1"
+                    "preseq": "3.2.0"
                 },
                 "QUALIMAP_BAMQC_NOBED": {
                     "qualimap": 2.3
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FASTQ_METAGENOMICS": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FILTER_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_FILTERED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.18
-                },
-                "SAMTOOLS_INDEX_BAM_INPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_LENGTH_FILTER_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW_BAM_FILTERING": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SEQKIT_SPLIT2": {
-                    "seqkit": "2.1.0"
+                    "seqkit": "2.13.0"
                 },
                 "TAXPASTA_MERGE": {
-                    "taxpasta": "0.6.1"
+                    "taxpasta": "0.7.0"
                 },
                 "UNTAR_METAGENOMICS": {
-                    "untar": 1.3
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"
@@ -595,8 +592,8 @@
     "preprocessing": {
         "content": [
             [
-                "JK2782_JK2782_TGGCCGATCAACGA_L1.settings:md5,a920cca185017515bf11c647bbedb1de",
-                "JK2802_JK2802_AGAATAACCTACCA_L2.settings:md5,543afa31df8f520a0e5f7d69ae61cc71"
+                "JK2782_JK2782_TGGCCGATCAACGA_L1.settings:md5,2f385a8410fb31ee17b74ddbd8a241f2",
+                "JK2802_JK2802_AGAATAACCTACCA_L2.settings:md5,1f135d98f27137003de2e3cad01505e1"
             ],
             [
                 "JK2782_JK2782_TGGCCGATCAACGA_L1_fastqc.html",
@@ -620,8 +617,8 @@
     "genotyping": {
         "content": [
             [
-                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,a03bd8b4b33f9c8a8de03832bffa27fa",
-                "JK2802_Mammoth_MT_Krause.bcftools_stats.txt:md5,4243921f94935b20d7b6fe2e3da5f7c3"
+                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,6021402ff6ee9b87535cb5ae4b2ca088",
+                "JK2802_Mammoth_MT_Krause.bcftools_stats.txt:md5,ec11b9a30a65cddfab933842d9b77003"
             ],
             [
                 "JK2782_Mammoth_MT_Krause.vcf.gz.tbi",
@@ -750,11 +747,11 @@
         "content": [
             [
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.bowtie2out.txt:md5,425fb9641154896ccadc44225cd91865",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_profile.txt:md5,e825e9fcfea16008c28de1b22603b431",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_profile.txt:md5,f97d4768259fbe1bab54b4f98736db0f",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.bowtie2out.txt:md5,0387726acd3919b086534e2bac18b04f",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_profile.txt:md5,7f5afed9aee22450d9f72b6e84524665",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_profile.txt:md5,4981b0c8f7da1b43f61d66eda3507994",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.bowtie2out.txt:md5,7b7855eb48245bcc1d42a12d95f72828",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_profile.txt:md5,a7d079740ec761ff2f5ec6b9e0c1e326"
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_profile.txt:md5,972eae17173668cc544f1d4e46af1ffb"
             ],
             [
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.biom",

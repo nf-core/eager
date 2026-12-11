@@ -348,8 +348,8 @@
     "read_filtering": {
         "content": [
             [
-                "JK2067_JK2067_hs37d5_chr21-MT_filtered.flagstat:md5,7bfcb98518da1effa455877940f59540",
-                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_filtered.flagstat:md5,ff3c4174ff6487ed9cc6f75cf6fb8112"
+                "JK2067_JK2067_hs37d5_chr21-MT_filtered.flagstat:md5,2f59e8b08db9e11d7d3c0184da3a24ae",
+                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_filtered.flagstat:md5,04170a0d52b3cad70d63afd220e61981"
             ],
             [
                 
@@ -365,21 +365,21 @@
         "content": [
             {
                 "ANGSD_CONTAMINATION": {
-                    "angsd": 0.939
+                    "angsd": "0.940-dirty"
                 },
                 "ANGSD_DOCOUNTS": {
-                    "angsd": 0.939
+                    "angsd": "0.940-dirty"
                 },
                 "BAMUTIL_TRIMBAM": {
                     "bamutil": "1.0.15"
                 },
                 "BOWTIE2_ALIGN": {
-                    "bowtie2": "2.5.2",
-                    "pigz": 2.6,
-                    "samtools": 1.18
+                    "bowtie2": "2.5.5",
+                    "pigz": 2.8,
+                    "samtools": 1.24
                 },
                 "BOWTIE2_BUILD": {
-                    "bowtie2": "2.5.2"
+                    "bowtie2": "2.5.5"
                 },
                 "BUILD_INTERVALS": {
                     "gawk": "5.1.0"
@@ -388,19 +388,20 @@
                     "mapdamage2": "2.2.1"
                 },
                 "CAT_FASTQ_CONVERTED_BAM": {
-                    "cat": 8.3
+                    "cat": 9.5
                 },
                 "COLLECT_GENOTYPES": {
-                    "collect_genotypes.py": "1.0.0"
+                    "collect_genotypes.py": "1.0.0",
+                    "python": "3.8.3"
                 },
                 "EIGENSTRATDATABASETOOLS_EIGENSTRATSNPCOVERAGE": {
-                    "eigenstratdatabasetools": "1.1.0)"
+                    "eigenstratdatabasetools": "1.1.0"
                 },
                 "ENDORSPY": {
                     "endorspy": 1.3
                 },
                 "FASTP_SINGLE": {
-                    "fastp": "0.23.4"
+                    "fastp": "1.4.0"
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
@@ -413,26 +414,26 @@
                     "python": "3.9.15"
                 },
                 "GUNZIP_FASTA": {
-                    "gunzip": 1.1
+                    "gunzip": 1.13
                 },
                 "GUNZIP_SNPBED": {
-                    "gunzip": 1.1
+                    "gunzip": 1.13
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.2",
-                    "pigz": 2.6
+                    "kraken2": "2.17.2",
+                    "pigz": 2.8
                 },
                 "MTNUCRATIO": {
-                    "mtnucratio": "0.7 Please provide the (coordinate) sorted input SAM File, as well as the MT identifier. No further parameters are necessary! Make sure that your input file has an appropriate SAM/BAM file header, or the SAMRecords will be set to '*'!"
+                    "mtnucratio": 0.7
                 },
                 "PICARD_CREATESEQUENCEDICTIONARY": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PICARD_MARKDUPLICATES": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PRESEQ_CCURVE": {
-                    "preseq": "3.1.1"
+                    "preseq": "3.2.0"
                 },
                 "PRINSEQPLUSPLUS": {
                     "prinseqplusplus": 1.2
@@ -444,88 +445,88 @@
                     "qualimap": 2.3
                 },
                 "SAMTOOLS_CONVERT_BAM_INPUT": {
-                    "samtools": "1.19.2"
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_DEPTH_SEXDETERRMINE": {
-                    "samtools": 1.17
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FASTQ_METAGENOMICS": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FILTER_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_FILTERED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_BT2": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DAMAGE_TRIMMED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_LENGTH_FILTER_INDEX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MPILEUP_PILEUPCALLER": {
-                    "samtools": "1.22.1"
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LANES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW_BAM_FILTERING": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SEQUENCETOOLS_PILEUPCALLER": {
-                    "sequencetools": "1.5.2"
+                    "sequencetools": "1.6.0.0"
                 },
                 "SEXDETERRMINE": {
                     "sexdeterrmine": "1.1.2"
                 },
                 "TAXPASTA_MERGE": {
-                    "taxpasta": "0.6.1"
+                    "taxpasta": "0.7.0"
                 },
                 "UNTAR_METAGENOMICS": {
-                    "untar": 1.3
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"
@@ -541,8 +542,8 @@
     "preprocessing": {
         "content": [
             [
-                "JK2067_JK2067_L1.fastp.json:md5,f90f8b0519bb8f7ca7c9d00d78e287fe",
-                "JK2067_downsampled_JK2067_downsampled_L1.fastp.json:md5,b25338c0525ed767df462d5542ee207b"
+                "JK2067_JK2067_L1.fastp.json:md5,03b09b6b02995a82eae941e7d302045e",
+                "JK2067_downsampled_JK2067_downsampled_L1.fastp.json:md5,9480f311f10f9bedfc0571a50abd9f99"
             ],
             [
                 "JK2067_JK2067_L1.fastp.html",
@@ -624,10 +625,10 @@
     "final_bams": {
         "content": [
             [
-                "JK2067_downsampled_hs37d5_chr21-MT.flagstat:md5,fd0ef26c9aeb43d4ae29b7f2ebe77f97",
-                "JK2067_hs37d5_chr21-MT.flagstat:md5,e7cffe3c84399253db5eeb3e50c56e9e",
-                "JK2067_downsampled_hs37d5_chr21-MT.flagstat:md5,fd0ef26c9aeb43d4ae29b7f2ebe77f97",
-                "JK2067_hs37d5_chr21-MT.flagstat:md5,e7cffe3c84399253db5eeb3e50c56e9e"
+                "JK2067_downsampled_hs37d5_chr21-MT.flagstat:md5,55f47dd89a4d4b149fd806a93b99b9d6",
+                "JK2067_hs37d5_chr21-MT.flagstat:md5,c57530365095bc0a7ebefc7319924f12",
+                "JK2067_downsampled_hs37d5_chr21-MT.flagstat:md5,55f47dd89a4d4b149fd806a93b99b9d6",
+                "JK2067_hs37d5_chr21-MT.flagstat:md5,c57530365095bc0a7ebefc7319924f12"
             ],
             [
                 "JK2067_downsampled_hs37d5_chr21-MT.bam",
@@ -649,8 +650,8 @@
     "deduplication": {
         "content": [
             [
-                "JK2067_JK2067_hs37d5_chr21-MT_dedupped.flagstat:md5,e7cffe3c84399253db5eeb3e50c56e9e",
-                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_dedupped.flagstat:md5,fd0ef26c9aeb43d4ae29b7f2ebe77f97"
+                "JK2067_JK2067_hs37d5_chr21-MT_dedupped.flagstat:md5,c57530365095bc0a7ebefc7319924f12",
+                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_dedupped.flagstat:md5,55f47dd89a4d4b149fd806a93b99b9d6"
             ],
             [
                 "JK2067_JK2067_hs37d5_chr21-MT_dedupped.bam",
@@ -843,8 +844,8 @@
     "mapping_output": {
         "content": [
             [
-                "JK2067_JK2067_hs37d5_chr21-MT_sorted.flagstat:md5,f5fd5eb0506f75cb1ff549258a4cad94",
-                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_sorted.flagstat:md5,6cc4612fbc5f28dcba4659796fafcd91"
+                "JK2067_JK2067_hs37d5_chr21-MT_sorted.flagstat:md5,1af262eb89e77fe5ead8fcb150c56346",
+                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_sorted.flagstat:md5,150f5a73569accfd901d29d29294037d"
             ],
             [
                 "JK2067_JK2067_hs37d5_chr21-MT_sorted.bam",
@@ -862,12 +863,12 @@
     "authentication": {
         "content": [
             [
-                "JK2067_JK2067_hs37d5_chr21-MT.txt:md5,1989edd81ff1c31f3ad591cb85a10571",
+                "JK2067_JK2067_hs37d5_chr21-MT.txt:md5,29dccd3147339c643e3ecc1496f46a5d",
                 "nuclear_contamination.txt:md5,a556d98cf65911939076d6e66ef02082",
                 "nuclear_contamination_mqc.json:md5,17b375d14aba284892a3ac889eceb25a",
-                "JK2067_JK2067_hs37d5_chr21-MT_percent_on_target_mqc.json:md5,d796c89b343f15329df91d5e79f5200c",
-                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_percent_on_target_mqc.json:md5,67fc863363b85e952f1a6a06e79aa696",
-                "JK2067_JK2067_hs37d5_chr21-MT.c_curve.txt:md5,bfb7054f2a6723e8d29697f9a3107ef8",
+                "JK2067_JK2067_hs37d5_chr21-MT_percent_on_target_mqc.json:md5,8e6ace4dfad096d3f3e5fc0b20fc3f24",
+                "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_percent_on_target_mqc.json:md5,af8a9f9e174e873849d61e21ae094d45",
+                "JK2067_JK2067_hs37d5_chr21-MT.c_curve.txt:md5,865059a67b39789e90edd5566e2e769c",
                 "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT.c_curve.txt:md5,cf4743abdd355595d6ec1fb3f38e66e5",
                 "agogo.css:md5,bd757b1a7ce6fdc0288ba148680f4583",
                 "ajax-loader.gif:md5,ae6667053ad118020b8e68ccf307b519",
