@@ -29,14 +29,14 @@
 
 <!-- TODO nf-core: Include a figure that guides the user through the major workflow steps. Many nf-core
      workflows use the "tube map" design for that. See https://nf-co.re/docs/community/brand/workflow-schematics#examples for examples.   -->
-<!-- TODO nf-core: Fill in short bullet-pointed list of the default steps in the pipeline -->
 
-- (Optionally) create reference genome indices for mapping (`bwa`, `samtools`, and `picard`)
+- (Optionally) create reference genome indices for mapping (`bwa`, `bowtie2`, `mapAD`, `samtools`, and `picard`)
 - Sequencing quality control (`FastQC`, `Falco`)
-- Sequencing adapter removal, paired-end data merging (`AdapterRemoval`)
+- Sequencing adapter removal, paired-end data merging (`fastp` or `AdapterRemoval`)
 - Read mapping to reference using (`bwa aln`, `bwa mem`, `CircularMapper`, `bowtie2`, or `mapAD`)
-- Post-mapping processing, statistics and conversion to bam (`samtools`, and `preseq`)
-- Ancient DNA C-to-T damage pattern visualisation (`DamageProfiler`)
+- Post-mapping processing, statistics and conversion to bam (`samtools`)
+- Endogenous DNA and clonality calculation (`endorS.py`)
+- Ancient DNA C-to-T damage pattern visualisation (`DamageProfiler` or `mapDamage2`)
 - PCR duplicate removal (`DeDup` or `MarkDuplicates`)
 - Post-mapping statistics and BAM quality control (`Qualimap`)
 - Library Complexity Estimation (`preseq`)
@@ -53,12 +53,15 @@ Additional functionality contained by the pipeline currently includes:
 #### Preprocessing
 
 - Illumina two-coloured sequencer poly-G tail removal (`fastp`)
-- Post-AdapterRemoval trimming of FASTQ files prior mapping (`fastp`)
+- Hard trimming of read ends of FASTQ files prior mapping (`fastp` or `AdapterRemoval`)
+- Conversion of input BAM files to FASTQ for remapping (`samtools`)
+- Splitting of FASTQ files for parallelised mapping (`SeqKit`)
 - Automatic conversion of unmapped reads to FASTQ (`samtools`)
 - Host DNA (mapped reads) stripping from input FASTQ files (for sensitive samples)
 
 #### aDNA Damage manipulation
 
+- Damage rescaling of base qualities (`mapDamage2`)
 - Damage removal/clipping for UDG+/UDG-half treatment protocols (`BamUtil`)
 - Damaged reads extraction and assessment (`PMDTools`)
 - Nuclear DNA contamination estimation of human samples (`angsd`)
@@ -68,20 +71,22 @@ Additional functionality contained by the pipeline currently includes:
 - Creation of VCF genotyping files (`GATK UnifiedGenotyper`, `GATK HaplotypeCaller` and `FreeBayes`)
 - Creation of EIGENSTRAT genotyping files (`pileupCaller`)
 - Creation of Genotype Likelihood files (`angsd`)
-- Consensus sequence FASTA creation (`VCF2Genome`)
-- SNP Table generation (`MultiVCFAnalyzer`)
+- Genotyping statistics (`bcftools` and `eigenstrat_snp_coverage`)
+- SNP Table and SNP alignment generation (`MultiVCFAnalyzer`)
 
 #### Biological Information
 
 - Mitochondrial to Nuclear read ratio calculation (`MtNucRatioCalculator`)
 - Statistical sex determination of human individuals (`Sex.DetERRmine`)
+- Depth and breadth of coverage of features of the reference genome (`bedtools`)
 
 #### Metagenomic Screening
 
 - Low-sequenced complexity filtering (`BBduk` or `PRINSEQ++`)
 - Taxonomic binner with alignment (`MALT` or `MetaPhlAn 4`)
 - Taxonomic binner without alignment (`Kraken2`,`KrakenUniq`)
-- aDNA characteristic screening of taxonomically binned data from MALT (`MaltExtract`)
+- aDNA characteristic screening of taxonomically binned data from MALT (`MaltExtract` and `AMPS`)
+- Standardisation and merging of taxonomic profiles (`MEGAN` and `TAXPASTA`)
 
 #### Functionality Overview
 
