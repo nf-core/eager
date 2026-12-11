@@ -424,7 +424,8 @@
     "genotyping": {
         "content": [
             [
-                
+                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,d3ca07e5075a741027e8d55ffd35754a",
+                "JK2782_hs37d5_chr21-MT.bcftools_stats.txt:md5,f38b838893ca595d0852155ba6581735"
             ],
             [
                 "JK2782_Mammoth_MT_Krause.bcftools_stats.txt",
