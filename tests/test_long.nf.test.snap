@@ -314,9 +314,6 @@
                 "SAMTOOLS_INDEX": {
                     "samtools": 1.18
                 },
-                "SAMTOOLS_INDEX_BAM_INPUT": {
-                    "samtools": 1.18
-                },
                 "SAMTOOLS_INDEX_DAMAGE_RESCALED": {
                     "samtools": 1.18
                 },
