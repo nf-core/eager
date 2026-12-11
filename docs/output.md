@@ -472,8 +472,21 @@ The output directory for maltExtract, as implemented under [HOPS](https://github
   - `stats`: Results output by maltextract
     - `default`: Directory containing summary TSV tables for all reads
     - `ancient`: Directory containing summary TSV tables for reads with evidence of aDNA damage
-    - `pdf_candidate_profiles`: Directory containing directories for each candidate taxon with varying levels of support for presence of genetic material for a given sample
     - `count_table.tsv`: TSV containing reads assigned to each node in candidate taxon list across all samples
+
+</details>
+
+#### AMPS
+
+The summary of the maltExtract results made by the HOPS postprocessing script (AMPS), which scores each sample and candidate taxon for presence and for evidence of ancient DNA.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `metagenomics/amps/`
+  - `stats`: Results output by AMPS
+    - `heatmap_overview_Wevid.{pdf,tsv,json}`: Overview heatmap of all samples against all candidate taxa, as PDF, as table, and as JSON (the JSON is also shown in the MultiQC report)
+    - `pdf_candidate_profiles`: Directory containing directories for each candidate taxon with varying levels of support for presence of genetic material for a given sample
 
 </details>
 
