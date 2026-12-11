@@ -51,7 +51,6 @@ include { FASTQC                                              } from '../modules
 include { MULTIQC                                             } from '../modules/nf-core/multiqc/main'
 include { SAMTOOLS_COLLATEFASTQ as SAMTOOLS_CONVERT_BAM_INPUT } from '../modules/nf-core/samtools/collatefastq/main'
 include { CAT_FASTQ as CAT_FASTQ_CONVERTED_BAM                } from '../modules/nf-core/cat/fastq/main'
-include { SAMTOOLS_INDEX as SAMTOOLS_INDEX_BAM_INPUT          } from '../modules/nf-core/samtools/index/main'
 include { PRESEQ_CCURVE                                       } from '../modules/nf-core/preseq/ccurve/main'
 include { PRESEQ_LCEXTRAP                                     } from '../modules/nf-core/preseq/lcextrap/main'
 include { FALCO                                               } from '../modules/nf-core/falco/main'
@@ -189,14 +188,10 @@ workflow EAGER {
     ch_multiqc_files = ch_multiqc_files.mix(MAP.out.mqc.collect { it[1] }.ifEmpty([]))
 
     //
-    //  MODULE: indexing of user supplied unconverted input BAMs
+    // SUBWORKFLOW: Merging lanes of user supplied unconverted input BAMs. This (re-)sorts and indexes the BAMs.
     //
 
     if (!params.convert_inputbam) {
-        SAMTOOLS_INDEX_BAM_INPUT(ch_samplesheet_bams)
-
-        // SUBWORKFLOW: Merging lanes for input BAMs. This (re-)sorts and indexes the BAMs, so the index above is not needed here.
-
         MERGE_LANES_INPUTBAM(ch_samplesheet_bams)
         ch_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.bam.join(MERGE_LANES_INPUTBAM.out.bai)
         ch_flagstat_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.flagstat

@@ -285,9 +285,6 @@
                 "SAMTOOLS_INDEX": {
                     "samtools": 1.25
                 },
-                "SAMTOOLS_INDEX_BAM_INPUT": {
-                    "samtools": 1.25
-                },
                 "SAMTOOLS_INDEX_MERGED_LANES": {
                     "samtools": 1.25
                 },
