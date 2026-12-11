@@ -45,9 +45,7 @@
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_percent_on_target_mqc.json",
                 "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT_percent_on_target_mqc.json",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.c_curve.txt",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.command.log",
                 "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT.c_curve.txt",
-                "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT.command.log",
                 "agogo.css",
                 "ajax-loader.gif",
                 "basic.css",
@@ -426,7 +424,8 @@
     "genotyping": {
         "content": [
             [
-                
+                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,d3ca07e5075a741027e8d55ffd35754a",
+                "JK2782_hs37d5_chr21-MT.bcftools_stats.txt:md5,f38b838893ca595d0852155ba6581735"
             ],
             [
                 "JK2782_Mammoth_MT_Krause.bcftools_stats.txt",
@@ -902,8 +901,6 @@
                 "edit_distance.pdf",
                 "edit_distance.svg",
                 "misincorporation.txt",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.command.log",
-                "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT.command.log",
                 "bgfooter.png",
                 "bgtop.png",
                 "comment-bright.png",
