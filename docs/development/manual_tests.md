@@ -1,4 +1,3 @@
-<!-- markdownlint-disable -->
 # Manual Tests
 
 Here is a list of manual tests we can run with the expect output commands
@@ -1145,17 +1144,23 @@ Based on test_microbial, but forcing GATK_UG genotyping. Multi Reference.
 nextflow run main.nf -profile test_microbial,eva_grace --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'raw' --genotyping_gatk_ug_keeprealignbam -ansi-log false -dump-channels --run_consensus --consensus_tool 'multivcfanalyzer' --mapping_tool 'bwaaln' --input "https://github.com/nf-core/test-datasets/raw/refs/heads/eager/testdata/Mammoth/samplesheet_v3.tsv" --deduplication_tool 'markduplicates'
 ```
 
-### MTDNA HAPLOGROUP CLASSIFICATION
+# MTDNA HAPLOGROUP CLASSIFICATION
+
+Based on test_humanpopgen (human reference with chromosome 21 and MT), but with GATK UG genotyping instead of pileupCaller, as Haplogrep3 needs VCF files.
 
 ```bash
-#### MTDNA HAPLOGROUP CLASSIFICATION with default settings
-## Expect: Directory created 'mtdna_haplogroup/<reference>/<sample_id>' containing a .txt file for each sample with haplogroup assignments
-## Expect: The haplogroup .txt file contains at minimum columns for rank, name, quality, range, and details of the haplogroup assignment
-nextflow run main.nf -profile docker,test --outdir ./results/mtdna_haplogroup_test --run_genotyping --genotyping_tool ug --genotyping_source raw --run_classify_mtdna_haplogroup  -resume
+## MTDNA HAPLOGROUP CLASSIFICATION with default settings
+## Expect: Directory created 'mtdna_haplogroup/haplogrep3/stats/' containing one '<sample_id>_<reference>.txt' file per sample with the haplogroup assignment
+## Expect: The haplogroup .txt file contains the columns SampleID, Haplogroup, Rank, Quality and Range (haplogroup H1 for both samples).
+## Expect: BCFTOOLS_VIEW_MTDNA runs before HAPLOGREP3_CLASSIFY with `--regions MT`, i.e. only the variants on the MT contig are classified.
+nextflow run main.nf -profile test_humanpopgen,docker --outdir ./results -w work/ -resume --genotyping_tool 'ug' --run_mtdnahaplogroup -ansi-log false -dump-channels
 
-#### MTDNA HAPLOGROUP CLASSIFICATION with specific arguments
-## Expect: Directory created 'mtdna_haplogroup/<reference>/<sample_id>' containing a .txt file for each sample with haplogroup assignments
-## Expect: The haplogroup assignment may differ based on the classification settings
-nextflow run main.nf -profile docker,test --outdir ./results/mtdna_haplogroup_test --run_classify_mtdna_haplogroup --run_genotyping --genotyping_tool ug --genotyping_source raw --run_classify_mtdna_haplogroup --human_mtdna_reference rsrs --human_mtdna_phylotree phylotree-rsrs@1.0 -resume
+## MTDNA HAPLOGROUP CLASSIFICATION with specific arguments
+## Expect: Directory created 'mtdna_haplogroup/haplogrep3/stats/' containing one '<sample_id>_<reference>.txt' file per sample with the haplogroup assignment
+## Expect: `--tree phylotree-rcrs@17.2` in the HAPLOGREP3_CLASSIFY command. The haplogroup assignment may differ based on the classification settings
+nextflow run main.nf -profile test_humanpopgen,docker --outdir ./results -w work/ -resume --genotyping_tool 'ug' --run_mtdnahaplogroup --mtdnahaplogroup_haplogrep3_tree 'phylotree-rcrs@17.2' -ansi-log false -dump-channels
+
+## MTDNA HAPLOGROUP CLASSIFICATION without a VCF-producing genotyper
+## Expect: Pipeline stops at start with an error that --run_mtdnahaplogroup requires --run_genotyping with 'ug', 'hc' or 'freebayes'.
+nextflow run main.nf -profile test_humanpopgen,docker --outdir ./results -w work/ -resume --run_mtdnahaplogroup -ansi-log false -dump-channels
 ```
-<!-- markdownlint-enable -->

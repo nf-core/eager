@@ -789,3 +789,20 @@ When using pileupCaller for genotyping, single-stranded and double-stranded libr
 </details>
 
 [MultiVCFAnalyzer](https://github.com/alexherbig/MultiVCFAnalyzer) is a SNP filtering and SNP alignment generation tool, designed around (but not limited to) low coverage ancient DNA data. MultiVCFanalyzer reads multiple VCF files as produced by GATK UnifiedGenotyper, performs filtering based on a number of criteria, and provides the combined genotype calls in a number of formats that are suitable for follow-up analyses such as phylogenetic reconstruction, SNP effect analyses, population genetic analyses etc. Furthermore, the results are provided in the form of various tables for manual inspection and presentation/publication purposes.
+
+### mtDNA Haplogroup Classification
+
+#### Haplogrep3
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `mtdna_haplogroup/haplogrep3/`
+  - `stats/`
+    - `*.txt`: Tab-separated table with the haplogroup assigned to the sample (`Haplogroup`), the rank of the assignment (`Rank`), its quality score (`Quality`) and the range of the mitochondrial genome that was considered (`Range`). One file per sample and reference.
+
+</details>
+
+[Haplogrep 3](https://haplogrep.readthedocs.io/en/latest/) classifies human mitochondrial DNA into haplogroups based on a phylogenetic tree of known mtDNA variation (Phylotree). In nf-core/eager it is run on the VCF file of each sample produced by the genotyping step (GATK UnifiedGenotyper, GATK HaplotypeCaller or FreeBayes), after restricting the VCF file to the mitochondrial contig of the reference genome (as specified with `--mitochondrion_header`) with `bcftools view`. The mitochondrial sequence of the reference genome must be rCRS or RSRS (see `--mtdnahaplogroup_reference`).
+
+A table that only contains the header line means that no variants were found on the mitochondrial contig. In that case check that `--mitochondrion_header` matches the name of the mitochondrial contig in your reference FASTA.
