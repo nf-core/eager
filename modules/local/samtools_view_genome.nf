@@ -11,7 +11,7 @@ process SAMTOOLS_VIEW_GENOME {
     tuple val(meta), path(input), path(index)
 
     output:
-    path "genome.txt",  emit: genome
+    tuple val(meta), path("genome.txt"), emit: genome
     path  "versions.yml",            emit: versions
 
     when:

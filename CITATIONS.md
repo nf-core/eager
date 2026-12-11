@@ -12,11 +12,11 @@
 
 - [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
-> Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online].
+  > Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online].
 
 - [MultiQC](https://pubmed.ncbi.nlm.nih.gov/27312411/)
 
-  > Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: [10.1093/bioinformatics/btw354](10.1093/bioinformatics/btw354). Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924.
+  > Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: [10.1093/bioinformatics/btw354](https://doi.org/10.1093/bioinformatics/btw354). Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924.
 
 - [Falco](https://doi.org/10.12688%2Ff1000research.21142.2)
 
@@ -52,9 +52,21 @@
 
   > Langmead, B., Wilks, C., Antonescu, V., Charles, R. (2018). Scaling read aligners to hundreds of threads on general-purpose processors. Bioinformatics, 35(3), doi: [10.1093/bioinformatics/bty648](https://doi.org/10.1093/bioinformatics/bty648)
 
-- [SAMtools](https://doi.org/10.1093/bioinformatics/btp324)
+- [mapAD](https://github.com/mpieva/mapAD)
 
-  > Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis, G., Durbin, R., & 1000 Genome Project Data Processing Subgroup. (2009). The Sequence Alignment/Map format and SAMtools. Bioinformatics , 25(16), 2078–2079. doi: [10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp324)
+  > Heide, J. C., & Kelso, J. (2025). mpieva/mapAD [Computer software]. Zenodo. doi: [10.5281/zenodo.7836925](https://doi.org/10.5281/zenodo.7836925)
+
+- [SAMtools](https://doi.org/10.1093/bioinformatics/btp352)
+
+  > Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis, G., Durbin, R., & 1000 Genome Project Data Processing Subgroup. (2009). The Sequence Alignment/Map format and SAMtools. Bioinformatics , 25(16), 2078–2079. doi: [10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)
+
+- [HTSlib](https://www.htslib.org/)
+
+  > Bonfield, J. K., Marshall, J., Danecek, P., Li, H., Ohan, V., Whitwham, A., Keane, T., & Davies, R. M. (2021). HTSlib: C library for reading/writing high-throughput sequencing data. GigaScience, 10(2), giab007. doi: [10.1093/gigascience/giab007](https://doi.org/10.1093/gigascience/giab007)
+
+- [pysam](https://github.com/pysam-developers/pysam)
+
+  > pysam developers. Pysam: a Python module for reading and manipulating files in the SAM/BAM format. GitHub Repository: [https://github.com/pysam-developers/pysam](https://github.com/pysam-developers/pysam)
 
 - [DeDup](https://doi.org/10.1186/s13059-016-0918-z)
 
@@ -86,6 +98,10 @@
 
   > Fellows Yates JA, Lamnidis TC, Borry M, Valtueña Andrades A, Fagernäs Z, Clayton S, Garcia MU, Neukamm J, Peltzer A. 2021. Reproducible, portable, and efficient ancient genome reconstruction with nf-core/eager. PeerJ 9:e10947. doi: [10.7717/peerj.10947](https://doi.org/10.7717/peerj.10947)
 
+- [MTNucRatioCalculator](https://github.com/apeltzer/MTNucRatioCalculator)
+
+  > Peltzer, A., Jäger, G., Herbig, A., Seitz, A., Kniep, C., Krause, J., & Nieselt, K. (2016). EAGER: efficient ancient genome reconstruction. Genome Biology, 17(1), 1–14. doi: [10.1186/s13059-016-0918-z](https://doi.org/10.1186/s13059-016-0918-z)
+
 - [mapDamage2](https://doi.org/10.1093/bioinformatics/btt193)
 
   > Jónsson H, Ginolhac A, Schubert M, Johnson P, Orlando L. mapDamage2.0: fast approximate Bayesian estimates of ancient DNA damage parameters. Bioinformatics 2013. 23rd April 2013. doi: [10.1093/bioinformatics/btt193](https://doi.org/10.1093/bioinformatics/btt193)
@@ -104,7 +120,7 @@
 
 - [DamageProfiler](https://doi.org/10.1093/bioinformatics/btab190)
 
-  > DamageProfiler Neukamm, J., Peltzer, A., & Nieselt, K. (2020). DamageProfiler: Fast damage pattern calculation for ancient DNA. In Bioinformatics (btab190). doi: [10.1093/bioinformatics/btab190](https://doi.org/10.1093/bioinformatics/btab190).
+  > DamageProfiler Neukamm, J., Peltzer, A., & Nieselt, K. (2021). DamageProfiler: Fast damage pattern calculation for ancient DNA. Bioinformatics, 37(20), 3652–3653. doi: [10.1093/bioinformatics/btab190](https://doi.org/10.1093/bioinformatics/btab190).
 
 - [GATK 3.5](https://console.cloud.google.com/storage/browser/gatk)
 
@@ -122,6 +138,18 @@
 
   > Li H. A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. Bioinformatics (2011) 27(21) 2987-93.doi: [10.1093/bioinformatics/btr509](https://doi.org/10.1093/bioinformatics/btr509).
 
+- [sequenceTools (pileupCaller)](https://github.com/stschiff/sequenceTools)
+
+  > Schiffels, S. (2026). PileupCaller: A command-line tool to sample genotypes from low-coverage sequencing data of ancient DNA. Journal of Open Source Software, 11(121), 8634. doi: [10.21105/joss.08634](https://doi.org/10.21105/joss.08634)
+
+- [EigenStratDatabaseTools](https://github.com/TCLamnidis/EigenStratDatabaseTools)
+
+  > Lamnidis, T. C. (Unpublished). GitHub Repository: [https://github.com/TCLamnidis/EigenStratDatabaseTools](https://github.com/TCLamnidis/EigenStratDatabaseTools)
+
+- [MultiVCFAnalyzer](https://github.com/alexherbig/MultiVCFAnalyzer)
+
+  > Bos, K. I., Harkins, K. M., Herbig, A., Coscolla, M., et al. (2014). Pre-Columbian mycobacterial genomes reveal seals as a source of New World human tuberculosis. Nature, 514(7523), 494–497. doi: [10.1038/nature13591](https://doi.org/10.1038/nature13591)
+
 - [Sex.DetERRmine.py](http://dx.doi.org/10.1038/s41467-018-07483-5)
 
   > Sex.DetERRmine.py Lamnidis, T.C. et al., 2018. Ancient Fennoscandian genomes reveal origin and spread of Siberian ancestry in Europe. Nature communications, 9(1), p.5018. Available at: http://dx.doi.org/10.1038/s41467-018-07483-5. Download: https://github.com/TCLamnidis/Sex.DetERRmine
@@ -130,13 +158,13 @@
 
   > Vågene, Å.J., Herbig, A., Campana, M.G., Nelly, M., García, R., Warinner, C., Sabin, S., Spyrou, M.A., Valtueña, A.A., Huson, D., Tuross, N., Bos, K.I. & Krause, J. (2018). Salmonella enterica genomes from victims of a major sixteenth-century epidemic in Mexico. Nat Ecol Evol 2, 520–528. doi: [10.1038/s41559-017-0446-6](https://doi.org/10.1038/s41559-017-0446-6)
 
-- [HOPS](https://doi.org/10.1186/s13059-019-1903-0)
+- [HOPS (MaltExtract and AMPS)](https://doi.org/10.1186/s13059-019-1903-0)
 
   > Hübler, R., Key, F.M., Warinner, C. et al. (2019). HOPS: automated detection and authentication of pathogen DNA in archaeological remains. Genome Biol 20, 280. doi: [10.1186/s13059-019-1903-0](https://doi.org/10.1186/s13059-019-1903-0)
 
 - [MEGAN](https://doi.org/10.1371/journal.pcbi.1004957)
 
-  > Huson DH, Beier S, Flade I, Górska A, El-Hadidi M, Mitra S, et al. (2016) MEGAN Community Edition - Interactive Exploration and Analysis of Large-Scale Microbiome Sequencing Data. PLoS Comput Biol 12(6): e1004957. doi: [10.1371/journal.pcbi.1004957] https://doi.org/10.1371/journal.pcbi.1004957
+  > Huson DH, Beier S, Flade I, Górska A, El-Hadidi M, Mitra S, et al. (2016) MEGAN Community Edition - Interactive Exploration and Analysis of Large-Scale Microbiome Sequencing Data. PLoS Comput Biol 12(6): e1004957. doi: [10.1371/journal.pcbi.1004957](https://doi.org/10.1371/journal.pcbi.1004957)
 
 - [Kraken2](https://doi.org/10.1186/s13059-019-1891-0)
 

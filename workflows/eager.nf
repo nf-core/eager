@@ -112,6 +112,7 @@ workflow EAGER {
     if (params.convert_inputbam) {
         // Convert input BAMs back to FastQ with non-interleaved output.
         SAMTOOLS_CONVERT_BAM_INPUT(ch_samplesheet_bams, [[], []], false)
+        ch_versions = ch_versions.mix(SAMTOOLS_CONVERT_BAM_INPUT.out.versions.first())
 
         // if BAM is single-end, pull R1 output as well as 'other' output and merge (in case collapsed reads have their R1 and R2 flags both set to 0 or 1)
         ch_single_end_reads = SAMTOOLS_CONVERT_BAM_INPUT.out.fastq
@@ -125,6 +126,7 @@ workflow EAGER {
 
         // Put all the converted FASTQs with single-end reads back together again
         CAT_FASTQ_CONVERTED_BAM(ch_single_end_reads)
+        ch_versions = ch_versions.mix(CAT_FASTQ_CONVERTED_BAM.out.versions.first())
 
         //if BAM is paired-end, pull R1 and R2 outputs, discarding 'other' output and singletons
         ch_paired_end_reads = SAMTOOLS_CONVERT_BAM_INPUT.out.fastq.filter { meta, reads ->
@@ -151,8 +153,6 @@ workflow EAGER {
 
     REFERENCE_INDEXING(fasta_fn, fasta_fai, fasta_dict, fasta_mapperindexdir)
     ch_versions = ch_versions.mix(REFERENCE_INDEXING.out.versions)
-
-    REFERENCE_INDEXING.out.reference.dump(tag: "indexing_reference")
 
     //
     // MODULE: Run FastQC or Falco
@@ -203,18 +203,12 @@ workflow EAGER {
         SAMTOOLS_INDEX_BAM_INPUT(ch_samplesheet_bams)
         ch_versions = ch_versions.mix(SAMTOOLS_INDEX_BAM_INPUT.out.versions)
 
-        if (params.fasta_largeref) {
-            ch_bams_from_input = ch_samplesheet_bams.join(SAMTOOLS_INDEX_BAM_INPUT.out.csi)
-        }
-        else {
-            ch_bams_from_input = ch_samplesheet_bams
-        }
+        // SUBWORKFLOW: Merging lanes for input BAMs. This (re-)sorts and indexes the BAMs, so the index above is not needed here.
 
-        // SUBWORKFLOW: Merging lanes for ch_bams_from_input
-
-        MERGE_LANES_INPUTBAM(ch_bams_from_input)
+        MERGE_LANES_INPUTBAM(ch_samplesheet_bams)
         ch_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.bam.join(MERGE_LANES_INPUTBAM.out.bai)
         ch_flagstat_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.flagstat
+        ch_versions = ch_versions.mix(MERGE_LANES_INPUTBAM.out.versions)
 
     } else {
         ch_bams_from_input_lanemerged           = channel.empty()
@@ -309,6 +303,7 @@ workflow EAGER {
 
         QUALIMAP_BAMQC_NOBED(ch_qualimap_input_without, [])
         ch_qualimap_output = QUALIMAP_BAMQC_WITHBED.out.results.mix(QUALIMAP_BAMQC_NOBED.out.results)
+        ch_multiqc_files = ch_multiqc_files.mix(ch_qualimap_output.collect { _meta, results -> results }.ifEmpty([]))
         ch_versions = ch_versions.mix(QUALIMAP_BAMQC_NOBED.out.versions).mix(QUALIMAP_BAMQC_WITHBED.out.versions)
     }
 
@@ -316,27 +311,29 @@ workflow EAGER {
     // MODULE: remove reads mapping to the host from the raw fastq
     //
 
-    if (params.run_host_removal) {
+    if (params.run_hostremoval) {
         // Preparing bam channel for host removal to be combined with the input fastq channel
         // The bam channel consist of [meta, bam, bai] and in the meta we have in addition 'single_end' always set as TRUE and 'reference' set
-        // To be able to join it with fastq channel, we need to remove them from the meta (done in map) and stored in new_meta
+        // To be able to combine it with fastq channel, we need to remove them from the meta (done in map) and stored in new_meta
         ch_bam_for_host_removal = MAP.out.bam
             .join(MAP.out.bai)
-            .map { meta, bam, bai ->
-                def new_meta = meta.clone().findAll { it.key !in ['single_end', 'reference'] }
-                [new_meta, meta, bam, bai]
-            }
+            .map {
+                def meta_attributes=['sample_id','library_id','strandedness','damage_treatment','vcf_reference_id','id']
+                addNewMetaFromAttributes(it, meta_attributes, meta_attributes, false)
+            } // [ new_meta, bam_meta, bam, bai]
         // Preparing fastq channel for host removal to be combined with the bam channel
         // The meta of the fastq channel contains additional fields when compared to the meta from the bam channel: lane, colour_chemistry,
         // and not necessarily matching single_end. Those fields are dropped of the meta in the map and stored in new_meta
-        ch_fastqs_for_host_removal = ch_fastqs_for_preprocessing.map { meta, fastqs ->
-            def new_meta = meta.clone().findAll { it.key !in ['lane', 'colour_chemistry', 'single_end'] }
-            [new_meta, meta, fastqs]
-        }
-        // We join the bam and fastq channel with now matching metas (new_meta) referred as meta_join
-        // and remove the meta_join from the final channel, keeping the original metas for the bam and the fastqs
+        ch_fastqs_for_host_removal = ch_fastqs_for_preprocessing
+            .map {
+                    def meta_attributes=['sample_id','library_id','strandedness','damage_treatment','vcf_reference_id','id']
+                    addNewMetaFromAttributes(it, meta_attributes, meta_attributes, false)
+            } // [ new_meta, fq_meta, [r1, r2]]
+        // We combine the bam and fastq channel with now matching metas (new_meta) referred as meta_join
+        // and remove the meta_join from the final channel, keeping the original metas for the bam and the fastqs.
+        // A combine is needed here for multiple references, as there are then n host removals that need to be ran on the same set of FastQs.
         ch_input_for_host_removal = ch_bam_for_host_removal
-            .join(ch_fastqs_for_host_removal)
+            .combine(ch_fastqs_for_host_removal, by:0)
             .map { meta_join, meta_bam, bam, bai, meta_fastq, fastqs ->
                 [meta_bam, bam, bai, meta_fastq, fastqs]
             }
@@ -358,13 +355,13 @@ workflow EAGER {
         ch_tax_list = channel.empty()
         ch_ncbi_dir = channel.empty()
 
-        if (params.metagenomics_run_postprocessing && params.metagenomics_profiling_tool == 'malt') {
+        if (params.run_metagenomics_postprocessing && params.metagenomics_profiling_tool == 'malt') {
             ch_tax_list = channel.fromPath(params.metagenomics_maltextract_taxonlist, checkIfExists: true)
             ch_ncbi_dir = channel.fromPath(params.metagenomics_maltextract_ncbidir, checkIfExists: true)
         }
 
         METAGENOMICS(ch_bamfiltered_for_metagenomics, ch_database, ch_tax_list, ch_ncbi_dir)
-        ch_versions = ch_versions.mix(METAGENOMICS.out.versions.first())
+        ch_versions = ch_versions.mix(METAGENOMICS.out.versions)
         ch_multiqc_files = ch_multiqc_files.mix(METAGENOMICS.out.ch_multiqc_files)
     }
 
@@ -390,7 +387,7 @@ workflow EAGER {
             }
 
         MTNUCRATIO(mtnucratio_input.bam, mtnucratio_input.mito_header.map { it[1] })
-        ch_multiqc_files = ch_multiqc_files.mix(MTNUCRATIO.out.mtnucratio.collect { it[1] }.ifEmpty([]))
+        ch_multiqc_files = ch_multiqc_files.mix(MTNUCRATIO.out.json.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(MTNUCRATIO.out.versions)
     }
 
@@ -400,19 +397,22 @@ workflow EAGER {
 
     ch_flagstat_for_endorspy_raw = MAP.out.flagstat.mix(ch_flagstat_bams_from_input_lanemerged)
 
-    if (params.run_bamfiltering & !params.skip_deduplication) {
+    // FILTER_BAM only emits a flagstat when mapped reads can actually be removed (see bamfiltering.nf)
+    def has_filtered_flagstat = params.run_bamfiltering && (params.bamfiltering_mappingquality != 0 || params.bamfiltering_minreadlength != 0)
+
+    if (has_filtered_flagstat && !params.skip_deduplication) {
         ch_for_endorspy = ch_flagstat_for_endorspy_raw
             .join(FILTER_BAM.out.flagstat)
             .join(DEDUPLICATE.out.flagstat)
     }
-    else if (params.run_bamfiltering & params.skip_deduplication) {
+    else if (has_filtered_flagstat && params.skip_deduplication) {
         ch_for_endorspy = ch_flagstat_for_endorspy_raw
             .join(FILTER_BAM.out.flagstat)
             .map { meta, flags_raw, flags_filtered ->
                 [meta, flags_raw, flags_filtered, []]
             }
     }
-    else if (!params.run_bamfiltering & !params.skip_deduplication) {
+    else if (!has_filtered_flagstat && !params.skip_deduplication) {
         ch_for_endorspy = ch_flagstat_for_endorspy_raw
             .join(DEDUPLICATE.out.flagstat)
             .map { meta, flags_raw, flags_dedup ->
@@ -434,12 +434,12 @@ workflow EAGER {
     // MODULE: PreSeq
     //
 
-    if (!params.mapstats_skip_preseq && params.mapstats_preseq_mode == 'c_curve') {
+    if (!params.skip_mapstats_preseq && params.mapstats_preseq_mode == 'c_curve') {
         PRESEQ_CCURVE(ch_reads_for_deduplication.map { [it[0], it[1]] })
         ch_multiqc_files = ch_multiqc_files.mix(PRESEQ_CCURVE.out.c_curve.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(PRESEQ_CCURVE.out.versions)
     }
-    else if (!params.mapstats_skip_preseq && params.mapstats_preseq_mode == 'lc_extrap') {
+    else if (!params.skip_mapstats_preseq && params.mapstats_preseq_mode == 'lc_extrap') {
         PRESEQ_LCEXTRAP(ch_reads_for_deduplication.map { [it[0], it[1]] })
         ch_multiqc_files = ch_multiqc_files.mix(PRESEQ_LCEXTRAP.out.lc_extrap.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(PRESEQ_LCEXTRAP.out.versions)
@@ -449,7 +449,7 @@ workflow EAGER {
     // MODULE: Bedtools coverage
     //
 
-    if (params.run_bedtools_coverage) {
+    if (params.run_mapstats_bedtools) {
 
         ch_bedtools_feature = REFERENCE_INDEXING.out.bedtools_feature.map {
             addNewMetaFromAttributes(it, "id", "reference", false)
@@ -479,12 +479,19 @@ workflow EAGER {
 
         SAMTOOLS_VIEW_GENOME(ch_bedtools_input.bam)
 
-        ch_genome_for_bedtools = SAMTOOLS_VIEW_GENOME.out.genome
+        // Join on meta, so each BAM is paired with the genome file generated from its own header
+        ch_bedtools_coverage_input = ch_bedtools_input.withfeature
+            .join(SAMTOOLS_VIEW_GENOME.out.genome)
+            .multiMap { meta, bedtools_feature, bam, genome ->
+                withfeature: [meta, bedtools_feature, bam]
+                genome: genome
+            }
 
-        BEDTOOLS_COVERAGE_DEPTH(ch_bedtools_input.withfeature, ch_genome_for_bedtools)
+        BEDTOOLS_COVERAGE_DEPTH(ch_bedtools_coverage_input.withfeature, ch_bedtools_coverage_input.genome)
+        BEDTOOLS_COVERAGE_BREADTH(ch_bedtools_coverage_input.withfeature, ch_bedtools_coverage_input.genome)
 
         ch_versions = ch_versions.mix(SAMTOOLS_VIEW_GENOME.out.versions)
-        //ch_versions = ch_versions.mix( BEDTOOLS_COVERAGE_BREADTH.out.versions )
+        ch_versions = ch_versions.mix(BEDTOOLS_COVERAGE_BREADTH.out.versions)
         ch_versions = ch_versions.mix(BEDTOOLS_COVERAGE_DEPTH.out.versions)
     }
 
@@ -519,7 +526,7 @@ workflow EAGER {
     // SUBWORKFLOW: Contamination estimation
     //
 
-    if (params.run_contamination_estimation_angsd) {
+    if (params.run_contaminationestimation_angsd) {
         contamination_input = ch_dedupped_bams
 
         ESTIMATE_CONTAMINATION(contamination_input, REFERENCE_INDEXING.out.hapmap)
@@ -531,7 +538,7 @@ workflow EAGER {
     // SUBWORKFLOW: aDNA Damage Manipulation
     //
 
-    if (params.run_mapdamage_rescaling || params.run_pmd_filtering || params.run_trim_bam) {
+    if (params.run_damagemanipulation_rescale || params.run_damagemanipulation_pmdfilter || params.run_damagemanipulation_bamutils) {
         MANIPULATE_DAMAGE(ch_dedupped_bams, ch_fasta_for_deduplication.fasta, REFERENCE_INDEXING.out.pmd_masking)
         ch_multiqc_files = ch_multiqc_files.mix(MANIPULATE_DAMAGE.out.flagstat.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(MANIPULATE_DAMAGE.out.versions)
@@ -569,14 +576,14 @@ workflow EAGER {
     //
     // SUBWORKFLOW: Consensus sequence
     //
-    ch_samplesheet_vcfs.dump(tag: "vcfs_additional_samplesheet")
-    if (params.run_consensus_sequence) {
+    if (params.run_consensus) {
         CONSENSUS_SEQUENCE(
             GENOTYPE.out.vcf,
             ch_samplesheet_vcfs.ifEmpty([["vcf_reference_id":""], []]),
             REFERENCE_INDEXING.out.mva,
             REFERENCE_INDEXING.out.reference,
         )
+        ch_versions = ch_versions.mix(CONSENSUS_SEQUENCE.out.versions)
     }
 
 

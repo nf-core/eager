@@ -39,6 +39,8 @@ You will still need to fill the `pairment` column in the input TSV sheet for the
 
 Note that if you do not specify to merge BAM converted paired-end FASTQs (i.e., request paired-end mapping), only forward and reverse pairs will be used - singletons in the BAMs will be discarded!
 
+If you do not convert the BAM files back to FASTQ (`--convert_inputbam`), a `library_id` of a sample can only be used for either FASTQ or BAM input, not both: the pipeline will stop with an error otherwise. Give the BAM input a different `library_id`, and it will be merged with the other libraries of the sample at the library merging step.
+
 ### Full samplesheet
 
 The pipeline will auto-detect whether a sample is single- or paired-end using the information provided in the samplesheet. The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
@@ -140,7 +142,28 @@ If you wish to repeatedly use the same parameters for multiple runs, rather than
 Pipeline settings can be provided in a `yaml` or `json` file via `-params-file <file>`.
 
 > [!WARNING]
-> Do not use `-c <file>` to specify parameters as this will result in errors. Custom config files specified with `-c` must only be used for [tuning process resource specifications](https://nf-co.re/docs/running/run-pipelines#configuring-pipelines), other infrastructural tweaks (such as output directories), or module arguments (args).
+> Pipeline parameters must be given on the command line (`--<parameter>`) or with `-params-file`.
+> Do **not** set them in a custom config file given with `-c <file>`, neither in a top-level `params {}` block nor in a `params {}` block inside a profile.
+> This worked in nf-core/eager 2, but in nf-core/eager 3 such parameters are **silently ignored in parts of the pipeline**: the run finishes without an error and the parameter is shown as set in the run summary, but tool arguments and the selection of files to publish were already fixed before the custom config was read ([nextflow-io/nextflow#2662](https://github.com/nextflow-io/nextflow/issues/2662)).
+>
+> Custom config files specified with `-c` must only be used for [tuning process resource specifications](https://nf-co.re/docs/running/run-pipelines#configuring-pipelines), other infrastructural tweaks (such as output directories), or module arguments (args).
+
+For example, a custom config given with `-c` that contains
+
+```groovy
+params {
+    preprocessing_savepreprocessedreads = true
+    preprocessing_minlength             = 30
+}
+```
+
+does not cause an error, but the preprocessed reads are not saved to the results directory and reads are still filtered with the default minimum length of 25.
+The same settings in a params file work as expected:
+
+```yaml title="params.yaml"
+preprocessing_savepreprocessedreads: true
+preprocessing_minlength: 30
+```
 
 The above pipeline run specified with a params file in yaml format:
 
@@ -217,7 +240,7 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
 - `apptainer`
   - A generic configuration profile to be used with [Apptainer](https://apptainer.org/)
 - `wave`
-  - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow ` 24.03.0-edge` or later).
+  - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow `24.03.0-edge` or later).
 - `conda`
   - A generic configuration profile to be used with [Conda](https://conda.io/docs/). Please only use Conda as a last resort i.e. when it's not possible to run the pipeline with Docker, Singularity, Podman, Shifter, Charliecloud, or Apptainer.
 

@@ -16,7 +16,7 @@ workflow METAGENOMICS_POSTPROCESSING {
     ch_multiqc_files = Channel.empty()
 
     // For MALT we have an additional step that includes maltextract+amps
-    if ( params.metagenomics_run_postprocessing && params.metagenomics_profiling_tool == 'malt' ) {
+    if ( params.run_metagenomics_postprocessing && params.metagenomics_profiling_tool == 'malt' ) {
 
         // Malt could have been executed multiple times (group_size paramter and strandedness)
         // We want to combine the chunks, but run MaltExtract on double and singlestranded individually
@@ -65,7 +65,7 @@ workflow METAGENOMICS_POSTPROCESSING {
         MEGAN_RMA2INFO( ch_rma2info_input, true )
         ch_postprocessing_input = MEGAN_RMA2INFO.out.txt
 
-        ch_versions      = ch_versions.mix( MALTEXTRACT.out.versions.first(), AMPS.out.versions.first() )
+        ch_versions      = ch_versions.mix( MALTEXTRACT.out.versions.first(), AMPS.out.versions.first(), MEGAN_RMA2INFO.out.versions.first() )
         ch_multiqc_files = ch_multiqc_files.mix( AMPS.out.json )
     }
 
