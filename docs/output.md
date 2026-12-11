@@ -524,13 +524,13 @@ These curves will be displayed in the pipeline run's MultiQC report, however you
 <details markdown="1">
 <summary>Output files</summary>
 
-- `qualimap/`
-  - `<sample_id>/`
+- `authentication/qualimap/stats/<reference_id>/`
+  - `<sample_id>_<reference_id>/`
     - `*.html`: in-depth report including percent coverage, depth coverage, GC content, etc. of mapped reads
     - `genome_results.txt`
-  - `css/`: HTML CSS styling used for the report
-  - `images_qualimapReport/`: PNG version of images from the HTML report.
-  - `raw_data_qualimapReport/`: The raw data used to render the HTML report as TXT files.
+    - `css/`: HTML CSS styling used for the report
+    - `images_qualimapReport/`: PNG version of images from the HTML report.
+    - `raw_data_qualimapReport/`: The raw data used to render the HTML report as TXT files.
 
 </details>
 
@@ -541,7 +541,7 @@ is a tool which provides statistics on the quality of the mapping of your reads 
 
 **Note that many of the statistics from this module are displayed in the General Stats table, as they represent single values that are not plottable.**
 
-You will receive output for each sample. This means you will statistics of deduplicated values of all types of libraries combined in a single value (i.e. non-UDG treated, full-UDG, paired-end, single-end all together).
+You will receive output for each sample and reference genome. This means you will statistics of deduplicated values of all types of libraries combined in a single value (i.e. non-UDG treated, full-UDG, paired-end, single-end all together).
 
 > ⚠️ Warning: If your library has no reads mapping to the reference, this will result in an empty BAM file. Qualimap will therefore not produce any output even if a BAM exists!
 
