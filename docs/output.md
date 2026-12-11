@@ -303,13 +303,16 @@ Percent Duplicates (%)
   - `*length.filtered.bam`: BAM file containing length-filtered mapped and unmapped reads.
   - `*.filtered.bam`: BAM file containing mapped quality filtered reads (and optionally length filtering and unmapped reads, if specified by the user with the corresponding parameters).
   - `*.{bai,csi}`: Corresponding index files of any generated BAM files.
-  - `*.unmapped_other_{1,2,other,singleton}.fastq.gz`: FASTQ file containing only unmapped reads, if specified for generation, without length filtering.
+  - `*_bamfiltering_fastq_{1,2,singleton,other}.fastq.gz`: FASTQ files containing the reads of the filtered BAM file, if specified for generation with `--bamfiltering_generatefastq`.
+  - `*_metagenomics_fastq_{unmapped,mapped,all}_{1,2,singleton,other}.fastq.gz`: FASTQ files containing the reads selected with `--metagenomics_input` (by default the unmapped, i.e. non-host, reads), without length or quality filtering, if specified for saving with `--metagenomics_input_savefastq`.
+  - For both sets of FASTQ files:
     - If you do read merging or have single-end data you will only get one file containing (`*_other*`) containing all reads (the others will be empty).
-    - If you skip merging for _paired-end data_ you'll get reads separately (`_1`, `_2`, `_singleton`), with `other` being empty.
-  - `*mapped_{1,2,other,singleton}.fastq.gz`: FASTQ file containing only mapped reads, if specified for generation, without length or quality filtering. If you do read merging you will only get one file containing (`*_other*`) containing all reads. If you skip merging you'll get them separately (`_1`, `_2` etc.).
+    - If you have _paired-end data_ and the read pairs were not merged (`--preprocessing_skippairmerging`, or `--skip_preprocessing`), you'll get the reads separately: `*_1*` and `*_2*` contain the read pairs of which both reads are present (the same number of reads in the same order in both files), and `*_singleton*` contains the reads of which the mate is absent (e.g. an unmapped read of which the mate did map, or a read of which the mate did not pass the mapping quality filter). `*_other*` contains reads without pair information (only for a library that has single-end lanes too, otherwise it is empty).
   - `*filtered.flagstat`: Statistics of aligned reads from SAMtools `flagstat`.
 
 </details>
+
+For paired-end libraries of which the read pairs were not merged, reads are selected one by one and not as pairs. For example, with `--metagenomics_input unmapped` a pair of which only one read did not map is not written to the `*_1*` and `*_2*` files: the unmapped read is in the `*_singleton*` file and the mapped read is not written at all. Metagenomic screening of such libraries is carried out on the read pairs (`*_1*` and `*_2*`) only, the reads in `*_singleton*` and `*_other*` are not screened.
 
 nf-core/eager can perform a range of different length, quality, and/or mapped-unmapped filtering of BAM files, and generate converted FASTQ files for manual analysis outside the pipeline.
 
