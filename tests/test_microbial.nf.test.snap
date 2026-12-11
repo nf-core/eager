@@ -343,9 +343,7 @@
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_filtered.flagstat",
                 "JK2782_JK2782_TGGCCGATCAACGA_hs37d5_chr21-MT_filtered.flagstat",
                 "JK2782_JK2782_TGGCCGATCAACGA_L1_Mammoth_MT_Krause_hostremoved.r1.fq.gz",
-                "JK2782_JK2782_TGGCCGATCAACGA_L1_Mammoth_MT_Krause_hostremoved.r2.fq.gz",
-                "JK2782_JK2782_TGGCCGATCAACGA_L1_hs37d5_chr21-MT_hostremoved.r1.fq.gz",
-                "JK2782_JK2782_TGGCCGATCAACGA_L1_hs37d5_chr21-MT_hostremoved.r2.fq.gz"
+                "JK2782_JK2782_TGGCCGATCAACGA_L1_hs37d5_chr21-MT_hostremoved.r1.fq.gz"
             ]
         ],
         "timestamp": "2026-11-27T14:34:04.62330978",

@@ -243,6 +243,7 @@ params {
     // Host Removal
     run_hostremoval: Boolean
     hostremoval_mode: String
+    hostremoval_input: String
 
     // Contamination estimation
     run_contaminationestimation_angsd: Boolean
