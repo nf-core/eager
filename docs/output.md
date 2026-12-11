@@ -609,7 +609,7 @@ Be advised that this process introduces reference bias in the resulting rescaled
 
 [pmdtools](https://github.com/pontussk/PMDtools) implements a likelihood framework incorporating a postmortem damage (PMD) score, base quality scores and biological polymorphism to identify degraded DNA sequences that are unlikely to originate from modern contamination. Using the model, each sequence is assigned a PMD score, for which positive values indicate support for the sequence being genuinely ancient.
 By filtering a BAM file for damaged reads in this way, it is possible to ameliorate the effects of present-day contamination, and isolate sequences of likely ancient origin to be used downstream.
-By default, all positions are assessed for damage, but it is possible to provide a FASTA file masked for specific references (`--damagemanipulation_pmdtools_masked_reference`) or a BED file to mask the reference FASTA within nf-core/eager (`--damagemanipulation_pmdtools_reference_mask`). This can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.
+By default, all positions are assessed for damage, but it is possible to provide a FASTA file masked for specific references (`--damagemanipulation_pmdfilter_masked_reference`) or a BED file to mask the reference FASTA within nf-core/eager (`--damagemanipulation_pmdfilter_reference_mask`). This can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.
 
 ### Base Trimming
 

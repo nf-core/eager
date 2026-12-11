@@ -173,10 +173,10 @@ params {
     damagemanipulation_rescale_seqlength: Integer
     damagemanipulation_rescale_length_5p: Integer
     damagemanipulation_rescale_length_3p: Integer
-    run_damagemanipulation_pmdtools: Boolean
-    damagemanipulation_pmdtools_threshold: Integer
-    damagemanipulation_pmdtools_masked_reference: String?
-    damagemanipulation_pmdtools_reference_mask: String?
+    run_damagemanipulation_pmdfilter: Boolean
+    damagemanipulation_pmdfilter_threshold: Integer
+    damagemanipulation_pmdfilter_masked_reference: String?
+    damagemanipulation_pmdfilter_reference_mask: String?
     run_damagemanipulation_bamutils: Boolean
     damagemanipulation_bamutils_trim_double_stranded_none_udg_left: Integer
     damagemanipulation_bamutils_trim_double_stranded_none_udg_right: Integer

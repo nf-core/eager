@@ -843,7 +843,7 @@ nextflow run . -profile test,docker --run_damagemanipulation_rescale --damageman
 ```bash
 ## PMD filtering with default parameters
 ## Expect: damage_manipulation directory with a bam and bai and flagstat per library (9 files total).
-nextflow run . -profile test,docker --run_damagemanipulation_pmdtools -resume --outdir ./results
+nextflow run . -profile test,docker --run_damagemanipulation_pmdfilter -resume --outdir ./results
 ## number of reads in each file after filtering:
 # JK2782_JK2782_TGGCCGATCAACGA_BAM_pmdfiltered.bam:  70
 # JK2782_JK2782_TGGCCGATCAACGA_pmdfiltered.bam:      180
@@ -852,7 +852,7 @@ nextflow run . -profile test,docker --run_damagemanipulation_pmdtools -resume --
 
 ## PMD filtering with changed parameters
 ## Expect: damage_manipulation directory with a bam and bai and flagstat per library (9 files total). Commands checked to ensure parameter gets propagated.
-nextflow run . -profile test,docker --run_damagemanipulation_pmdtools -resume --outdir ./results --damagemanipulation_pmdtools_threshold 4
+nextflow run . -profile test,docker --run_damagemanipulation_pmdfilter -resume --outdir ./results --damagemanipulation_pmdfilter_threshold 4
 ## number of reads in each file after filtering:
 # JK2782_JK2782_TGGCCGATCAACGA_BAM_pmdfiltered.bam:  64
 # JK2782_JK2782_TGGCCGATCAACGA_pmdfiltered.bam:      137
@@ -862,13 +862,13 @@ nextflow run . -profile test,docker --run_damagemanipulation_pmdtools -resume --
 ```bash
 ## PMD filtering with fasta masking
 ## Expect: damage_manipulation directory with *.masked.fa and bam and bai and flagstat per library
-nextflow run . -profile test_humanbam,docker --run_damagemanipulation_pmdtools --damagemanipulation_pmdtools_reference_mask https://raw.githubusercontent.com/nf-core/test-datasets/eager/reference/Human/1240K.pos.list_hs37d5.0based.bed.gz -resume --outdir ./results
+nextflow run . -profile test_humanbam,docker --run_damagemanipulation_pmdfilter --damagemanipulation_pmdfilter_reference_mask https://raw.githubusercontent.com/nf-core/test-datasets/eager/reference/Human/1240K.pos.list_hs37d5.0based.bed.gz -resume --outdir ./results
 ```
 
 ```bash
 ## PMD filtering with fasta masking for 1 of 2 references
 ## Expect: damage_manipulation directory with hs37d5_chr21-MT.masked.fa and bam and bai and flagstat per library and reference (22 files total). hs37d5_chr21-MT first masked with 1240K.pos.list_hs37d5.0based.bed.gz from reference sheet, PMD filtering run with masked reference fasta for hs37d5 and non-masked reference fasta for Mammoth_MT
-nextflow run . -profile test_multiref,docker --run_damagemanipulation_pmdtools --outdir ./results
+nextflow run . -profile test_multiref,docker --run_damagemanipulation_pmdfilter --outdir ./results
 ```
 
 ## BAM trimming
@@ -902,7 +902,7 @@ nextflow run . -profile test,docker \
   -resume \
   --outdir ./results \
   --run_damagemanipulation_rescale \
-  --run_damagemanipulation_pmdtools \
+  --run_damagemanipulation_pmdfilter \
   --run_damagemanipulation_bamutils \
   --damagemanipulation_bamutils_trim_double_stranded_none_udg_left 5 \
   --damagemanipulation_bamutils_trim_double_stranded_none_udg_right 7 \
@@ -943,7 +943,7 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ## NOTE: JK2782 seems to have some PG tags repeated, as they apply to each input file separately.
 nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --genotyping_source 'pmd' -ansi-log false -dump-channels \
   --run_damagemanipulation_bamutils \
-  --run_damagemanipulation_pmdtools \
+  --run_damagemanipulation_pmdfilter \
   --damagemanipulation_bamutils_trim_double_stranded_none_udg_left 5 \
   --damagemanipulation_bamutils_trim_double_stranded_none_udg_right 7 \
   --damagemanipulation_bamutils_trim_double_stranded_half_udg_left 1 \
@@ -994,7 +994,7 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ```bash
 ## Gatk UG on pmd-filtered reads
 ## Expect: One VCF + .tbi index per sample/reference combination, based on the pmd-filtered bams (this actually shows on the IndelRealigner step and not the UG step).  No IR directory. Also 1 bcftools_stats file per VCF.
-nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'pmd' -ansi-log false -dump-channels --run_damagemanipulation_pmdtools
+nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'pmd' -ansi-log false -dump-channels --run_damagemanipulation_pmdfilter
 ## Checked that the bams had fewer reads compared to the raw bams.
 ```
 

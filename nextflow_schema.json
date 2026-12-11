@@ -1044,20 +1044,20 @@
                     "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--rescale_seqlength`.\n\n> Modifies mapDamage2 parameter `--rescale-length-3p`",
                     "fa_icon": "fas fa-balance-scale-left"
                 },
-                "run_damagemanipulation_pmdtools": {
+                "run_damagemanipulation_pmdfilter": {
                     "type": "boolean",
                     "description": "Specify to turn on PMDtools filtering.",
                     "help_text": "Specify to run PMDtools for damage-based read filtering in sequencing libraries.",
                     "fa_icon": "fas fa-power-off"
                 },
-                "damagemanipulation_pmdtools_threshold": {
+                "damagemanipulation_pmdfilter_threshold": {
                     "type": "integer",
                     "default": 3,
                     "fa_icon": "far fa-chart-bar",
                     "description": "Specify PMD score threshold for PMDtools.",
                     "help_text": "Specify the PMDScore threshold to use when filtering BAM files for DNA damage. Only reads which surpass this damage score are considered for downstream analysis.\n\n> Modifies PMDtools parameter: `--threshold`"
                 },
-                "damagemanipulation_pmdtools_masked_reference": {
+                "damagemanipulation_pmdfilter_masked_reference": {
                     "type": "string",
                     "fa_icon": "fas fa-mask",
                     "help_text": "Specify a FASTA file to use as reference for `samtools calmd` prior to PMD filtering.\nSetting the SNPs that are part of the used capture set as `N` can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.",
@@ -1065,7 +1065,7 @@
                     "pattern": "^\\S+\\.fa(sta)?$",
                     "format": "file-path"
                 },
-                "damagemanipulation_pmdtools_reference_mask": {
+                "damagemanipulation_pmdfilter_reference_mask": {
                     "type": "string",
                     "fa_icon": "fas fa-mask",
                     "help_text": "Specify a BED file to activate masking of the reference FASTA at the contained sites prior to running PMDtools. Positions that are in the provided BED file will be replaced by Ns in the reference genome.\nThis can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a transition SNP to be counted as damage. Masking of the reference is done using `bedtools maskfasta`.",

@@ -74,7 +74,7 @@ workflow MANIPULATE_DAMAGE {
             .mix(ch_skip_rescale) // Should these be mixed actually, or excluded? Might not make sense to take rescaled and non-rescaled bams togetehr for anything downstream.
     }
 
-    if ( params.run_damagemanipulation_pmdtools ) {
+    if ( params.run_damagemanipulation_pmdfilter ) {
         ch_masking_prep = ch_pmd_masking
                     .combine( ch_fasta, by: 0 ) // [ [meta], masked_fasta, bed, fasta ]
                     .branch {
@@ -122,7 +122,7 @@ workflow MANIPULATE_DAMAGE {
                         fasta: fasta
                     }
 
-        PMDTOOLS_FILTER( ch_pmdtools_input.bam, params.damagemanipulation_pmdtools_threshold, ch_pmdtools_input.fasta )
+        PMDTOOLS_FILTER( ch_pmdtools_input.bam, params.damagemanipulation_pmdfilter_threshold, ch_pmdtools_input.fasta )
         ch_versions       = ch_versions.mix( PMDTOOLS_FILTER.out.versions.first() )
 
         SAMTOOLS_INDEX_DAMAGE_FILTERED( PMDTOOLS_FILTER.out.bam )
@@ -137,7 +137,7 @@ workflow MANIPULATE_DAMAGE {
     }
 
     if ( params.run_damagemanipulation_bamutils ) {
-        if ( params.run_damagemanipulation_pmdtools ) {
+        if ( params.run_damagemanipulation_pmdfilter ) {
             ch_to_trim = ch_pmd_filtered_bams
                 .map{
                     meta, bam, bai ->

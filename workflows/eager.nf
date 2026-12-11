@@ -538,7 +538,7 @@ workflow EAGER {
     // SUBWORKFLOW: aDNA Damage Manipulation
     //
 
-    if (params.run_damagemanipulation_rescale || params.run_damagemanipulation_pmdtools || params.run_damagemanipulation_bamutils) {
+    if (params.run_damagemanipulation_rescale || params.run_damagemanipulation_pmdfilter || params.run_damagemanipulation_bamutils) {
         MANIPULATE_DAMAGE(ch_dedupped_bams, ch_fasta_for_deduplication.fasta, REFERENCE_INDEXING.out.pmd_masking)
         ch_multiqc_files = ch_multiqc_files.mix(MANIPULATE_DAMAGE.out.flagstat.collect { it[1] }.ifEmpty([]))
         ch_versions = ch_versions.mix(MANIPULATE_DAMAGE.out.versions)

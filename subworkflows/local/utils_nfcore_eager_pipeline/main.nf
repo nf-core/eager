@@ -288,7 +288,7 @@ def validateInputParameters() {
     if ( params.bamfiltering_retainunmappedgenomicbam     && ((params.bamfiltering_genomicbamfilterflag as Integer) & 4) != 0 ) { exit 1, ("[nf-core/eager] ERROR: You cannot both retain unmapped reads with --bamfiltering_retainunmappedgenomicbam and remove them with --bamfiltering_genomicbamfilterflag ${params.bamfiltering_genomicbamfilterflag}, as this flag includes 4 (read unmapped). Pick one or the other functionality.") }
     if ( params.bamfiltering_generatefastq                && ! params.run_bamfiltering              ) { exit 1, ("[nf-core/eager] ERROR: --bamfiltering_generatefastq will NOT generate a fastq file unless BAM filtering is turned on with `--run_bamfiltering`") }
     if ( params.genotyping_source == 'trimmed'            && ! params.run_damagemanipulation_bamutils ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'trimmed' unless BAM trimming is turned on with `--run_damagemanipulation_bamutils`.") }
-    if ( params.genotyping_source == 'pmd'                && ! params.run_damagemanipulation_pmdtools ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'pmd' unless PMD-filtering is ran.") }
+    if ( params.genotyping_source == 'pmd'                && ! params.run_damagemanipulation_pmdfilter ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'pmd' unless PMD-filtering is ran.") }
     if ( params.genotyping_source == 'rescaled'           && ! params.run_damagemanipulation_rescale ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'rescaled' unless aDNA damage rescaling is ran.") }
     if ( params.metagenomics_complexityfilter_tool == 'prinseq' && params.metagenomics_prinseq_mode == 'dust' && params.metagenomics_complexityfilter_entropy != 0.3 ) {
         if (params.metagenomics_prinseq_dustscore == 0.5) { exit 1, ("[nf-core/eager] ERROR: Metagenomics: You picked PRINSEQ++ with 'dust' mode but provided an entropy score. Please specify a dust filter threshold using the --metagenomics_prinseq_dustscore flag") }
@@ -405,8 +405,8 @@ def toolCitationText() {
     def text_damage_manipulation = [
         "Ancient DNA damage manipulation was performed with",
         params.run_damagemanipulation_rescale ? "mapDamage2 (Jónsson et al. 2013)," : "",
-        params.run_damagemanipulation_pmdtools ? "PMDtools (Skoglund et al. 2014)," : "",
-        params.run_damagemanipulation_pmdtools && params.damagemanipulation_pmdtools_reference_mask && !params.damagemanipulation_pmdtools_masked_reference ? "BEDTools (Quinlan and Hall 2010)," : "",
+        params.run_damagemanipulation_pmdfilter ? "PMDtools (Skoglund et al. 2014)," : "",
+        params.run_damagemanipulation_pmdfilter && params.damagemanipulation_pmdfilter_reference_mask && !params.damagemanipulation_pmdfilter_masked_reference ? "BEDTools (Quinlan and Hall 2010)," : "",
         params.run_damagemanipulation_bamutils ? "BamUtil (Jun et al. 2015)," : "",
         ".",
     ].join(' ').trim()
@@ -451,7 +451,7 @@ def toolCitationText() {
         !params.skip_deduplication ? text_deduplication : "",
         text_mapstats,
         !params.skip_damagecalculation ? text_damage_calculation : "",
-        params.run_damagemanipulation_rescale || params.run_damagemanipulation_pmdtools || params.run_damagemanipulation_bamutils ? text_damage_manipulation : "",
+        params.run_damagemanipulation_rescale || params.run_damagemanipulation_pmdfilter || params.run_damagemanipulation_bamutils ? text_damage_manipulation : "",
         params.run_sexdeterrmine ? text_sexdeterrmine : "",
         params.run_contaminationestimation_angsd ? text_contamination : "",
         params.run_genotyping ? text_genotyping : "",
@@ -466,7 +466,7 @@ def toolCitationText() {
 def toolBibliographyText() {
     // Bibliography entries for the tools cited by toolCitationText(), with the same conditions.
     // An entry shared by several tools is listed once, with the conditions of all of them.
-    def run_pmd_masking = params.run_damagemanipulation_pmdtools && params.damagemanipulation_pmdtools_reference_mask && !params.damagemanipulation_pmdtools_masked_reference
+    def run_pmd_masking = params.run_damagemanipulation_pmdfilter && params.damagemanipulation_pmdfilter_reference_mask && !params.damagemanipulation_pmdfilter_masked_reference
     def run_complexityfilter = params.run_metagenomics && params.run_metagenomics_complexityfilter
     def run_malt = params.run_metagenomics && params.metagenomics_profiling_tool == "malt"
     def run_taxpasta = params.run_metagenomics && (params.run_metagenomics_postprocessing || params.metagenomics_profiling_tool in ["kraken2", "krakenuniq"])
@@ -500,7 +500,7 @@ def toolBibliographyText() {
     def text_damage = [
         !params.skip_damagecalculation && params.damagecalculation_tool != "mapdamage" ? "<li>Neukamm, J., Peltzer, A., & Nieselt, K. (2021). DamageProfiler: fast damage pattern calculation for ancient DNA. Bioinformatics, 37(20), 3652–3653. doi: <a href='https://doi.org/10.1093/bioinformatics/btab190'>10.1093/bioinformatics/btab190</a></li>" : "",
         (!params.skip_damagecalculation && params.damagecalculation_tool == "mapdamage") || params.run_damagemanipulation_rescale ? "<li>Jónsson, H., Ginolhac, A., Schubert, M., Johnson, P. L. F., & Orlando, L. (2013). mapDamage2.0: fast approximate Bayesian estimates of ancient DNA damage parameters. Bioinformatics, 29(13), 1682–1684. doi: <a href='https://doi.org/10.1093/bioinformatics/btt193'>10.1093/bioinformatics/btt193</a></li>" : "",
-        params.run_damagemanipulation_pmdtools ? "<li>Skoglund, P., Northoff, B. H., Shunkov, M. V., Derevianko, A. P., Pääbo, S., Krause, J., & Jakobsson, M. (2014). Separating endogenous ancient DNA from modern day contamination in a Siberian Neandertal. Proceedings of the National Academy of Sciences, 111(6), 2229–2234. doi: <a href='https://doi.org/10.1073/pnas.1318934111'>10.1073/pnas.1318934111</a></li>" : "",
+        params.run_damagemanipulation_pmdfilter ? "<li>Skoglund, P., Northoff, B. H., Shunkov, M. V., Derevianko, A. P., Pääbo, S., Krause, J., & Jakobsson, M. (2014). Separating endogenous ancient DNA from modern day contamination in a Siberian Neandertal. Proceedings of the National Academy of Sciences, 111(6), 2229–2234. doi: <a href='https://doi.org/10.1073/pnas.1318934111'>10.1073/pnas.1318934111</a></li>" : "",
         params.run_damagemanipulation_bamutils ? "<li>Jun, G., Wing, M. K., Abecasis, G. R., & Kang, H. M. (2015). An efficient and scalable analysis framework for variant extraction and refinement from population-scale DNA sequence data. Genome Research, 25(6), 918–925. doi: <a href='https://doi.org/10.1101/gr.176552.114'>10.1101/gr.176552.114</a></li>" : "",
     ].join(' ').trim()
 
