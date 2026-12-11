@@ -1,36 +1,106 @@
 {
-    "sarscov2 - [bam, []], fasta": {
+    "bam - no fasta": {
         "content": [
-            [
-                "MT192765.1\t121\tT\t1\t^].\tA",
-                "MT192765.1\t122\tA\t1\t.\tA",
-                "MT192765.1\t123\tT\t1\t.\tA",
-                "MT192765.1\t124\tA\t1\t.\t/",
-                "MT192765.1\t125\tA\t1\t.\tE",
-                "MT192765.1\t126\tT\t1\t.\t/",
-                "MT192765.1\t127\tT\t1\t.\tE"
-            ],
-            [
-                "versions.yml:md5,f9d81f4de0923d5620a446720a6cae7e"
-            ]
+            {
+                "mpileup": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.mpileup.gz:md5,72340047c1feda82fa632d1762080bd8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_MPILEUP",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-12-04T18:26:09.600688952"
+        "timestamp": "2026-10-28T07:06:17.575911",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
     },
-    "sarscov2 - [bam, bed], fasta": {
+    "bam - region - bai": {
         "content": [
-            [
-                "MT192765.1\t1255\tA\t1\t^],\tE",
-                "MT192765.1\t1256\tC\t1\t,\t/",
-                "MT192765.1\t1257\tG\t1\t,\t/",
-                "MT192765.1\t1258\tG\t1\tt\t/",
-                "MT192765.1\t1259\tG\t1\t,\t/",
-                "MT192765.1\t1260\tC\t1\t,\tE",
-                "MT192765.1\t1261\tG\t1\t,\t/"
-            ],
-            [
-                "versions.yml:md5,f9d81f4de0923d5620a446720a6cae7e"
-            ]
+            {
+                "mpileup": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.mpileup.gz:md5,72340047c1feda82fa632d1762080bd8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_MPILEUP",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-12-04T17:22:15.338792705"
+        "timestamp": "2026-10-28T07:06:24.890299",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
+    },
+    "bam - stub": {
+        "content": [
+            {
+                "mpileup": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.mpileup.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_MPILEUP",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-10-28T07:06:28.410551",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
+    },
+    "bam - fasta": {
+        "content": [
+            {
+                "mpileup": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.mpileup.gz:md5,958e6bead4103d72026f80153b6b5150"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_MPILEUP",
+                        "samtools",
+                        "1.25"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-10-28T07:06:21.227286",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
     }
 }

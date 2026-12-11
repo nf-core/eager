@@ -16,7 +16,6 @@ workflow CIRCULARMAPPER {
     val_elongation_factor   //     int (mandatory): Elongation factor used for chromosome circularisation
 
     main:
-    ch_versions       = Channel.empty()
     ch_multiqc_files  = Channel.empty()
     ch_realigned_bams = Channel.empty()
     ch_realigned_bais = Channel.empty()
@@ -24,7 +23,6 @@ workflow CIRCULARMAPPER {
 
     // Although mapping with BWA will need the elongated reference index, RealignSAMFile apparently does NOT need the elongated reference to be present, only the elongation factor.
     FASTQ_ALIGN_BWAALN_ELONGATED( ch_fastq_reads, ch_elongated_reference )
-    ch_versions = ch_versions.mix( FASTQ_ALIGN_BWAALN_ELONGATED.out.versions.first() )
 
     ch_ref_for_realignsamfile = ch_reference
                                 .join( ch_elongated_chr_list )
@@ -41,7 +39,7 @@ workflow CIRCULARMAPPER {
                                 .map{
                                     // create meta consistent with rest of MAP workflow
                                     meta, bam ->
-                                        new_meta = meta + [ reference: meta.id_index ]
+                                        def new_meta = meta + [ reference: meta.id_index ]
                                     [ new_meta, bam ]
                                 }
                                 .map {
@@ -57,16 +55,13 @@ workflow CIRCULARMAPPER {
                                 }
 
     CIRCULARMAPPER_REALIGNSAMFILE( ch_input_for_realignsamfile.bam, ch_input_for_realignsamfile.fasta, [ [], val_elongation_factor ], ch_input_for_realignsamfile.chr_list )
-    ch_versions       = ch_versions.mix( CIRCULARMAPPER_REALIGNSAMFILE.out.versions.first() )
     ch_realigned_bams = CIRCULARMAPPER_REALIGNSAMFILE.out.bam
 
     SAMTOOLS_INDEX_REALIGNED( ch_realigned_bams )
-    ch_versions       = ch_versions.mix( SAMTOOLS_INDEX_REALIGNED.out.versions.first() )
-    ch_realigned_bais = params.fasta_largeref ? SAMTOOLS_INDEX_REALIGNED.out.csi : SAMTOOLS_INDEX_REALIGNED.out.bai
+    ch_realigned_bais = SAMTOOLS_INDEX_REALIGNED.out.index
 
     emit:
     bam      = ch_realigned_bams // [ meta, bam ]
     bai      = ch_realigned_bais // [ meta, bai/csi ]
-    versions = ch_versions
     mqc      = ch_multiqc_files
 }

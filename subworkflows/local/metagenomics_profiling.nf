@@ -18,7 +18,6 @@ workflow METAGENOMICS_PROFILING {
     ch_database
 
     main:
-    ch_versions             = Channel.empty()
     ch_multiqc_files        = Channel.empty()
     ch_postprocessing_input = Channel.empty()
 
@@ -78,14 +77,16 @@ workflow METAGENOMICS_PROFILING {
         // could be prevented by branching early and running the lower part twice for ss and ds individually
         // but this is an edge-case and might never be relevant...
         ch_input_for_malt = ch_reads.combine(ch_tmp_groups).map{ meta, reads, n_groups ->
-            [
+            def result = [
                 [
                     label: label,
                     strandedness:meta.strandedness,
-                    id:"${meta.strandedness}stranded_${groups_counter++%n_groups}"
+                    id:"${meta.strandedness}stranded_${groups_counter % n_groups}"
                 ],
                 reads
             ]
+            groups_counter += 1
+            return result
         }
         .groupTuple(by:0)
 
@@ -97,7 +98,7 @@ workflow METAGENOMICS_PROFILING {
         ch_input_for_malt = ch_input_for_malt
             .multiMap{ meta, reads, database ->
                 reads: [meta, reads]
-                database: database
+                database: [[], database]
             }
 
         // Run MALT
@@ -116,7 +117,6 @@ workflow METAGENOMICS_PROFILING {
 
         CAT_CAT_MALT ( ch_log_for_cat )
 
-        ch_versions             = MALT_RUN.out.versions.first()
         ch_multiqc_files        = MALT_RUN.out.log
         ch_postprocessing_input = MALT_RUN.out.rma6
     }
@@ -130,8 +130,7 @@ workflow METAGENOMICS_PROFILING {
                 database: db
             }
 
-        METAPHLAN_METAPHLAN ( ch_metaphlan_input.reads , ch_metaphlan_input.database )
-        ch_versions             = METAPHLAN_METAPHLAN.out.versions.first()
+        METAPHLAN_METAPHLAN ( ch_metaphlan_input.reads , ch_metaphlan_input.database, false )
         ch_postprocessing_input = METAPHLAN_METAPHLAN.out.profile
 
     }
@@ -148,14 +147,27 @@ workflow METAGENOMICS_PROFILING {
             }
             .groupTuple(by:0)
                 .map { meta, files ->
+                // groupTuple order depends on task completion order. Sort by file name so that
+                // the input (and thus the task hash) is stable and the task can be cached on -resume.
+                def sorted_files = files.sort(false) { entry -> (entry instanceof List ? entry[0] : entry).name }
+                // Output prefix of each sample, as the module derived it from the file names before it took them as input:
+                // the file name up to the first dot (single-end), or the common prefix of the two file names (paired-end)
+                def prefixes = sorted_files.collect { entry ->
+                    def names = (entry instanceof List ? entry : [entry]).collect { fastq -> fastq.name }
+                    if (names.size() == 1) {
+                        return names[0].replaceFirst(/\..*$/, '')
+                    }
+                    def common_length = (0..<Math.min(names[0].size(), names[1].size())).takeWhile { index -> names[0][index] == names[1][index] }.size()
+                    return names[0].substring(0, common_length).replaceFirst(/_$/, '').replaceFirst(/\.$/, '')
+                }
                 [
-                    meta, files.flatten()
+                    meta, sorted_files.flatten(), prefixes
                 ]}
 
         ch_krakenuniq_input = ch_krakenuniq_input.combine(ch_database)
             .multiMap{
-                meta, files, database ->
-                    meta_files_input: [meta, files]
+                meta, files, prefixes, database ->
+                    meta_files_input: [meta, files, prefixes]
                     database: database
             }
 
@@ -163,13 +175,11 @@ workflow METAGENOMICS_PROFILING {
             ch_krakenuniq_input.meta_files_input,
             'fastq', // only fastq files can get to the input channel
             ch_krakenuniq_input.database,
-            params.metagenomics_krakenuniq_ramchunksize,
             params.metagenomics_kraken2_savereads,
             true, // save read assignments
             params.metagenomics_kraken2_savereadclassifications
         )
 
-        ch_versions             = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.versions
         ch_multiqc_files        = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.report
         ch_postprocessing_input = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.report
 
@@ -183,7 +193,7 @@ workflow METAGENOMICS_PROFILING {
             .combine(ch_database)
             .multiMap{ meta, reads, db ->
                 reads: [meta, reads]
-                database: db
+                database: [[], db]
             }
 
         KRAKEN2_KRAKEN2 (
@@ -194,12 +204,10 @@ workflow METAGENOMICS_PROFILING {
         )
 
         ch_multiqc_files        = KRAKEN2_KRAKEN2.out.report
-        ch_versions             = KRAKEN2_KRAKEN2.out.versions.first()
         ch_postprocessing_input = KRAKEN2_KRAKEN2.out.report
     }
 
     emit:
-    versions             = ch_versions             // channel: [ versions.yml ]
     postprocessing_input = ch_postprocessing_input // channel: [ val(meta), [ inputs_for_postprocessing_tools ] ] // see info at metagenomics_postprocessing
     mqc                  = ch_multiqc_files
 

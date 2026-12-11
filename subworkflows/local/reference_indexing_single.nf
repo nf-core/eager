@@ -20,25 +20,21 @@ workflow REFERENCE_INDEXING_SINGLE {
 
     main:
 
-    ch_versions = Channel.empty()
-
     def fasta_ext = grabUngzippedExtension(fasta)
     def clean_name = fasta.name.toString() - fasta_ext
 
     // Detect if fasta is gzipped or not, unzip if necessary, and generate meta ID by sanitizing file
     if ( fasta.extension == 'gz' ) {
-        ch_gz_ref = Channel.fromPath(fasta).map{[[], it]}
+        ch_gz_ref = Channel.fromPath(fasta).map{[[id: clean_name], it]}
         GUNZIP_FASTA ( ch_gz_ref )
-        ch_ungz_ref = GUNZIP_FASTA.out.gunzip.map{[[id: clean_name], it[1] ]}
-        ch_versions = ch_versions.mix( GUNZIP_FASTA.out.versions.first())
+        ch_ungz_ref = GUNZIP_FASTA.out.gunzip
     } else {
         ch_ungz_ref = Channel.fromPath(fasta).map{[[id: clean_name], it ]}
     }
 
     // Generate FAI if not supplied, and if supplied generate meta ID
     if ( !fasta_fai ) {
-        ch_fasta_fai = SAMTOOLS_FAIDX ( ch_ungz_ref, [ [], [] ] ).fai.map{[ [id: clean_name - '.fai'], it[1] ] }
-        ch_versions = ch_versions.mix( SAMTOOLS_FAIDX.out.versions.first())
+        ch_fasta_fai = SAMTOOLS_FAIDX ( ch_ungz_ref.map{ meta, ref_fasta -> [ meta, ref_fasta, [] ] }, false ).fai.map{[ [id: clean_name - '.fai'], it[1] ] }
     } else {
         ch_fasta_fai = Channel.fromPath(fasta_fai).map{[[id: clean_name], it ]}
     }
@@ -46,7 +42,6 @@ workflow REFERENCE_INDEXING_SINGLE {
     // Generate DICT if not supplied, and if supplied generate meta
     if ( !fasta_dict ) {
         ch_fasta_dict = PICARD_CREATESEQUENCEDICTIONARY ( ch_ungz_ref ).reference_dict.map{[ [id: clean_name - '.fai'], it[1] ] }
-        ch_versions = ch_versions.mix( PICARD_CREATESEQUENCEDICTIONARY.out.versions.first())
     } else {
         ch_fasta_dict = Channel.fromPath(fasta_dict).map{[[id: clean_name], it ]}
     }
@@ -55,8 +50,7 @@ workflow REFERENCE_INDEXING_SINGLE {
     if ( params.mapping_tool == 'bwaaln' || params.mapping_tool == 'bwamem' || params.mapping_tool == 'circularmapper' ){
 
         if ( !fasta_mapperindexdir ) {
-            ch_fasta_mapperindexdir = BWA_INDEX ( ch_ungz_ref ).index
-            ch_versions = ch_versions.mix( BWA_INDEX.out.versions.first())
+            ch_fasta_mapperindexdir = BWA_INDEX ( ch_ungz_ref, [] ).index
         } else {
             ch_fasta_mapperindexdir = Channel.fromPath(fasta_mapperindexdir).map{[[id: clean_name], it ]}
         }
@@ -65,7 +59,6 @@ workflow REFERENCE_INDEXING_SINGLE {
 
         if ( !fasta_mapperindexdir ) {
             ch_fasta_mapperindexdir = BOWTIE2_BUILD ( ch_ungz_ref ).index
-            ch_versions = ch_versions.mix( BOWTIE2_BUILD.out.versions.first())
         } else {
             ch_fasta_mapperindexdir = Channel.fromPath(fasta_mapperindexdir).map{[[id: clean_name], it ]}
         }
@@ -74,7 +67,6 @@ workflow REFERENCE_INDEXING_SINGLE {
 
         if ( !fasta_mapperindexdir ) {
             ch_fasta_mapperindexdir = MAPAD_INDEX ( ch_ungz_ref ).index
-            ch_versions = ch_versions.mix( MAPAD_INDEX.out.versions.first())
         } else {
             ch_fasta_mapperindexdir = Channel.fromPath(fasta_mapperindexdir).map{[[id: clean_name], it ]}
         }
@@ -87,10 +79,10 @@ workflow REFERENCE_INDEXING_SINGLE {
                                 .join(ch_fasta_dict, failOnMismatch: true)
                                 .join(ch_fasta_mapperindexdir, failOnMismatch: true)
                                 .map{
-                                    meta, fasta, fai, dict, mapper_index ->
-                                    def contamination_estimation_angsd_hapmap = params.contamination_estimation_angsd_hapmap != null ? file( params.contamination_estimation_angsd_hapmap, checkIfExists: true ) : ""
-                                    def pmd_masked_fasta                      = params.damage_manipulation_pmdtools_masked_reference != null ? file(params.damage_manipulation_pmdtools_masked_reference, checkIfExists: true ) : ""
-                                    def pmd_bed_for_masking                   = params.damage_manipulation_pmdtools_reference_mask != null ? file(params.damage_manipulation_pmdtools_reference_mask, checkIfExists: true ) : ""
+                                    meta, fasta_, fai, dict, mapper_index ->
+                                    def contamination_estimation_angsd_hapmap = params.contaminationestimation_angsd_hapmap != null ? file( params.contaminationestimation_angsd_hapmap, checkIfExists: true ) : ""
+                                    def pmd_masked_fasta                      = params.damagemanipulation_pmdfilter_masked_reference != null ? file(params.damagemanipulation_pmdfilter_masked_reference, checkIfExists: true ) : ""
+                                    def pmd_bed_for_masking                   = params.damagemanipulation_pmdfilter_reference_mask != null ? file(params.damagemanipulation_pmdfilter_reference_mask, checkIfExists: true ) : ""
                                     def capture_bed                           = params.snpcapture_bed != null ? file(params.snpcapture_bed, checkIfExists: true ) : ""
                                     def pileupcaller_bed                      = params.genotyping_pileupcaller_bedfile != null ? file(params.genotyping_pileupcaller_bedfile, checkIfExists: true ) : ""
                                     def pileupcaller_snp                      = params.genotyping_pileupcaller_snpfile != null ? file(params.genotyping_pileupcaller_snpfile, checkIfExists: true ) : ""
@@ -100,13 +92,16 @@ workflow REFERENCE_INDEXING_SINGLE {
                                     def genotyping_gatk_dbsnp                 = params.genotyping_gatk_dbsnp != null ? file(params.genotyping_gatk_dbsnp, checkIfExists: true ) : ""
                                     def circularmapper_elongated_fasta        = params.fasta_circularmapper_elongatedfasta != null ? file( params.fasta_circularmapper_elongatedfasta, checkIfExists: true ) : ""
                                     def circularmapper_elongated_index        = params.fasta_circularmapper_elongatedindex != null ? file( params.fasta_circularmapper_elongatedindex, checkIfExists: true ) : ""
-                                    [ meta + [ ploidy: genotyping_reference_ploidy ], fasta, fai, dict, mapper_index, params.fasta_circular_target, params.mitochondrion_header, contamination_estimation_angsd_hapmap, pmd_masked_fasta, pmd_bed_for_masking, capture_bed, pileupcaller_bed, pileupcaller_snp, sexdet_bed, bedtools_feature, genotyping_gatk_dbsnp, circularmapper_elongated_fasta, circularmapper_elongated_index ]
+                                    def consensus_multivcfanalyzer_reference_gff_annotations = params.consensus_multivcfanalyzer_reference_gff_annotations != null ? file(params.consensus_multivcfanalyzer_reference_gff_annotations, checkIfExists: true ) : ""
+                                    def consensus_multivcfanalyzer_reference_gff_exclude     = params.consensus_multivcfanalyzer_reference_gff_exclude != null ? file(params.consensus_multivcfanalyzer_reference_gff_exclude, checkIfExists: true ) : ""
+                                    def consensus_multivcfanalyzer_reference_snpeff_results  = params.consensus_multivcfanalyzer_snpeff_results != null ? file(params.consensus_multivcfanalyzer_snpeff_results, checkIfExists: true ) : ""
+                                    [ meta + [ ploidy: genotyping_reference_ploidy ], fasta_, fai, dict, mapper_index, params.fasta_circular_target, params.mitochondrion_header, contamination_estimation_angsd_hapmap, pmd_masked_fasta, pmd_bed_for_masking, capture_bed, pileupcaller_bed, pileupcaller_snp, sexdet_bed, bedtools_feature, genotyping_gatk_dbsnp, circularmapper_elongated_fasta, circularmapper_elongated_index, consensus_multivcfanalyzer_reference_gff_annotations, consensus_multivcfanalyzer_reference_gff_exclude, consensus_multivcfanalyzer_reference_snpeff_results ]
                                 }
 
     ch_ref_index_single = ch_reference_for_mapping
                                 .multiMap{
-                                    meta, fasta, fai, dict, mapper_index, circular_target, mitochondrion_header, contamination_estimation_angsd_hapmap, pmd_masked_fasta, pmd_bed_for_masking, capture_bed, pileupcaller_bed, pileupcaller_snp, sexdet_bed, bedtools_feature, genotyping_gatk_dbsnp, circularmapper_elongated_fasta, circularmapper_elongated_index ->
-                                    reference:              [ meta, fasta, fai, dict, mapper_index ]
+                                    meta, reference_fasta, reference_fai, reference_dict, reference_mapper_index, circular_target, mitochondrion_header, contamination_estimation_angsd_hapmap, pmd_masked_fasta, pmd_bed_for_masking, capture_bed, pileupcaller_bed, pileupcaller_snp, sexdet_bed, bedtools_feature, genotyping_gatk_dbsnp, circularmapper_elongated_fasta, circularmapper_elongated_index, consensus_multivcfanalyzer_reference_gff_annotations, consensus_multivcfanalyzer_reference_gff_exclude, consensus_multivcfanalyzer_reference_snpeff_results ->
+                                    reference:              [ meta, reference_fasta, reference_fai, reference_dict, reference_mapper_index ]
                                     circularmapper:         [ meta, circular_target, circularmapper_elongated_fasta, circularmapper_elongated_index ]
                                     mito_header:            [ meta, mitochondrion_header ]
                                     hapmap:                 [ meta, contamination_estimation_angsd_hapmap ]
@@ -117,6 +112,7 @@ workflow REFERENCE_INDEXING_SINGLE {
                                     sexdeterrmine_bed:      [ meta, sexdet_bed ]
                                     bedtools_feature:       [ meta, bedtools_feature ]
                                     dbsnp:                  [ meta, genotyping_gatk_dbsnp ]
+                                    mva:                    [ meta, consensus_multivcfanalyzer_reference_gff_annotations, consensus_multivcfanalyzer_reference_gff_exclude, consensus_multivcfanalyzer_reference_snpeff_results ]
                                 }
 
     emit:
@@ -131,6 +127,6 @@ workflow REFERENCE_INDEXING_SINGLE {
     sexdeterrmine_bed    = ch_ref_index_single.sexdeterrmine_bed     // [ meta, sexdet_bed ]
     bedtools_feature     = ch_ref_index_single.bedtools_feature      // [ meta, bedtools_feature ]
     dbsnp                = ch_ref_index_single.dbsnp                 // [ meta, genotyping_gatk_dbsnp ]
-    versions             = ch_versions
+    mva                  = ch_ref_index_single.mva                   // [ meta, consensus_multivcfanalyzer_reference_gff_annotations, consensus_multivcfanalyzer_reference_gff_exclude, consensus_multivcfanalyzer_reference_snpeff_results ]
 
 }

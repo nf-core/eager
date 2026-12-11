@@ -12,19 +12,14 @@ process PRINT_CONTAMINATION_ANGSD {
     output:
     path "nuclear_contamination.txt"     , emit: txt
     path "nuclear_contamination_mqc.json", emit: json
-    path "versions.yml"                  , emit: versions
+    tuple val("${task.process}"), val('python'), eval("python --version | sed 's/Python //g'"), topic: versions, emit: versions_python
 
     when:
-    params.run_contamination_estimation_angsd
+    params.run_contaminationestimation_angsd
 
     script:
 
     """
     print_x_contamination.py ${angsd_output.join(' ')}
-
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        python: \$(python --version | sed 's/Python //g')
-    END_VERSIONS
     """
 }

@@ -14,7 +14,6 @@ workflow MERGE_LIBRARIES {
     ch_bam_bai  // [ [ meta ], bam , bai ]
 
     main:
-    ch_versions      = Channel.empty()
     ch_multiqc_files = Channel.empty()
 
     ch_library_merge_input = ch_bam_bai
@@ -26,29 +25,26 @@ workflow MERGE_LIBRARIES {
             [ meta + [ 'single_end': true ], bam ]
         }
 
-    SAMTOOLS_MERGE_LIBRARIES ( ch_library_merge_input, [[], []], [[], []] )
-    ch_versions = ch_versions.mix( SAMTOOLS_MERGE_LIBRARIES.out.versions.first() )
+    SAMTOOLS_MERGE_LIBRARIES ( ch_library_merge_input.map{ meta, bam -> [ meta, bam, [] ] }, [[], [], [], []], '' )
 
-    SAMTOOLS_SORT_MERGED_LIBRARIES ( SAMTOOLS_MERGE_LIBRARIES.out.bam )
-    ch_versions = ch_versions.mix( SAMTOOLS_SORT_MERGED_LIBRARIES.out.versions.first() )
+    SAMTOOLS_SORT_MERGED_LIBRARIES ( SAMTOOLS_MERGE_LIBRARIES.out.bam, [[], [], []], '' )
 
     SAMTOOLS_INDEX_MERGED_LIBRARIES ( SAMTOOLS_SORT_MERGED_LIBRARIES.out.bam )
-    ch_versions = ch_versions.mix( SAMTOOLS_INDEX_MERGED_LIBRARIES.out.versions.first() )
+
+    ch_merged_bai = SAMTOOLS_INDEX_MERGED_LIBRARIES.out.index
 
     // Join merged sample-level bams and their bais for genotyping
     ch_merged_bams = SAMTOOLS_SORT_MERGED_LIBRARIES.out.bam
-        .join( SAMTOOLS_INDEX_MERGED_LIBRARIES.out.bai )
+        .join( ch_merged_bai )
 
     // Not sure if FLAGSTAT is really needed, but added here for completeness
     SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES ( ch_merged_bams )
-    ch_versions = ch_versions.mix( SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES.out.versions.first() )
 
     ch_merged_flagstat = SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES.out.flagstat
     ch_multiqc_files = ch_multiqc_files.mix( SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES.out.flagstat )
 
     emit:
-    bam_bai  = ch_merged_bams       // [ [ meta ], bam , bai ]
+    bam_bai  = ch_merged_bams       // [ [ meta ], bam , bai/csi ]
     flagstat = ch_merged_flagstat   // [ [ meta ], flagstat ]
-    versions = ch_versions
     mqc      = ch_multiqc_files // Same as flagstat
 }
