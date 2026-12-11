@@ -1062,7 +1062,7 @@
                     "fa_icon": "fas fa-mask",
                     "help_text": "Specify a FASTA file to use as reference for `samtools calmd` prior to PMD filtering.\nSetting the SNPs that are part of the used capture set as `N` can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.",
                     "description": "Specify a masked FASTA file with positions to be used with PMDtools.",
-                    "pattern": "^\\S+\\.fa?(\\sta)$",
+                    "pattern": "^\\S+\\.fa(sta)?$",
                     "format": "file-path"
                 },
                 "damage_manipulation_pmdtools_reference_mask": {
