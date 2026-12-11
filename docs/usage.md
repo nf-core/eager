@@ -39,8 +39,6 @@ You will still need to fill the `pairment` column in the input TSV sheet for the
 
 Note that if you do not specify to merge BAM converted paired-end FASTQs (i.e., request paired-end mapping), only forward and reverse pairs will be used - singletons in the BAMs will be discarded!
 
-If you do not convert the BAM files back to FASTQ (`--convert_inputbam`), a `library_id` of a sample can only be used for either FASTQ or BAM input, not both: the pipeline will stop with an error otherwise. Give the BAM input a different `library_id`, and it will be merged with the other libraries of the sample at the library merging step.
-
 ### Full samplesheet
 
 The pipeline will auto-detect whether a sample is single- or paired-end using the information provided in the samplesheet. The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
