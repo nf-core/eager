@@ -41,7 +41,7 @@ workflow MANIPULATE_DAMAGE {
         }
         .combine( ch_refs, by: 0 ) // [ [combine_meta], [meta], bam, bai, [ref_meta], fasta ]
 
-    if ( params.run_mapdamage_rescaling ) {
+    if ( params.run_damagemanipulation_rescale ) {
         ch_mapdamage_prep = ch_input_for_damage_manipulation
             .branch {
                 ignore_me, meta, bam, bai, ref_meta, fasta ->
@@ -74,7 +74,7 @@ workflow MANIPULATE_DAMAGE {
             .mix(ch_skip_rescale) // Should these be mixed actually, or excluded? Might not make sense to take rescaled and non-rescaled bams togetehr for anything downstream.
     }
 
-    if ( params.run_pmd_filtering ) {
+    if ( params.run_damagemanipulation_pmdfilter ) {
         ch_masking_prep = ch_pmd_masking
                     .combine( ch_fasta, by: 0 ) // [ [meta], masked_fasta, bed, fasta ]
                     .branch {
@@ -122,7 +122,7 @@ workflow MANIPULATE_DAMAGE {
                         fasta: fasta
                     }
 
-        PMDTOOLS_FILTER( ch_pmdtools_input.bam, params.damage_manipulation_pmdtools_threshold, ch_pmdtools_input.fasta )
+        PMDTOOLS_FILTER( ch_pmdtools_input.bam, params.damagemanipulation_pmdfilter_threshold, ch_pmdtools_input.fasta )
         ch_versions       = ch_versions.mix( PMDTOOLS_FILTER.out.versions.first() )
 
         SAMTOOLS_INDEX_DAMAGE_FILTERED( PMDTOOLS_FILTER.out.bam )
@@ -136,8 +136,8 @@ workflow MANIPULATE_DAMAGE {
         ch_versions              = ch_versions.mix( SAMTOOLS_FLAGSTAT_DAMAGE_FILTERED.out.versions.first() )
     }
 
-    if ( params.run_trim_bam ) {
-        if ( params.run_pmd_filtering ) {
+    if ( params.run_damagemanipulation_bamutils ) {
+        if ( params.run_damagemanipulation_pmdfilter ) {
             ch_to_trim = ch_pmd_filtered_bams
                 .map{
                     meta, bam, bai ->
@@ -154,8 +154,8 @@ workflow MANIPULATE_DAMAGE {
         ch_trimbam_input = ch_to_trim
             .map {
                 meta, bam ->
-                    def trim_left  = meta.strandedness == 'single' ? ( meta.damage_treatment == 'none' ? params.damage_manipulation_bamutils_trim_single_stranded_none_udg_left  : meta.damage_treatment == 'half' ? params.damage_manipulation_bamutils_trim_single_stranded_half_udg_left  : 0 ) : ( meta.damage_treatment == 'none' ? params.damage_manipulation_bamutils_trim_double_stranded_none_udg_left  : meta.damage_treatment == 'half' ? params.damage_manipulation_bamutils_trim_double_stranded_half_udg_left  : 0 )
-                    def trim_right = meta.strandedness == 'single' ? ( meta.damage_treatment == 'none' ? params.damage_manipulation_bamutils_trim_single_stranded_none_udg_right : meta.damage_treatment == 'half' ? params.damage_manipulation_bamutils_trim_single_stranded_half_udg_right : 0 ) : ( meta.damage_treatment == 'none' ? params.damage_manipulation_bamutils_trim_double_stranded_none_udg_right : meta.damage_treatment == 'half' ? params.damage_manipulation_bamutils_trim_double_stranded_half_udg_right : 0 )
+                    def trim_left  = meta.strandedness == 'single' ? ( meta.damage_treatment == 'none' ? params.damagemanipulation_bamutils_trim_single_stranded_none_udg_left  : meta.damage_treatment == 'half' ? params.damagemanipulation_bamutils_trim_single_stranded_half_udg_left  : 0 ) : ( meta.damage_treatment == 'none' ? params.damagemanipulation_bamutils_trim_double_stranded_none_udg_left  : meta.damage_treatment == 'half' ? params.damagemanipulation_bamutils_trim_double_stranded_half_udg_left  : 0 )
+                    def trim_right = meta.strandedness == 'single' ? ( meta.damage_treatment == 'none' ? params.damagemanipulation_bamutils_trim_single_stranded_none_udg_right : meta.damage_treatment == 'half' ? params.damagemanipulation_bamutils_trim_single_stranded_half_udg_right : 0 ) : ( meta.damage_treatment == 'none' ? params.damagemanipulation_bamutils_trim_double_stranded_none_udg_right : meta.damage_treatment == 'half' ? params.damagemanipulation_bamutils_trim_double_stranded_half_udg_right : 0 )
                 [ meta, bam, trim_left, trim_right ]
             }
 

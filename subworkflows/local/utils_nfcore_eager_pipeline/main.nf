@@ -269,17 +269,17 @@ def validateInputParameters() {
     if ( params.bamfiltering_retainunmappedgenomicbam     && params.bamfiltering_mappingquality > 0 ) { exit 1, ("[nf-core/eager] ERROR: You cannot both retain unmapped reads and perform quality filtering, as unmapped reads have a mapping quality of 0. Pick one or the other functionality.") }
     if ( params.bamfiltering_retainunmappedgenomicbam     && ((params.bamfiltering_genomicbamfilterflag as Integer) & 4) != 0 ) { exit 1, ("[nf-core/eager] ERROR: You cannot both retain unmapped reads with --bamfiltering_retainunmappedgenomicbam and remove them with --bamfiltering_genomicbamfilterflag ${params.bamfiltering_genomicbamfilterflag}, as this flag includes 4 (read unmapped). Pick one or the other functionality.") }
     if ( params.bamfiltering_generatefastq                && ! params.run_bamfiltering              ) { exit 1, ("[nf-core/eager] ERROR: --bamfiltering_generatefastq will NOT generate a fastq file unless BAM filtering is turned on with `--run_bamfiltering`") }
-    if ( params.genotyping_source == 'trimmed'            && ! params.run_trim_bam                  ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'trimmed' unless BAM trimming is turned on with `--run_trim_bam`.") }
-    if ( params.genotyping_source == 'pmd'                && ! params.run_pmd_filtering             ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'pmd' unless PMD-filtering is ran.") }
-    if ( params.genotyping_source == 'rescaled'           && ! params.run_mapdamage_rescaling       ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'rescaled' unless aDNA damage rescaling is ran.") }
-    if ( params.metagenomics_complexity_tool == 'prinseq' && params.metagenomics_prinseq_mode == 'dust' && params.metagenomics_complexity_entropy != 0.3 ) {
+    if ( params.genotyping_source == 'trimmed'            && ! params.run_damagemanipulation_bamutils ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'trimmed' unless BAM trimming is turned on with `--run_damagemanipulation_bamutils`.") }
+    if ( params.genotyping_source == 'pmd'                && ! params.run_damagemanipulation_pmdfilter ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'pmd' unless PMD-filtering is ran.") }
+    if ( params.genotyping_source == 'rescaled'           && ! params.run_damagemanipulation_rescale ) { exit 1, ("[nf-core/eager] ERROR: --genotyping_source cannot be 'rescaled' unless aDNA damage rescaling is ran.") }
+    if ( params.metagenomics_complexityfilter_tool == 'prinseq' && params.metagenomics_prinseq_mode == 'dust' && params.metagenomics_complexityfilter_entropy != 0.3 ) {
         if (params.metagenomics_prinseq_dustscore == 0.5) { exit 1, ("[nf-core/eager] ERROR: Metagenomics: You picked PRINSEQ++ with 'dust' mode but provided an entropy score. Please specify a dust filter threshold using the --metagenomics_prinseq_dustscore flag") }
     }
-    if ( params.metagenomics_complexity_tool == 'prinseq'  && params.metagenomics_prinseq_mode == 'entropy' && params.metagenomics_prinseq_dustscore != 0.5 ) {
-        if (params.metagenomics_complexity_entropy == 0.3) { exit 1, ("[nf-core/eager] ERROR: Metagenomics: You picked PRINSEQ++ with 'entropy' mode but provided a dust score. Please specify an entropy filter threshold using the --metagenomics_complexity_entropy flag") }
+    if ( params.metagenomics_complexityfilter_tool == 'prinseq'  && params.metagenomics_prinseq_mode == 'entropy' && params.metagenomics_prinseq_dustscore != 0.5 ) {
+        if (params.metagenomics_complexityfilter_entropy == 0.3) { exit 1, ("[nf-core/eager] ERROR: Metagenomics: You picked PRINSEQ++ with 'entropy' mode but provided a dust score. Please specify an entropy filter threshold using the --metagenomics_complexityfilter_entropy flag") }
     }
     if (
-        params.metagenomics_run_postprocessing &&
+        params.run_metagenomics_postprocessing &&
         params.metagenomics_profiling_tool == 'malt' &&
         (
             !params.metagenomics_maltextract_taxonlist ||
@@ -292,8 +292,8 @@ def validateInputParameters() {
     if ( params.run_genotyping                  && ! params.genotyping_source           ) { exit 1, ("[nf-core/eager] ERROR: --run_genotyping was specified, but no --genotyping_source was specified.") }
     if ( params.fasta                           && params.run_genotyping                       && params.genotyping_tool == 'pileupcaller' && ! (params.genotyping_pileupcaller_bedfile || params.genotyping_pileupcaller_snpfile ) ) { exit 1, ("[nf-core/eager] ERROR: Genotyping with pileupcaller requires both '--genotyping_pileupcaller_bedfile' AND '--genotyping_pileupcaller_snpfile' to be provided.") }
     if ( params.fasta                           && params.mapping_tool == "circularmapper"     && !params.fasta_circular_target ) { exit 1, ("[nf-core/eager] ERROR: Mapping with circularmapper requires --fasta_circular_target to be provided.") }
-    if ( params.run_consensus_sequence          && ! params.consensus_tool              ) { exit 1, ("[nf-core/eager] ERROR: --run_consensus_sequence was specified, but no --consensus_tool was specified.") }
-    if ( params.run_consensus_sequence          && params.consensus_tool == 'multivcfanalyzer' && ( ! params.run_genotyping || params.genotyping_tool != 'ug' ) ) { exit 1, ("[nf-core/eager] ERROR: Consensus sequence generation with multivcfanalyzer requires genotyping to be turned on with `--run_genotyping` and --genotyping_tool to be 'ug'.") }
+    if ( params.run_consensus                   && ! params.consensus_tool              ) { exit 1, ("[nf-core/eager] ERROR: --run_consensus was specified, but no --consensus_tool was specified.") }
+    if ( params.run_consensus                   && params.consensus_tool == 'multivcfanalyzer' && ( ! params.run_genotyping || params.genotyping_tool != 'ug' ) ) { exit 1, ("[nf-core/eager] ERROR: Consensus sequence generation with multivcfanalyzer requires genotyping to be turned on with `--run_genotyping` and --genotyping_tool to be 'ug'.") }
 }
 
 //
@@ -372,9 +372,9 @@ def toolCitationText() {
 
     def text_mapstats = [
         "Mapping statistics were generated with endorS.py (Fellows Yates et al. 2021),",
-        !params.mapstats_skip_preseq ? "Preseq (Daley and Smith 2013)," : "",
+        !params.skip_mapstats_preseq ? "Preseq (Daley and Smith 2013)," : "",
         !params.skip_qualimap ? "Qualimap (Okonechnikov et al. 2016)," : "",
-        params.run_bedtools_coverage ? "BEDTools (Quinlan and Hall 2010)," : "",
+        params.run_mapstats_bedtools ? "BEDTools (Quinlan and Hall 2010)," : "",
         params.run_mtnucratio ? "MTNucRatioCalculator (Peltzer et al. 2016)," : "",
         ".",
     ].join(' ').trim()
@@ -386,10 +386,10 @@ def toolCitationText() {
 
     def text_damage_manipulation = [
         "Ancient DNA damage manipulation was performed with",
-        params.run_mapdamage_rescaling ? "mapDamage2 (Jónsson et al. 2013)," : "",
-        params.run_pmd_filtering ? "PMDtools (Skoglund et al. 2014)," : "",
-        params.run_pmd_filtering && params.damage_manipulation_pmdtools_reference_mask && !params.damage_manipulation_pmdtools_masked_reference ? "BEDTools (Quinlan and Hall 2010)," : "",
-        params.run_trim_bam ? "BamUtil (Jun et al. 2015)," : "",
+        params.run_damagemanipulation_rescale ? "mapDamage2 (Jónsson et al. 2013)," : "",
+        params.run_damagemanipulation_pmdfilter ? "PMDtools (Skoglund et al. 2014)," : "",
+        params.run_damagemanipulation_pmdfilter && params.damagemanipulation_pmdfilter_reference_mask && !params.damagemanipulation_pmdfilter_masked_reference ? "BEDTools (Quinlan and Hall 2010)," : "",
+        params.run_damagemanipulation_bamutils ? "BamUtil (Jun et al. 2015)," : "",
         ".",
     ].join(' ').trim()
 
@@ -404,7 +404,7 @@ def toolCitationText() {
         params.genotyping_tool == "freebayes" ? "FreeBayes (Garrison and Marth 2012)," : "",
         params.genotyping_tool == "pileupcaller" ? "pileupCaller (Schiffels 2026) and EigenStratDatabaseTools (Lamnidis, unpublished)," : "",
         params.genotyping_tool == "angsd" ? "ANGSD (Korneliussen et al. 2014)," : "",
-        params.genotyping_tool in ["ug", "freebayes"] || (params.genotyping_tool == "hc" && !params.skip_bcftools_stats) ? "BCFtools (Li 2011)," : "",
+        params.genotyping_tool in ["ug", "freebayes"] || (params.genotyping_tool == "hc" && !params.skip_genotyping_bcftoolsstats) ? "BCFtools (Li 2011)," : "",
         ".",
     ].join(' ').trim()
 
@@ -412,14 +412,14 @@ def toolCitationText() {
 
     def text_metagenomics = [
         "Metagenomic screening was carried out with",
-        params.run_metagenomics_complexityfiltering && params.metagenomics_complexity_tool == "bbduk" ? "BBDuk (Bushnell et al. 2017)," : "",
-        params.run_metagenomics_complexityfiltering && params.metagenomics_complexity_tool == "prinseq" ? "PRINSEQ++ (Cantu et al. 2019)," : "",
+        params.run_metagenomics_complexityfilter && params.metagenomics_complexityfilter_tool == "bbduk" ? "BBDuk (Bushnell et al. 2017)," : "",
+        params.run_metagenomics_complexityfilter && params.metagenomics_complexityfilter_tool == "prinseq" ? "PRINSEQ++ (Cantu et al. 2019)," : "",
         params.metagenomics_profiling_tool == "malt" ? "MALT (Vågene et al. 2018)," : "",
-        params.metagenomics_profiling_tool == "malt" && params.metagenomics_run_postprocessing ? "MaltExtract and AMPS from HOPS (Hübler et al. 2019), MEGAN (Huson et al. 2016)," : "",
+        params.metagenomics_profiling_tool == "malt" && params.run_metagenomics_postprocessing ? "MaltExtract and AMPS from HOPS (Hübler et al. 2019), MEGAN (Huson et al. 2016)," : "",
         params.metagenomics_profiling_tool == "metaphlan" ? "MetaPhlAn (Blanco-Míguez et al. 2023)," : "",
         params.metagenomics_profiling_tool == "kraken2" ? "Kraken2 (Wood et al. 2019)," : "",
         params.metagenomics_profiling_tool == "krakenuniq" ? "KrakenUniq (Breitwieser et al. 2018)," : "",
-        params.metagenomics_run_postprocessing || params.metagenomics_profiling_tool in ["kraken2", "krakenuniq"] ? "TAXPASTA (Beber et al. 2023)," : "",
+        params.run_metagenomics_postprocessing || params.metagenomics_profiling_tool in ["kraken2", "krakenuniq"] ? "TAXPASTA (Beber et al. 2023)," : "",
         ".",
     ].join(' ').trim()
 
@@ -428,16 +428,16 @@ def toolCitationText() {
         text_seq_qc,
         !params.skip_preprocessing ? text_preprocessing : "",
         !params.fasta_fai || !params.fasta_dict || !params.fasta_mapperindexdir ? text_reference_indexing : "",
-        params.run_fastq_sharding ? text_sharding : "",
+        params.run_fastqsharding ? text_sharding : "",
         text_mapping,
         !params.skip_deduplication ? text_deduplication : "",
         text_mapstats,
         !params.skip_damagecalculation ? text_damage_calculation : "",
-        params.run_mapdamage_rescaling || params.run_pmd_filtering || params.run_trim_bam ? text_damage_manipulation : "",
+        params.run_damagemanipulation_rescale || params.run_damagemanipulation_pmdfilter || params.run_damagemanipulation_bamutils ? text_damage_manipulation : "",
         params.run_sexdeterrmine ? text_sexdeterrmine : "",
-        params.run_contamination_estimation_angsd ? text_contamination : "",
+        params.run_contaminationestimation_angsd ? text_contamination : "",
         params.run_genotyping ? text_genotyping : "",
-        params.run_consensus_sequence && params.consensus_tool == "multivcfanalyzer" ? text_consensus : "",
+        params.run_consensus && params.consensus_tool == "multivcfanalyzer" ? text_consensus : "",
         params.run_metagenomics ? text_metagenomics : "",
         "Pipeline results statistics were summarised with MultiQC (Ewels et al. 2016).",
     ].join(' ').trim().replaceAll("[,|.] +\\.", ".").replaceAll(" {2,}", " ")
@@ -448,10 +448,10 @@ def toolCitationText() {
 def toolBibliographyText() {
     // Bibliography entries for the tools cited by toolCitationText(), with the same conditions.
     // An entry shared by several tools is listed once, with the conditions of all of them.
-    def run_pmd_masking = params.run_pmd_filtering && params.damage_manipulation_pmdtools_reference_mask && !params.damage_manipulation_pmdtools_masked_reference
-    def run_complexityfilter = params.run_metagenomics && params.run_metagenomics_complexityfiltering
+    def run_pmd_masking = params.run_damagemanipulation_pmdfilter && params.damagemanipulation_pmdfilter_reference_mask && !params.damagemanipulation_pmdfilter_masked_reference
+    def run_complexityfilter = params.run_metagenomics && params.run_metagenomics_complexityfilter
     def run_malt = params.run_metagenomics && params.metagenomics_profiling_tool == "malt"
-    def run_taxpasta = params.run_metagenomics && (params.metagenomics_run_postprocessing || params.metagenomics_profiling_tool in ["kraken2", "krakenuniq"])
+    def run_taxpasta = params.run_metagenomics && (params.run_metagenomics_postprocessing || params.metagenomics_profiling_tool in ["kraken2", "krakenuniq"])
 
     def text_seq_qc = [
         params.sequencing_qc_tool == "falco" ? "<li>de Sena Brandine, G., & Smith, A. D. (2021). Falco: high-speed FastQC emulation for quality control of sequencing data. F1000Research, 8, 1874. doi: <a href='https://doi.org/10.12688/f1000research.21142.2'>10.12688/f1000research.21142.2</a></li>" : "<li>Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data. URL: <a href='https://www.bioinformatics.babraham.ac.uk/projects/fastqc/'>https://www.bioinformatics.babraham.ac.uk/projects/fastqc/</a></li>",
@@ -462,7 +462,7 @@ def toolBibliographyText() {
     ].join(' ').trim()
 
     def text_mapping = [
-        params.run_fastq_sharding ? "<li>Shen, W., Le, S., Li, Y., & Hu, F. (2016). SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLOS ONE, 11(10), e0163962. doi: <a href='https://doi.org/10.1371/journal.pone.0163962'>10.1371/journal.pone.0163962</a></li>" : "",
+        params.run_fastqsharding ? "<li>Shen, W., Le, S., Li, Y., & Hu, F. (2016). SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLOS ONE, 11(10), e0163962. doi: <a href='https://doi.org/10.1371/journal.pone.0163962'>10.1371/journal.pone.0163962</a></li>" : "",
         params.mapping_tool in ["bwaaln", "circularmapper"] ? "<li>Li, H., & Durbin, R. (2009). Fast and accurate short read alignment with Burrows-Wheeler transform. Bioinformatics, 25(14), 1754–1760. doi: <a href='https://doi.org/10.1093/bioinformatics/btp324'>10.1093/bioinformatics/btp324</a></li>" : "",
         params.mapping_tool == "bwamem" ? "<li>Li, H. (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. arXiv, arXiv:1303.3997. doi: <a href='https://doi.org/10.48550/arXiv.1303.3997'>10.48550/arXiv.1303.3997</a></li>" : "",
         params.mapping_tool == "bowtie2" ? "<li>Langmead, B., & Salzberg, S. L. (2012). Fast gapped-read alignment with Bowtie 2. Nature Methods, 9(4), 357–359. doi: <a href='https://doi.org/10.1038/nmeth.1923'>10.1038/nmeth.1923</a></li>" : "",
@@ -474,16 +474,16 @@ def toolBibliographyText() {
 
     def text_mapstats = [
         "<li>Fellows Yates, J. A., Lamnidis, T. C., Borry, M., Andrades Valtueña, A., Fagernäs, Z., Clayton, S., Garcia, M. U., Neukamm, J., & Peltzer, A. (2021). Reproducible, portable, and efficient ancient genome reconstruction with nf-core/eager. PeerJ, 9, e10947. doi: <a href='https://doi.org/10.7717/peerj.10947'>10.7717/peerj.10947</a></li>",
-        !params.mapstats_skip_preseq ? "<li>Daley, T., & Smith, A. D. (2013). Predicting the molecular complexity of sequencing libraries. Nature Methods, 10(4), 325–327. doi: <a href='https://doi.org/10.1038/nmeth.2375'>10.1038/nmeth.2375</a></li>" : "",
+        !params.skip_mapstats_preseq ? "<li>Daley, T., & Smith, A. D. (2013). Predicting the molecular complexity of sequencing libraries. Nature Methods, 10(4), 325–327. doi: <a href='https://doi.org/10.1038/nmeth.2375'>10.1038/nmeth.2375</a></li>" : "",
         !params.skip_qualimap ? "<li>Okonechnikov, K., Conesa, A., & García-Alcalde, F. (2016). Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data. Bioinformatics, 32(2), 292–294. doi: <a href='https://doi.org/10.1093/bioinformatics/btv566'>10.1093/bioinformatics/btv566</a></li>" : "",
-        params.run_bedtools_coverage || run_pmd_masking ? "<li>Quinlan, A. R., & Hall, I. M. (2010). BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics, 26(6), 841–842. doi: <a href='https://doi.org/10.1093/bioinformatics/btq033'>10.1093/bioinformatics/btq033</a></li>" : "",
+        params.run_mapstats_bedtools || run_pmd_masking ? "<li>Quinlan, A. R., & Hall, I. M. (2010). BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics, 26(6), 841–842. doi: <a href='https://doi.org/10.1093/bioinformatics/btq033'>10.1093/bioinformatics/btq033</a></li>" : "",
     ].join(' ').trim()
 
     def text_damage = [
         !params.skip_damagecalculation && params.damagecalculation_tool != "mapdamage" ? "<li>Neukamm, J., Peltzer, A., & Nieselt, K. (2021). DamageProfiler: fast damage pattern calculation for ancient DNA. Bioinformatics, 37(20), 3652–3653. doi: <a href='https://doi.org/10.1093/bioinformatics/btab190'>10.1093/bioinformatics/btab190</a></li>" : "",
-        (!params.skip_damagecalculation && params.damagecalculation_tool == "mapdamage") || params.run_mapdamage_rescaling ? "<li>Jónsson, H., Ginolhac, A., Schubert, M., Johnson, P. L. F., & Orlando, L. (2013). mapDamage2.0: fast approximate Bayesian estimates of ancient DNA damage parameters. Bioinformatics, 29(13), 1682–1684. doi: <a href='https://doi.org/10.1093/bioinformatics/btt193'>10.1093/bioinformatics/btt193</a></li>" : "",
-        params.run_pmd_filtering ? "<li>Skoglund, P., Northoff, B. H., Shunkov, M. V., Derevianko, A. P., Pääbo, S., Krause, J., & Jakobsson, M. (2014). Separating endogenous ancient DNA from modern day contamination in a Siberian Neandertal. Proceedings of the National Academy of Sciences, 111(6), 2229–2234. doi: <a href='https://doi.org/10.1073/pnas.1318934111'>10.1073/pnas.1318934111</a></li>" : "",
-        params.run_trim_bam ? "<li>Jun, G., Wing, M. K., Abecasis, G. R., & Kang, H. M. (2015). An efficient and scalable analysis framework for variant extraction and refinement from population-scale DNA sequence data. Genome Research, 25(6), 918–925. doi: <a href='https://doi.org/10.1101/gr.176552.114'>10.1101/gr.176552.114</a></li>" : "",
+        (!params.skip_damagecalculation && params.damagecalculation_tool == "mapdamage") || params.run_damagemanipulation_rescale ? "<li>Jónsson, H., Ginolhac, A., Schubert, M., Johnson, P. L. F., & Orlando, L. (2013). mapDamage2.0: fast approximate Bayesian estimates of ancient DNA damage parameters. Bioinformatics, 29(13), 1682–1684. doi: <a href='https://doi.org/10.1093/bioinformatics/btt193'>10.1093/bioinformatics/btt193</a></li>" : "",
+        params.run_damagemanipulation_pmdfilter ? "<li>Skoglund, P., Northoff, B. H., Shunkov, M. V., Derevianko, A. P., Pääbo, S., Krause, J., & Jakobsson, M. (2014). Separating endogenous ancient DNA from modern day contamination in a Siberian Neandertal. Proceedings of the National Academy of Sciences, 111(6), 2229–2234. doi: <a href='https://doi.org/10.1073/pnas.1318934111'>10.1073/pnas.1318934111</a></li>" : "",
+        params.run_damagemanipulation_bamutils ? "<li>Jun, G., Wing, M. K., Abecasis, G. R., & Kang, H. M. (2015). An efficient and scalable analysis framework for variant extraction and refinement from population-scale DNA sequence data. Genome Research, 25(6), 918–925. doi: <a href='https://doi.org/10.1101/gr.176552.114'>10.1101/gr.176552.114</a></li>" : "",
     ].join(' ').trim()
 
     def text_sexdeterrmine = [
@@ -492,7 +492,7 @@ def toolBibliographyText() {
 
     def text_angsd = [
         "<li>Korneliussen, T. S., Albrechtsen, A., & Nielsen, R. (2014). ANGSD: Analysis of Next Generation Sequencing Data. BMC Bioinformatics, 15, 356. doi: <a href='https://doi.org/10.1186/s12859-014-0356-4'>10.1186/s12859-014-0356-4</a></li>",
-        params.run_contamination_estimation_angsd ? "<li>Rasmussen, M., Guo, X., Wang, Y., Lohmueller, K. E., Rasmussen, S., Albrechtsen, A., Skotte, L., Lindgreen, S., Metspalu, M., Jombart, T., et al. (2011). An Aboriginal Australian Genome Reveals Separate Human Dispersals into Asia. Science, 334(6052), 94–98. doi: <a href='https://doi.org/10.1126/science.1211177'>10.1126/science.1211177</a></li>" : "",
+        params.run_contaminationestimation_angsd ? "<li>Rasmussen, M., Guo, X., Wang, Y., Lohmueller, K. E., Rasmussen, S., Albrechtsen, A., Skotte, L., Lindgreen, S., Metspalu, M., Jombart, T., et al. (2011). An Aboriginal Australian Genome Reveals Separate Human Dispersals into Asia. Science, 334(6052), 94–98. doi: <a href='https://doi.org/10.1126/science.1211177'>10.1126/science.1211177</a></li>" : "",
     ].join(' ').trim()
 
     def text_genotyping = [
@@ -501,7 +501,7 @@ def toolBibliographyText() {
         params.genotyping_tool == "freebayes" ? "<li>Garrison, E., & Marth, G. (2012). Haplotype-based variant detection from short-read sequencing. arXiv, arXiv:1207.3907. doi: <a href='https://doi.org/10.48550/arXiv.1207.3907'>10.48550/arXiv.1207.3907</a></li>" : "",
         params.genotyping_tool == "pileupcaller" ? "<li>Schiffels, S. (2026). PileupCaller: A command-line tool to sample genotypes from low-coverage sequencing data of ancient DNA. Journal of Open Source Software, 11(121), 8634. doi: <a href='https://doi.org/10.21105/joss.08634'>10.21105/joss.08634</a></li>" : "",
         params.genotyping_tool == "pileupcaller" ? "<li>Lamnidis, T. C. (Unpublished). EigenStratDatabaseTools. URL: <a href='https://github.com/TCLamnidis/EigenStratDatabaseTools'>https://github.com/TCLamnidis/EigenStratDatabaseTools</a></li>" : "",
-        params.genotyping_tool in ["ug", "freebayes"] || (params.genotyping_tool == "hc" && !params.skip_bcftools_stats) ? "<li>Li, H. (2011). A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. Bioinformatics, 27(21), 2987–2993. doi: <a href='https://doi.org/10.1093/bioinformatics/btr509'>10.1093/bioinformatics/btr509</a></li>" : "",
+        params.genotyping_tool in ["ug", "freebayes"] || (params.genotyping_tool == "hc" && !params.skip_genotyping_bcftoolsstats) ? "<li>Li, H. (2011). A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. Bioinformatics, 27(21), 2987–2993. doi: <a href='https://doi.org/10.1093/bioinformatics/btr509'>10.1093/bioinformatics/btr509</a></li>" : "",
     ].join(' ').trim()
 
     def text_consensus = [
@@ -509,11 +509,11 @@ def toolBibliographyText() {
     ].join(' ').trim()
 
     def text_metagenomics = [
-        run_complexityfilter && params.metagenomics_complexity_tool == "bbduk" ? "<li>Bushnell, B., Rood, J., & Singer, E. (2017). BBMerge – Accurate paired shotgun read merging via overlap. PLOS ONE, 12(10), e0185056. doi: <a href='https://doi.org/10.1371/journal.pone.0185056'>10.1371/journal.pone.0185056</a></li>" : "",
-        run_complexityfilter && params.metagenomics_complexity_tool == "prinseq" ? "<li>Cantu, V. A., Sadural, J., & Edwards, R. (2019). PRINSEQ++, a multi-threaded tool for fast and efficient quality control and preprocessing of sequencing datasets. PeerJ Preprints, 7, e27553v1. doi: <a href='https://doi.org/10.7287/peerj.preprints.27553v1'>10.7287/peerj.preprints.27553v1</a></li>" : "",
+        run_complexityfilter && params.metagenomics_complexityfilter_tool == "bbduk" ? "<li>Bushnell, B., Rood, J., & Singer, E. (2017). BBMerge – Accurate paired shotgun read merging via overlap. PLOS ONE, 12(10), e0185056. doi: <a href='https://doi.org/10.1371/journal.pone.0185056'>10.1371/journal.pone.0185056</a></li>" : "",
+        run_complexityfilter && params.metagenomics_complexityfilter_tool == "prinseq" ? "<li>Cantu, V. A., Sadural, J., & Edwards, R. (2019). PRINSEQ++, a multi-threaded tool for fast and efficient quality control and preprocessing of sequencing datasets. PeerJ Preprints, 7, e27553v1. doi: <a href='https://doi.org/10.7287/peerj.preprints.27553v1'>10.7287/peerj.preprints.27553v1</a></li>" : "",
         run_malt ? "<li>Vågene, Å. J., Herbig, A., Campana, M. G., Robles García, N. M., Warinner, C., Sabin, S., Spyrou, M. A., Andrades Valtueña, A., Huson, D., Tuross, N., Bos, K. I., & Krause, J. (2018). Salmonella enterica genomes from victims of a major sixteenth-century epidemic in Mexico. Nature Ecology & Evolution, 2(3), 520–528. doi: <a href='https://doi.org/10.1038/s41559-017-0446-6'>10.1038/s41559-017-0446-6</a></li>" : "",
-        run_malt && params.metagenomics_run_postprocessing ? "<li>Hübler, R., Key, F. M., Warinner, C., Bos, K. I., Krause, J., & Herbig, A. (2019). HOPS: automated detection and authentication of pathogen DNA in archaeological remains. Genome Biology, 20(1), 280. doi: <a href='https://doi.org/10.1186/s13059-019-1903-0'>10.1186/s13059-019-1903-0</a></li>" : "",
-        run_malt && params.metagenomics_run_postprocessing ? "<li>Huson, D. H., Beier, S., Flade, I., Górska, A., El-Hadidi, M., Mitra, S., Ruscheweyh, H.-J., & Tappu, R. (2016). MEGAN Community Edition - Interactive Exploration and Analysis of Large-Scale Microbiome Sequencing Data. PLOS Computational Biology, 12(6), e1004957. doi: <a href='https://doi.org/10.1371/journal.pcbi.1004957'>10.1371/journal.pcbi.1004957</a></li>" : "",
+        run_malt && params.run_metagenomics_postprocessing ? "<li>Hübler, R., Key, F. M., Warinner, C., Bos, K. I., Krause, J., & Herbig, A. (2019). HOPS: automated detection and authentication of pathogen DNA in archaeological remains. Genome Biology, 20(1), 280. doi: <a href='https://doi.org/10.1186/s13059-019-1903-0'>10.1186/s13059-019-1903-0</a></li>" : "",
+        run_malt && params.run_metagenomics_postprocessing ? "<li>Huson, D. H., Beier, S., Flade, I., Górska, A., El-Hadidi, M., Mitra, S., Ruscheweyh, H.-J., & Tappu, R. (2016). MEGAN Community Edition - Interactive Exploration and Analysis of Large-Scale Microbiome Sequencing Data. PLOS Computational Biology, 12(6), e1004957. doi: <a href='https://doi.org/10.1371/journal.pcbi.1004957'>10.1371/journal.pcbi.1004957</a></li>" : "",
         params.run_metagenomics && params.metagenomics_profiling_tool == "metaphlan" ? "<li>Blanco-Míguez, A., Beghini, F., Cumbo, F., McIver, L. J., Thompson, K. N., Zolfo, M., Manghi, P., Dubois, L., Huang, K. D., Thomas, A. M., et al. (2023). Extending and improving metagenomic taxonomic profiling with uncharacterized species using MetaPhlAn 4. Nature Biotechnology, 41(11), 1633–1644. doi: <a href='https://doi.org/10.1038/s41587-023-01688-w'>10.1038/s41587-023-01688-w</a></li>" : "",
         params.run_metagenomics && params.metagenomics_profiling_tool == "kraken2" ? "<li>Wood, D. E., Lu, J., & Langmead, B. (2019). Improved metagenomic analysis with Kraken 2. Genome Biology, 20(1), 257. doi: <a href='https://doi.org/10.1186/s13059-019-1891-0'>10.1186/s13059-019-1891-0</a></li>" : "",
         params.run_metagenomics && params.metagenomics_profiling_tool == "krakenuniq" ? "<li>Breitwieser, F. P., Baker, D. N., & Salzberg, S. L. (2018). KrakenUniq: confident and fast metagenomics classification using unique k-mer counts. Genome Biology, 19(1), 198. doi: <a href='https://doi.org/10.1186/s13059-018-1568-0'>10.1186/s13059-018-1568-0</a></li>" : "",
@@ -527,9 +527,9 @@ def toolBibliographyText() {
         text_mapstats,
         text_damage,
         params.run_sexdeterrmine ? text_sexdeterrmine : "",
-        params.run_contamination_estimation_angsd || (params.run_genotyping && params.genotyping_tool == "angsd") ? text_angsd : "",
+        params.run_contaminationestimation_angsd || (params.run_genotyping && params.genotyping_tool == "angsd") ? text_angsd : "",
         params.run_genotyping ? text_genotyping : "",
-        params.run_consensus_sequence && params.consensus_tool == "multivcfanalyzer" ? text_consensus : "",
+        params.run_consensus && params.consensus_tool == "multivcfanalyzer" ? text_consensus : "",
         text_metagenomics,
         "<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics, 32(19), 3047–3048. doi: <a href='https://doi.org/10.1093/bioinformatics/btw354'>10.1093/bioinformatics/btw354</a></li>",
     ].join(' ').trim()
