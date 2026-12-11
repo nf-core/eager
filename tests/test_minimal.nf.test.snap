@@ -291,6 +291,12 @@
                 "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_INDEX_MERGED_LANES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
