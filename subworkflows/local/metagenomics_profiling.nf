@@ -36,6 +36,7 @@ workflow METAGENOMICS_PROFILING {
     ch_untar_input = ch_database.untar.map{ [[], it] }
 
     UNTAR_METAGENOMICS( ch_untar_input )
+    ch_versions = ch_versions.mix( UNTAR_METAGENOMICS.out.versions.first() )
     ch_untar_output = UNTAR_METAGENOMICS.out.untar.map{ it[1] }
 
     // back to the original database channel...
@@ -78,14 +79,16 @@ workflow METAGENOMICS_PROFILING {
         // could be prevented by branching early and running the lower part twice for ss and ds individually
         // but this is an edge-case and might never be relevant...
         ch_input_for_malt = ch_reads.combine(ch_tmp_groups).map{ meta, reads, n_groups ->
-            [
+            def result = [
                 [
                     label: label,
                     strandedness:meta.strandedness,
-                    id:"${meta.strandedness}stranded_${groups_counter++%n_groups}"
+                    id:"${meta.strandedness}stranded_${groups_counter % n_groups}"
                 ],
                 reads
             ]
+            groups_counter += 1
+            return result
         }
         .groupTuple(by:0)
 
@@ -116,7 +119,7 @@ workflow METAGENOMICS_PROFILING {
 
         CAT_CAT_MALT ( ch_log_for_cat )
 
-        ch_versions             = MALT_RUN.out.versions.first()
+        ch_versions             = ch_versions.mix( MALT_RUN.out.versions.first(), CAT_CAT_MALT.out.versions )
         ch_multiqc_files        = MALT_RUN.out.log
         ch_postprocessing_input = MALT_RUN.out.rma6
     }
@@ -131,7 +134,7 @@ workflow METAGENOMICS_PROFILING {
             }
 
         METAPHLAN_METAPHLAN ( ch_metaphlan_input.reads , ch_metaphlan_input.database )
-        ch_versions             = METAPHLAN_METAPHLAN.out.versions.first()
+        ch_versions             = ch_versions.mix( METAPHLAN_METAPHLAN.out.versions.first() )
         ch_postprocessing_input = METAPHLAN_METAPHLAN.out.profile
 
     }
@@ -148,8 +151,11 @@ workflow METAGENOMICS_PROFILING {
             }
             .groupTuple(by:0)
                 .map { meta, files ->
+                // groupTuple order depends on task completion order. Sort by file name so that
+                // the input (and thus the task hash) is stable and the task can be cached on -resume.
+                def sorted_files = files.sort(false) { entry -> (entry instanceof List ? entry[0] : entry).name }
                 [
-                    meta, files.flatten()
+                    meta, sorted_files.flatten()
                 ]}
 
         ch_krakenuniq_input = ch_krakenuniq_input.combine(ch_database)
@@ -169,7 +175,7 @@ workflow METAGENOMICS_PROFILING {
             params.metagenomics_kraken2_savereadclassifications
         )
 
-        ch_versions             = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.versions
+        ch_versions             = ch_versions.mix( KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.versions )
         ch_multiqc_files        = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.report
         ch_postprocessing_input = KRAKENUNIQ_PRELOADEDKRAKENUNIQ.out.report
 
@@ -194,7 +200,7 @@ workflow METAGENOMICS_PROFILING {
         )
 
         ch_multiqc_files        = KRAKEN2_KRAKEN2.out.report
-        ch_versions             = KRAKEN2_KRAKEN2.out.versions.first()
+        ch_versions             = ch_versions.mix( KRAKEN2_KRAKEN2.out.versions.first() )
         ch_postprocessing_input = KRAKEN2_KRAKEN2.out.report
     }
 

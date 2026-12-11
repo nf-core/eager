@@ -63,11 +63,8 @@
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_percent_on_target_mqc.json",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_percent_on_target_mqc.json",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.c_curve.txt",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.command.log",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.c_curve.txt",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.command.log",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.c_curve.txt",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.command.log",
                 "agogo.css",
                 "ajax-loader.gif",
                 "basic.css",
@@ -158,6 +155,16 @@
                 "mapped_reads_nucleotide_content.txt",
                 "mapping_quality_across_reference.txt",
                 "mapping_quality_histogram.txt",
+                "multivcfanalyzer_Mammoth_MT_Krause_fullAlignment.fasta.gz",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpAlignment.fasta.gz",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpAlignmentIncludingRefGenome.fasta.gz",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpTable.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpTableForSnpEff.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpTableWithUncertaintyCalls.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_structureGenotypes.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_structureGenotypes_noMissingData-Columns.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_info.txt",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpStatistics.tsv",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_dedupped.bam",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_dedupped.bam.bai",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_dedupped.bam",
@@ -179,13 +186,13 @@
                 "JK2782_Mammoth_MT_Krause.vcf.gz.tbi",
                 "JK2802_Mammoth_MT_Krause.vcf.gz",
                 "JK2802_Mammoth_MT_Krause.vcf.gz.tbi",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.flagstat",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.bam",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.bam.bai",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.bam",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.bam.bai",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.bam",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.bam.bai",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.flagstat",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.flagstat",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.flagstat",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.biom",
@@ -228,10 +235,6 @@
                 "length-distribution-Forward.txt",
                 "length-distribution-Reverse.txt",
                 "llms-full.txt",
-                "mapdamage-fiveprime_misinc_plot.txt",
-                "mapdamage-length-distribution-Forward.txt",
-                "mapdamage-length-distribution-Reverse.txt",
-                "mapdamage-threeprime_misinc_plot.txt",
                 "multiqc.log",
                 "multiqc.parquet",
                 "multiqc_adapter_removal.txt",
@@ -271,6 +274,7 @@
                 "bcftools_stats_vqc_Count_SNP.pdf",
                 "bcftools_stats_vqc_Count_Transitions.pdf",
                 "bcftools_stats_vqc_Count_Transversions.pdf",
+                "fastqc-status-check-heatmap.pdf",
                 "fastqc_adapter_content_plot.pdf",
                 "fastqc_per_base_n_content_plot.pdf",
                 "fastqc_per_base_sequence_quality_plot.pdf",
@@ -285,10 +289,6 @@
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
-                "mapdamage-fiveprime_misinc_plot.pdf",
-                "mapdamage-length-distribution-Forward.pdf",
-                "mapdamage-length-distribution-Reverse.pdf",
-                "mapdamage-threeprime_misinc_plot.pdf",
                 "preseq_complexity_plot_molecules.pdf",
                 "qualimap_coverage_histogram.pdf",
                 "qualimap_gc_content.pdf",
@@ -314,6 +314,7 @@
                 "bcftools_stats_vqc_Count_SNP.png",
                 "bcftools_stats_vqc_Count_Transitions.png",
                 "bcftools_stats_vqc_Count_Transversions.png",
+                "fastqc-status-check-heatmap.png",
                 "fastqc_adapter_content_plot.png",
                 "fastqc_per_base_n_content_plot.png",
                 "fastqc_per_base_sequence_quality_plot.png",
@@ -328,10 +329,6 @@
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
-                "mapdamage-fiveprime_misinc_plot.png",
-                "mapdamage-length-distribution-Forward.png",
-                "mapdamage-length-distribution-Reverse.png",
-                "mapdamage-threeprime_misinc_plot.png",
                 "preseq_complexity_plot_molecules.png",
                 "qualimap_coverage_histogram.png",
                 "qualimap_gc_content.png",
@@ -357,6 +354,7 @@
                 "bcftools_stats_vqc_Count_SNP.svg",
                 "bcftools_stats_vqc_Count_Transitions.svg",
                 "bcftools_stats_vqc_Count_Transversions.svg",
+                "fastqc-status-check-heatmap.svg",
                 "fastqc_adapter_content_plot.svg",
                 "fastqc_per_base_n_content_plot.svg",
                 "fastqc_per_base_sequence_quality_plot.svg",
@@ -371,10 +369,6 @@
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
-                "mapdamage-fiveprime_misinc_plot.svg",
-                "mapdamage-length-distribution-Forward.svg",
-                "mapdamage-length-distribution-Reverse.svg",
-                "mapdamage-threeprime_misinc_plot.svg",
                 "preseq_complexity_plot_molecules.svg",
                 "qualimap_coverage_histogram.svg",
                 "qualimap_gc_content.svg",
@@ -412,39 +406,11 @@
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.flagstat"
             ]
         ],
+        "timestamp": "2026-07-06T13:44:40.546565",
         "meta": {
             "nf-test": "0.9.3",
-            "nextflow": "25.10.0"
-        },
-        "timestamp": "2026-01-16T10:41:27.319877"
-    },
-    "read_filtering": {
-        "content": [
-            [
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_filtered.flagstat:md5,39fd430cc77fc71f71d75a221c1b7880",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_filtered.flagstat:md5,071212e66306927c86551163f1c815c5",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.flagstat:md5,528dc9643f8ba062637f0d477f260622"
-            ],
-            [
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_filtered.bam",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_filtered.bam.bai",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_lengthonly.filtered.bam",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_lengthonly.filtered.bam.bai",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_filtered.bam",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_filtered.bam.bai",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_lengthonly.filtered.bam",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_lengthonly.filtered.bam.bai",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.bam",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.bam.bai",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_lengthonly.filtered.bam",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_lengthonly.filtered.bam.bai"
-            ]
-        ],
-        "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "24.10.6"
-        },
-        "timestamp": "2025-05-02T18:00:28.170536"
+            "nextflow": "26.04.4"
+        }
     },
     "genotyping_vcfs": {
         "content": [
@@ -453,11 +419,11 @@
                 "JK2802_Mammoth_MT_Krause.vcf.gz:header_md5,0e9477480129e4e3e2e3336c8267a31b"
             ]
         ],
+        "timestamp": "2025-05-02T18:37:30.913859",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "24.10.6"
-        },
-        "timestamp": "2025-05-02T18:37:30.913859"
+        }
     },
     "Test `test` profile:": {
         "content": [
@@ -481,7 +447,14 @@
                     "bwa": "0.7.18-r1243-dirty"
                 },
                 "BWA_INDEX": {
-                    "bwa": "0.7.18-r1243-dirty"
+                    "bwa": "0.7.19-r1273"
+                },
+                "BWA_SAMSE": {
+                    "bwa": "0.7.17-r1188",
+                    "samtools": 1.18
+                },
+                "CAT_FASTQ_ADAPTERREMOVAL": {
+                    "cat": 8.3
                 },
                 "DAMAGEPROFILER": {
                     "damageprofiler": 1.1
@@ -490,14 +463,14 @@
                     "endorspy": 1.3
                 },
                 "FASTQC": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "FASTQC_PROCESSED": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "FILTER_BAM_FRAGMENT_LENGTH": {
-                    "python": "3.9.15",
-                    "pysam": "0.20.0"
+                    "pysam": "0.20.0",
+                    "python": "3.9.15"
                 },
                 "GATK_INDELREALIGNER": {
                     "gatk": "3.5-0-g36282e4"
@@ -510,6 +483,10 @@
                 },
                 "METAPHLAN_METAPHLAN": {
                     "metaphlan": "4.0.6"
+                },
+                "MULTIVCFANALYZER": {
+                    "multivcfanalyzer": "0.89.0",
+                    "tabix": 1.23
                 },
                 "PICARD_CREATESEQUENCEDICTIONARY": {
                     "picard": "3.1.1"
@@ -538,6 +515,12 @@
                 "SAMTOOLS_FLAGSTAT_FILTERED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
@@ -550,6 +533,12 @@
                 "SAMTOOLS_INDEX_DEDUPPED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_INDEX_MERGED_LANES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
                     "samtools": 1.18
                 },
@@ -559,10 +548,19 @@
                 "SAMTOOLS_MERGE_DEDUPPED": {
                     "samtools": 1.18
                 },
+                "SAMTOOLS_MERGE_LANES": {
+                    "samtools": 1.18
+                },
                 "SAMTOOLS_MERGE_LIBRARIES": {
                     "samtools": 1.18
                 },
                 "SAMTOOLS_SORT_DEDUPPED": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_SORT_MERGED_LANES": {
+                    "samtools": 1.18
+                },
+                "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
                     "samtools": 1.18
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
@@ -577,16 +575,22 @@
                 "SEQKIT_SPLIT2": {
                     "seqkit": "2.1.0"
                 },
+                "TAXPASTA_MERGE": {
+                    "taxpasta": "0.6.1"
+                },
+                "UNTAR_METAGENOMICS": {
+                    "untar": 1.3
+                },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"
                 }
             }
         ],
+        "timestamp": "2026-10-30T11:44:31.536672",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.04.8"
-        },
-        "timestamp": "2025-11-07T10:31:40.88452"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
     },
     "preprocessing": {
         "content": [
@@ -607,11 +611,140 @@
                 "JK2802_JK2802_AGAATAACCTACCA_L2_fastqc.zip"
             ]
         ],
+        "timestamp": "2025-05-02T18:00:28.106823",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "24.10.6"
-        },
-        "timestamp": "2025-05-02T18:00:28.106823"
+        }
+    },
+    "genotyping": {
+        "content": [
+            [
+                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,a03bd8b4b33f9c8a8de03832bffa27fa",
+                "JK2802_Mammoth_MT_Krause.bcftools_stats.txt:md5,4243921f94935b20d7b6fe2e3da5f7c3"
+            ],
+            [
+                "JK2782_Mammoth_MT_Krause.vcf.gz.tbi",
+                "JK2802_Mammoth_MT_Krause.vcf.gz.tbi"
+            ]
+        ],
+        "timestamp": "2025-05-02T18:00:28.250765",
+        "meta": {
+            "nf-test": "0.9.2",
+            "nextflow": "24.10.6"
+        }
+    },
+    "final_bams": {
+        "content": [
+            [
+                "JK2782_Mammoth_MT_Krause.flagstat:md5,0ccf2bc7b9686bc060202fce47aaa3ae",
+                "JK2802_Mammoth_MT_Krause.flagstat:md5,fb4d234136f242c20db27979caa604cf"
+            ],
+            [
+                "JK2782_Mammoth_MT_Krause.bam",
+                "JK2782_Mammoth_MT_Krause.bam.bai",
+                "JK2802_Mammoth_MT_Krause.bam",
+                "JK2802_Mammoth_MT_Krause.bam.bai"
+            ]
+        ],
+        "timestamp": "2025-05-02T18:00:27.935792",
+        "meta": {
+            "nf-test": "0.9.2",
+            "nextflow": "24.10.6"
+        }
+    },
+    "consensus_sequence": {
+        "content": [
+            [
+                "multivcfanalyzer_Mammoth_MT_Krause_fullAlignment.fasta.gz",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpAlignment.fasta.gz",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpAlignmentIncludingRefGenome.fasta.gz",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpTable.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpTableForSnpEff.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpTableWithUncertaintyCalls.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_structureGenotypes.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_structureGenotypes_noMissingData-Columns.tsv",
+                "multivcfanalyzer_Mammoth_MT_Krause_info.txt",
+                "multivcfanalyzer_Mammoth_MT_Krause_snpStatistics.tsv"
+            ]
+        ],
+        "timestamp": "2026-04-17T12:44:24.365858",
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.3"
+        }
+    },
+    "deduplication": {
+        "content": [
+            [
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_dedupped.flagstat:md5,715d840d3bab5a05934825cd9b799ef3",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_dedupped.flagstat:md5,09601f249d3dbf0487ab488041bc9c26",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_dedupped.flagstat:md5,fb4d234136f242c20db27979caa604cf"
+            ],
+            [
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_dedupped.bam",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_dedupped.bam.bai",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_dedupped.bam",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_dedupped.bam.bai",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_dedupped.bam",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_dedupped.bam.bai"
+            ]
+        ],
+        "timestamp": "2025-05-02T18:00:27.731757",
+        "meta": {
+            "nf-test": "0.9.2",
+            "nextflow": "24.10.6"
+        }
+    },
+    "mapping_output": {
+        "content": [
+            [
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.flagstat:md5,9a10991f5670a52975a622a8b056e2bc",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.flagstat:md5,4f01c378326b6cb2f9de15293d222064",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.flagstat:md5,879b79f9fcd14dc7ffe4a1044fadffd8"
+            ],
+            [
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.bam",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.bam.bai",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.bam",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.bam.bai",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.bam",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.bam.bai"
+            ]
+        ],
+        "timestamp": "2025-05-02T18:00:28.037021",
+        "meta": {
+            "nf-test": "0.9.2",
+            "nextflow": "24.10.6"
+        }
+    },
+    "read_filtering": {
+        "content": [
+            [
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_filtered.flagstat:md5,39fd430cc77fc71f71d75a221c1b7880",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_filtered.flagstat:md5,071212e66306927c86551163f1c815c5",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.flagstat:md5,528dc9643f8ba062637f0d477f260622"
+            ],
+            [
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_filtered.bam",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_filtered.bam.bai",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_lengthonly.filtered.bam",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_lengthonly.filtered.bam.bai",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_filtered.bam",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_filtered.bam.bai",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_lengthonly.filtered.bam",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_lengthonly.filtered.bam.bai",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.bam",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.bam.bai",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_lengthonly.filtered.bam",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_lengthonly.filtered.bam.bai"
+            ]
+        ],
+        "timestamp": "2025-05-02T18:00:28.170536",
+        "meta": {
+            "nf-test": "0.9.2",
+            "nextflow": "24.10.6"
+        }
     },
     "metagenomics": {
         "content": [
@@ -630,69 +763,11 @@
                 "metaphlan_taxpasta_table.tsv"
             ]
         ],
+        "timestamp": "2025-05-08T17:35:54.004625",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "24.10.6"
-        },
-        "timestamp": "2025-05-08T17:35:54.004625"
-    },
-    "genotyping": {
-        "content": [
-            [
-                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,a03bd8b4b33f9c8a8de03832bffa27fa",
-                "JK2802_Mammoth_MT_Krause.bcftools_stats.txt:md5,4243921f94935b20d7b6fe2e3da5f7c3"
-            ],
-            [
-                "JK2782_Mammoth_MT_Krause.vcf.gz.tbi",
-                "JK2802_Mammoth_MT_Krause.vcf.gz.tbi"
-            ]
-        ],
-        "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "24.10.6"
-        },
-        "timestamp": "2025-05-02T18:00:28.250765"
-    },
-    "final_bams": {
-        "content": [
-            [
-                "JK2782_Mammoth_MT_Krause.flagstat:md5,0ccf2bc7b9686bc060202fce47aaa3ae",
-                "JK2802_Mammoth_MT_Krause.flagstat:md5,fb4d234136f242c20db27979caa604cf"
-            ],
-            [
-                "JK2782_Mammoth_MT_Krause.bam",
-                "JK2782_Mammoth_MT_Krause.bam.bai",
-                "JK2802_Mammoth_MT_Krause.bam",
-                "JK2802_Mammoth_MT_Krause.bam.bai"
-            ]
-        ],
-        "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "24.10.6"
-        },
-        "timestamp": "2025-05-02T18:00:27.935792"
-    },
-    "deduplication": {
-        "content": [
-            [
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_dedupped.flagstat:md5,715d840d3bab5a05934825cd9b799ef3",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_dedupped.flagstat:md5,09601f249d3dbf0487ab488041bc9c26",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_dedupped.flagstat:md5,fb4d234136f242c20db27979caa604cf"
-            ],
-            [
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_dedupped.bam",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_dedupped.bam.bai",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_dedupped.bam",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_dedupped.bam.bai",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_dedupped.bam",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_dedupped.bam.bai"
-            ]
-        ],
-        "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "24.10.6"
-        },
-        "timestamp": "2025-05-02T18:00:27.731757"
+        }
     },
     "multiqc": {
         "content": [
@@ -727,10 +802,6 @@
                 "length-distribution-Forward.txt",
                 "length-distribution-Reverse.txt",
                 "llms-full.txt",
-                "mapdamage-fiveprime_misinc_plot.txt",
-                "mapdamage-length-distribution-Forward.txt",
-                "mapdamage-length-distribution-Reverse.txt",
-                "mapdamage-threeprime_misinc_plot.txt",
                 "multiqc.log",
                 "multiqc.parquet",
                 "multiqc_adapter_removal.txt",
@@ -770,6 +841,7 @@
                 "bcftools_stats_vqc_Count_SNP.pdf",
                 "bcftools_stats_vqc_Count_Transitions.pdf",
                 "bcftools_stats_vqc_Count_Transversions.pdf",
+                "fastqc-status-check-heatmap.pdf",
                 "fastqc_adapter_content_plot.pdf",
                 "fastqc_per_base_n_content_plot.pdf",
                 "fastqc_per_base_sequence_quality_plot.pdf",
@@ -784,10 +856,6 @@
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
-                "mapdamage-fiveprime_misinc_plot.pdf",
-                "mapdamage-length-distribution-Forward.pdf",
-                "mapdamage-length-distribution-Reverse.pdf",
-                "mapdamage-threeprime_misinc_plot.pdf",
                 "preseq_complexity_plot_molecules.pdf",
                 "qualimap_coverage_histogram.pdf",
                 "qualimap_gc_content.pdf",
@@ -813,6 +881,7 @@
                 "bcftools_stats_vqc_Count_SNP.png",
                 "bcftools_stats_vqc_Count_Transitions.png",
                 "bcftools_stats_vqc_Count_Transversions.png",
+                "fastqc-status-check-heatmap.png",
                 "fastqc_adapter_content_plot.png",
                 "fastqc_per_base_n_content_plot.png",
                 "fastqc_per_base_sequence_quality_plot.png",
@@ -827,10 +896,6 @@
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
-                "mapdamage-fiveprime_misinc_plot.png",
-                "mapdamage-length-distribution-Forward.png",
-                "mapdamage-length-distribution-Reverse.png",
-                "mapdamage-threeprime_misinc_plot.png",
                 "preseq_complexity_plot_molecules.png",
                 "qualimap_coverage_histogram.png",
                 "qualimap_gc_content.png",
@@ -856,6 +921,7 @@
                 "bcftools_stats_vqc_Count_SNP.svg",
                 "bcftools_stats_vqc_Count_Transitions.svg",
                 "bcftools_stats_vqc_Count_Transversions.svg",
+                "fastqc-status-check-heatmap.svg",
                 "fastqc_adapter_content_plot.svg",
                 "fastqc_per_base_n_content_plot.svg",
                 "fastqc_per_base_sequence_quality_plot.svg",
@@ -870,10 +936,6 @@
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
-                "mapdamage-fiveprime_misinc_plot.svg",
-                "mapdamage-length-distribution-Forward.svg",
-                "mapdamage-length-distribution-Reverse.svg",
-                "mapdamage-threeprime_misinc_plot.svg",
                 "preseq_complexity_plot_molecules.svg",
                 "qualimap_coverage_histogram.svg",
                 "qualimap_gc_content.svg",
@@ -884,33 +946,11 @@
                 "multiqc_report.html"
             ]
         ],
+        "timestamp": "2026-07-06T13:44:41.372873",
         "meta": {
             "nf-test": "0.9.3",
-            "nextflow": "25.10.0"
-        },
-        "timestamp": "2026-01-16T10:41:27.690948"
-    },
-    "mapping_output": {
-        "content": [
-            [
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.flagstat:md5,9a10991f5670a52975a622a8b056e2bc",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.flagstat:md5,4f01c378326b6cb2f9de15293d222064",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.flagstat:md5,879b79f9fcd14dc7ffe4a1044fadffd8"
-            ],
-            [
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.bam",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.bam.bai",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.bam",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.bam.bai",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.bam",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.bam.bai"
-            ]
-        ],
-        "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "24.10.6"
-        },
-        "timestamp": "2025-05-02T18:00:28.037021"
+            "nextflow": "26.04.4"
+        }
     },
     "authentication": {
         "content": [
@@ -1015,9 +1055,6 @@
                 "edit_distance.pdf",
                 "edit_distance.svg",
                 "misincorporation.txt",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.command.log",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.command.log",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.command.log",
                 "bgfooter.png",
                 "bgtop.png",
                 "comment-bright.png",
@@ -1075,10 +1112,10 @@
                 "mapped_reads_nucleotide_content.txt"
             ]
         ],
+        "timestamp": "2025-09-12T10:28:33.023588",
         "meta": {
             "nf-test": "0.9.2",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2025-09-12T10:28:33.023588"
+        }
     }
 }

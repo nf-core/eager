@@ -24,7 +24,7 @@ workflow CIRCULARMAPPER {
 
     // Although mapping with BWA will need the elongated reference index, RealignSAMFile apparently does NOT need the elongated reference to be present, only the elongation factor.
     FASTQ_ALIGN_BWAALN_ELONGATED( ch_fastq_reads, ch_elongated_reference )
-    ch_versions = ch_versions.mix( FASTQ_ALIGN_BWAALN_ELONGATED.out.versions.first() )
+    ch_versions = ch_versions.mix( FASTQ_ALIGN_BWAALN_ELONGATED.out.versions )
 
     ch_ref_for_realignsamfile = ch_reference
                                 .join( ch_elongated_chr_list )
@@ -41,7 +41,7 @@ workflow CIRCULARMAPPER {
                                 .map{
                                     // create meta consistent with rest of MAP workflow
                                     meta, bam ->
-                                        new_meta = meta + [ reference: meta.id_index ]
+                                        def new_meta = meta + [ reference: meta.id_index ]
                                     [ new_meta, bam ]
                                 }
                                 .map {

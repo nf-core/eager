@@ -156,7 +156,7 @@ nextflow run ../main.nf -profile singularity,test --outdir ./results --input sam
 
 # Test: File input via reference sheet
 # Expect: Qualimap with bed, mtnucratio and angsd successful and bedtools not run for hs37d5, qualimap without bed file, mtnucratio and bedtools successful and angsd not run for Mammoth_MT
-nextflow run main.nf -profile test_multiref,docker --outdir ./results --run_bedtools_coverage --run_contamination_estimation_angsd --run_mtnucratio
+nextflow run main.nf -profile test_multiref,docker --outdir ./results --run_mapstats_bedtools --run_contaminationestimation_angsd --run_mtnucratio
 ```
 
 ### AdapterRemoval
@@ -320,12 +320,12 @@ Tests
 ## Expect: host_removal is runned and we have a folder containing filtered gzip fastqs without host reads
 ## Checked that host_removal folder exists, first mapped read is not in the fastq as: samtools view -F 4 *.bam | head -n 1, and grep for the read name in the fastq
 
-nextflow run ../main.nf -profile docker,test --outdir results_hostremoval -w results_hostremoval/work --run_host_removal
+nextflow run ../main.nf -profile docker,test --outdir results_hostremoval -w results_hostremoval/work --run_hostremoval
 
 ##Check pair end merged and single end processed correctly and host reads in but masked with Ns
 ## Expect: host_removal is runned and we have a folder containing filtered gzip fastqs with host reads but replaced with Ns
 ##Checked that the read is masked with: samtools view -F 4 *.bam | head -n 1, and grep for the read name in the fastq
-nextflow run ../main.nf -profile docker,test --outdir results_hostremoval_replace -w results_hostremoval_replace/work --run_host_removal --host_removal_mode replace
+nextflow run ../main.nf -profile docker,test --outdir results_hostremoval_replace -w results_hostremoval_replace/work --run_hostremoval --hostremoval_mode replace
 
 
 
@@ -333,13 +333,13 @@ nextflow run ../main.nf -profile docker,test --outdir results_hostremoval_replac
 ## Expect: host_removal is runned and we have a folder containing filtered gzip fastqs without host reads
 ## Checked that first mapped read is not in the fastq as: samtools view -F 4 *.bam | head -n 1, and grep for the read name in the fastq
 
-nextflow run ../main.nf -profile docker,test --outdir results_hostremoval_skipPEmerging -w results_hostremoval_skipPEmerging/work --run_host_removal --preprocessing_skippairmerging
+nextflow run ../main.nf -profile docker,test --outdir results_hostremoval_skipPEmerging -w results_hostremoval_skipPEmerging/work --run_hostremoval --preprocessing_skippairmerging
 
 ##Check it still runs when preprocessing is not done and files are proper
 ## Expect: host_removal is runned and we have a folder containing filtered gzip fastqs without host reads and no preprocessing folder present.
 ## Checked that first mapped read is not in the fastq as: samtools view -F 4 *.bam | head -n 1, and grep for the read name in the fastq
 
-nextflow run ../main.nf -profile docker,test --outdir results_hostremoval_skipPreprocessing -w results_hostremoval_skipPreprocessing/work --run_host_removal --skip_preprocessing
+nextflow run ../main.nf -profile docker,test --outdir results_hostremoval_skipPreprocessing -w results_hostremoval_skipPreprocessing/work --run_hostremoval --skip_preprocessing
 
 ##Check it runs with multiple lanes and gives correct output per lane
 ## Expect: host_removal is runned and we have a folder containing filtered gzip fastqs without host reads
@@ -348,7 +348,7 @@ nextflow run ../main.nf -profile docker,test --outdir results_hostremoval_skipPr
 ## Checked that the number of reads is not the same as in the original input by counting the number of reads.
 
 
-nextflow run ../main.nf -profile docker,test --input mammoth_design_fastq_multilane_multilib.tsv --outdir results_hostremoval_multilane_multilib -w results_hostremoval_multilane_multilib/work --run_host_removal
+nextflow run ../main.nf -profile docker,test --input mammoth_design_fastq_multilane_multilib.tsv --outdir results_hostremoval_multilane_multilib -w results_hostremoval_multilane_multilib/work --run_hostremoval
 
 ```
 
@@ -560,12 +560,12 @@ nextflow run main.nf -profile docker,test --input ~/eager_dsl2_testing/input/onl
 ## Use kraken as example profiler
 ## Expect: NO additional directory created, but the files in the profiling directory contain the 'complexity' suffix
 
-nextflow run main.nf -profile test_krakenuniq --outdir ./out --run_metagenomics_complexityfiltering --metagenomics_complexity_tool bbduk
+nextflow run main.nf -profile test_krakenuniq --outdir ./out --run_metagenomics_complexityfilter --metagenomics_complexityfilter_tool bbduk
 
 #### Use bbduk to remove low complexity reads _with_ saving intermediate files
 ## Expect: Additional directory created 'metagenomics_screening/complexity_filter/bbduk' containing 'complexity' fastq.gz files and a bbduk.log file for each library
 
-nextflow run main.nf -profile test_krakenuniq --outdir ./out --run_metagenomics_complexityfiltering --metagenomics_complexity_tool bbduk --metagenomics_complexity_savefastq
+nextflow run main.nf -profile test_krakenuniq --outdir ./out --run_metagenomics_complexityfilter --metagenomics_complexityfilter_tool bbduk --metagenomics_complexityfilter_savefastq
 ```
 
 ##### Test prinseq
@@ -574,12 +574,12 @@ nextflow run main.nf -profile test_krakenuniq --outdir ./out --run_metagenomics_
 #### Use prinseq to remove low complexity reads _without_ saving the intermediate files
 ## Expect: NO additional directory created, but the files in the profiling directory contain the 'complexity_good_out' postfix
 
-nextflow run main.nf -profile test_krakenuniq --outdir out --run_metagenomics_complexityfiltering --metagenomics_complexity_tool prinseq
+nextflow run main.nf -profile test_krakenuniq --outdir out --run_metagenomics_complexityfilter --metagenomics_complexityfilter_tool prinseq
 
 #### Use prinseq to remove low complexity reads _with_ saving the intermediate files
 ## Expect: Additional directory created 'metagenomics_screening/complexity_filter/prinseq' that contains the fastq files with 'complexity_good_out' postfix and a 'complexity.log' file for each library
 
-nextflow run main.nf -profile test_krakenuniq --outdir out --run_metagenomics_complexityfiltering --metagenomics_complexity_tool prinseq --metagenomics_complexity_savefastq
+nextflow run main.nf -profile test_krakenuniq --outdir out --run_metagenomics_complexityfilter --metagenomics_complexityfilter_tool prinseq --metagenomics_complexityfilter_savefastq
 ```
 
 #### Profiling
@@ -666,7 +666,7 @@ nextflow run main.nf -profile test_malt --outdir out --metagenomics_malt_saverea
 
 # Run Malt with missing parameters
 # Expect: Exit 1 and informative error message
-nextflow run main.nf -profile test_malt --metagenomics_run_postprocessing --outdir out
+nextflow run main.nf -profile test_malt --run_metagenomics_postprocessing --outdir out
 ```
 
 #### postprocessing
@@ -680,7 +680,7 @@ nextflow run main.nf -profile test_malt --metagenomics_run_postprocessing --outd
 # Expect: 'megan6_taxpasta_table.tsv' in 'metagenomics/postprocessing/taxpasta/'
 # Also there will be an AMPS error which occurs if no taxa are found... Thats why it is ignored to no break the pipeline
 
-nextflow run main.nf -profile test_malt --outdir out --metagenomics_run_postprocessing --metagenomics_maltextract_ncbidir NCBI_DIR --metagenomics_maltextract_taxonlist TAXONLISTFILE
+nextflow run main.nf -profile test_malt --outdir out --run_metagenomics_postprocessing --metagenomics_maltextract_ncbidir NCBI_DIR --metagenomics_maltextract_taxonlist TAXONLISTFILE
 
 # for generating test data
 mkdir testing && cd testing
@@ -720,7 +720,7 @@ nextflow run ../main.nf -profile docker \
   --run_metagenomics \
   --metagenomics_profiling_tool malt \
   --metagenomics_profiling_database /workspace/eager/testing/HOPS/Test_Data/Test_Database/ \
-  --metagenomics_run_postprocessing \
+  --run_metagenomics_postprocessing \
   --metagenomics_maltextract_ncbidir HOPS/Resources \
   --metagenomics_maltextract_taxonlist HOPS/Resources/default_list.txt \
   --fasta Mammoth_MT_Krause.fasta \
@@ -731,13 +731,15 @@ nextflow run ../main.nf -profile docker \
 
 # kraken2
 
+```bash
 nextflow run main.nf -profile docker \
- --input testing/test.tsv \
- --outdir ./out \
- --run_metagenomics \
- --metagenomics_profiling_tool kraken2 \
- --metagenomics_profiling_database /workspace/eager/testing/eager_test.tar.gz
---preprocessing_skippairmerging
+  --input testing/test.tsv \
+  --outdir ./out \
+  --run_metagenomics \
+  --metagenomics_profiling_tool kraken2 \
+  --metagenomics_profiling_database /workspace/eager/testing/eager_test.tar.gz
+  --preprocessing_skippairmerging
+```
 
 ## Mapping statistics
 
@@ -829,12 +831,12 @@ nextflow run main.nf -profile test,humanbam --outdir ./results --run_contaminati
 ```bash
 ## Rescaling with default parameters
 ## Expect: damage_manipulation directory with a bam and bai per library (4 files total, cause one sample is full UDG), and 2 results_* directories with 6 Stats_out_MCMC_* files each.
-nextflow run . -profile test,docker --run_mapdamage_rescaling -resume --outdir ./results
+nextflow run . -profile test,docker --run_damagemanipulation_rescale -resume --outdir ./results
 
 ## Rescaling with changed rescale lengths
 ## Expect: damage_manipulation directory with a bam and bai per library (4 files total, cause one sample is full UDG), and 2 results_* directories with 6 Stats_out_MCMC_* files each.
 ##   Commands checked to ensure parameter gets propagated (Yes, together with default --seq-length of 12.)
-nextflow run . -profile test,docker --run_mapdamage_rescaling --damage_manipulation_rescale_length_5p 3 --damage_manipulation_rescale_length_3p 3 -resume --outdir ./results
+nextflow run . -profile test,docker --run_damagemanipulation_rescale --damagemanipulation_rescale_length_5p 3 --damagemanipulation_rescale_length_3p 3 -resume --outdir ./results
 ```
 
 ## PMD Filtering
@@ -842,7 +844,7 @@ nextflow run . -profile test,docker --run_mapdamage_rescaling --damage_manipulat
 ```bash
 ## PMD filtering with default parameters
 ## Expect: damage_manipulation directory with a bam and bai and flagstat per library (9 files total).
-nextflow run . -profile test,docker --run_pmd_filtering -resume --outdir ./results
+nextflow run . -profile test,docker --run_damagemanipulation_pmdfilter -resume --outdir ./results
 ## number of reads in each file after filtering:
 # JK2782_JK2782_TGGCCGATCAACGA_BAM_pmdfiltered.bam:  70
 # JK2782_JK2782_TGGCCGATCAACGA_pmdfiltered.bam:      180
@@ -851,7 +853,7 @@ nextflow run . -profile test,docker --run_pmd_filtering -resume --outdir ./resul
 
 ## PMD filtering with changed parameters
 ## Expect: damage_manipulation directory with a bam and bai and flagstat per library (9 files total). Commands checked to ensure parameter gets propagated.
-nextflow run . -profile test,docker --run_pmd_filtering -resume --outdir ./results --damage_manipulation_pmdtools_threshold 4
+nextflow run . -profile test,docker --run_damagemanipulation_pmdfilter -resume --outdir ./results --damagemanipulation_pmdfilter_threshold 4
 ## number of reads in each file after filtering:
 # JK2782_JK2782_TGGCCGATCAACGA_BAM_pmdfiltered.bam:  64
 # JK2782_JK2782_TGGCCGATCAACGA_pmdfiltered.bam:      137
@@ -861,13 +863,13 @@ nextflow run . -profile test,docker --run_pmd_filtering -resume --outdir ./resul
 ```bash
 ## PMD filtering with fasta masking
 ## Expect: damage_manipulation directory with *.masked.fa and bam and bai and flagstat per library
-nextflow run . -profile test_humanbam,docker --run_pmd_filtering --damage_manipulation_pmdtools_reference_mask https://raw.githubusercontent.com/nf-core/test-datasets/eager/reference/Human/1240K.pos.list_hs37d5.0based.bed.gz -resume --outdir ./results
+nextflow run . -profile test_humanbam,docker --run_damagemanipulation_pmdfilter --damagemanipulation_pmdfilter_reference_mask https://raw.githubusercontent.com/nf-core/test-datasets/eager/reference/Human/1240K.pos.list_hs37d5.0based.bed.gz -resume --outdir ./results
 ```
 
 ```bash
 ## PMD filtering with fasta masking for 1 of 2 references
 ## Expect: damage_manipulation directory with hs37d5_chr21-MT.masked.fa and bam and bai and flagstat per library and reference (22 files total). hs37d5_chr21-MT first masked with 1240K.pos.list_hs37d5.0based.bed.gz from reference sheet, PMD filtering run with masked reference fasta for hs37d5 and non-masked reference fasta for Mammoth_MT
-nextflow run . -profile test_multiref,docker --run_pmd_filtering --outdir ./results
+nextflow run . -profile test_multiref,docker --run_damagemanipulation_pmdfilter --outdir ./results
 ```
 
 ## BAM trimming
@@ -875,7 +877,7 @@ nextflow run . -profile test_multiref,docker --run_pmd_filtering --outdir ./resu
 ```bash
 ## BAM trimming with default parameters (0bp trim)
 ## Expect: damage_manipulation directory with a bam and bai per library. No trimming actually done. (6 files total. full UDG still goes through module but trimming is 0bp)
-nextflow run . -profile test,docker --run_trim_bam -resume --outdir ./results
+nextflow run . -profile test,docker --run_damagemanipulation_bamutils -resume --outdir ./results
 
 ## BAM trimming with changed parameters
 ## Expect: damage_manipulation directory with a bam and bai per library. Trimming is done. 0 bp for full UDG, 1-2bp for half, 5-7 for none. (6 files total)
@@ -883,11 +885,11 @@ nextflow run . -profile test,docker --run_trim_bam -resume --outdir ./results
 nextflow run . -profile test,docker \
   -resume \
   --outdir ./results \
-  --run_trim_bam \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_left 5 \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_right 7 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_left 1 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_right 2
+  --run_damagemanipulation_bamutils \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_left 5 \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_right 7 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_left 1 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_right 2
 ```
 
 ## All together
@@ -900,13 +902,13 @@ nextflow run . -profile test,docker \
 nextflow run . -profile test,docker \
   -resume \
   --outdir ./results \
-  --run_mapdamage_rescaling \
-  --run_pmd_filtering \
-  --run_trim_bam \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_left 5 \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_right 7 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_left 1 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_right 2
+  --run_damagemanipulation_rescale \
+  --run_damagemanipulation_pmdfilter \
+  --run_damagemanipulation_bamutils \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_left 5 \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_right 7 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_left 1 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_right 2
 ```
 
 ### LIBRARY_MERGE
@@ -927,11 +929,11 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ##   Also, check that the bams merged are trimmed. (JK2802 is full udg, but header confirms merged bam is "trimmed")
 ## NOTE: JK2782 seems to have some PG tags repeated, as they apply to each input file separately.
 nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --genotyping_source 'trimmed' -ansi-log false -dump-channels \
-  --run_trim_bam \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_left 5 \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_right 7 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_left 1 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_right 2
+  --run_damagemanipulation_bamutils \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_left 5 \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_right 7 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_left 1 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_right 2
 ```
 
 ```bash
@@ -941,12 +943,12 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ##   Also, check that the bams merged are the pmd ones.
 ## NOTE: JK2782 seems to have some PG tags repeated, as they apply to each input file separately.
 nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --genotyping_source 'pmd' -ansi-log false -dump-channels \
-  --run_trim_bam \
-  --run_pmd_filtering \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_left 5 \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_right 7 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_left 1 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_right 2
+  --run_damagemanipulation_bamutils \
+  --run_damagemanipulation_pmdfilter \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_left 5 \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_right 7 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_left 1 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_right 2
 ```
 
 ```bash
@@ -982,25 +984,25 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ## Gatk UG on trimmed reads. Skip bcftools stats.
 ## Expect: One VCF + .tbi index per sample/reference combination, based on the trimmed bams (this actually shows on the IndelRealigner step and not the UG step).  No IR directory. No bcftools_stats file per VCF.
 ## Checked that the input bam for the UG jobs indeed had trimmed reads. (The full UDG sample has untrimmed bams.)
-nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'trimmed' -ansi-log false -dump-channels --skip_bcftools_stats \
-  --run_trim_bam \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_left 5 \
-  --damage_manipulation_bamutils_trim_double_stranded_none_udg_right 7 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_left 1 \
-  --damage_manipulation_bamutils_trim_double_stranded_half_udg_right 2
+nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'trimmed' -ansi-log false -dump-channels --skip_genotyping_bcftoolsstats \
+  --run_damagemanipulation_bamutils \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_left 5 \
+  --damagemanipulation_bamutils_trim_double_stranded_none_udg_right 7 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_left 1 \
+  --damagemanipulation_bamutils_trim_double_stranded_half_udg_right 2
 ```
 
 ```bash
 ## Gatk UG on pmd-filtered reads
 ## Expect: One VCF + .tbi index per sample/reference combination, based on the pmd-filtered bams (this actually shows on the IndelRealigner step and not the UG step).  No IR directory. Also 1 bcftools_stats file per VCF.
-nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'pmd' -ansi-log false -dump-channels --run_pmd_filtering
+nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'pmd' -ansi-log false -dump-channels --run_damagemanipulation_pmdfilter
 ## Checked that the bams had fewer reads compared to the raw bams.
 ```
 
 ```bash
 ## Gatk UG on rescaled reads
 ## Expect: One VCF + .tbi index per sample/reference combination, based on the rescaled bams (this actually shows on the IndelRealigner step and not the UG step).  No IR directory. Also 1 bcftools_stats file per VCF.
-nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'rescaled' -ansi-log false -dump-channels --run_mapdamage_rescaling
+nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'rescaled' -ansi-log false -dump-channels --run_damagemanipulation_rescale
 ```
 
 ```bash
@@ -1021,7 +1023,7 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ```bash
 ## Attempt to run Gatk HC on trimmed reads, without activating trimming.
 ## Expect: FAILURE. Cannot set genotyping source to ;trimmed' without trimming.
-nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'hc' --genotyping_source 'trimmed' -ansi-log false -dump-channels --skip_bcftools_stats \
+nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'hc' --genotyping_source 'trimmed' -ansi-log false -dump-channels --skip_genotyping_bcftoolsstats \
   --genotyping_gatk_hc_emitrefconf 'BP_RESOLUTION' \
   --genotyping_gatk_hc_out_mode 'EMIT_ALL_ACTIVE_SITES'
 ```
@@ -1030,7 +1032,7 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ## Gatk HC on trimmed reads, with different out mode and emit confidence. Skip bcftools stats.
 ## Expect: One VCF + .tbi index per sample/reference combination.
 ## Checked .command.sh for correct args.
-nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'hc' --genotyping_source 'trimmed' --run_trim_bam -ansi-log false -dump-channels --skip_bcftools_stats \
+nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'hc' --genotyping_source 'trimmed' --run_damagemanipulation_bamutils -ansi-log false -dump-channels --skip_genotyping_bcftoolsstats \
   --genotyping_gatk_hc_emitrefconf 'BP_RESOLUTION' \
   --genotyping_gatk_hc_out_mode 'EMIT_ALL_ACTIVE_SITES'
 ```
@@ -1054,8 +1056,8 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ## Freebayes on trimmed reads. Different options, and skip bcftools stats.
 ## Expect: One VCF + .tbi index per sample/reference combination.
 ## Checked .command.sh for correct args.
-nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'freebayes' --genotyping_source 'trimmed' -ansi-log false -dump-channels --skip_bcftools_stats \
-  --run_trim_bam \
+nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'freebayes' --genotyping_source 'trimmed' -ansi-log false -dump-channels --skip_genotyping_bcftoolsstats \
+  --run_damagemanipulation_bamutils \
   --genotyping_freebayes_skip_coverage 10 \
   --genotyping_freebayes_min_alternate_count 2 \
   --genotyping_freebayes_ploidy 1
@@ -1123,6 +1125,24 @@ nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --
 ## BAM input converted to FastQ and remapped.
 ## Expect: BAM input shows up in FastQC -> mapping results.
 nextflow run main.nf -profile test,docker --outdir ./results -w work/ --convert_inputbam --skip_deduplication -resume -ansi-log false -dump-channels
+```
+
+# MultiVCFAnalyzer
+
+Based on GATK_UG test, but with added consensus sequence.
+
+```bash
+## Gatk UG on raw reads
+## Expect: MVCFA runs. Results include three fastq.gz files in the data section, 3 snpTable TSV and 2 strcutureGenotypes TSV files in data section, two tsv/txt files in the stats section of the results.
+nextflow run main.nf -profile test,docker --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'raw' --genotyping_gatk_ug_keeprealignbam -ansi-log false -dump-channels --run_consensus --consensus_tool 'multivcfanalyzer'
+```
+
+Based on test_microbial, but forcing GATK_UG genotyping. Multi Reference.
+
+```bash
+## Gatk UG on raw reads. Use BWA because circularmapper runs into issues with BWA, due to difference in MT chrom length. Custom input to test multiple samples/lanes.
+## Expect: MVCFA runs. Two sets of outputs, one per reference. MVCFA runs into potential out of memory issues with the multi contig reference hs37d5_chr22-MT, so I had to run this on an HPC, with increased resources.
+nextflow run main.nf -profile test_microbial,eva_grace --outdir ./results -w work/ -resume --run_genotyping --genotyping_tool 'ug' --genotyping_source 'raw' --genotyping_gatk_ug_keeprealignbam -ansi-log false -dump-channels --run_consensus --consensus_tool 'multivcfanalyzer' --mapping_tool 'bwaaln' --input "https://github.com/nf-core/test-datasets/raw/refs/heads/eager/testdata/Mammoth/samplesheet_v3.tsv" --deduplication_tool 'markduplicates'
 ```
 
 ### MTDNA HAPLOGROUP CLASSIFICATION

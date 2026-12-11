@@ -1,7 +1,11 @@
 lint:
+  files_unchanged:
+    - .github/workflows/linting.yml
   nextflow_config: false
+  nf_test_content:
+    - tests/test_merging.nf.test
   schema_params: false
-nf_core_version: 3.5.1
+nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   author: The nf-core/eager community
