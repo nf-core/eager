@@ -275,25 +275,25 @@ Definitions and calculations:
 We provide up to 3 different estimates of percent on target:
 
 1. Percent on target (%): percent of mapping reads mapping to a specific reference.
-  This is calculated as follows: number of reads mapping to the specific reference (Mapped_Raw) in comparison to the total number of reads (Total_Reads)
-  $$ PercentOnTarget = { MappedRaw \over TotalReads \ast 100 } $$
-  Where $ MappedRaw $ is the number of reads mapping to the reference during the mapping step, and $ TotalReads $ are the total number of reads that went into the mapping step.
+   This is calculated as follows: number of reads mapping to the specific reference (Mapped_Raw) in comparison to the total number of reads (Total_Reads)
+   $$ PercentOnTarget = { MappedRaw \over TotalReads \ast 100 } $$
+   Where $ MappedRaw $ is the number of reads mapping to the reference during the mapping step, and $ TotalReads $ are the total number of reads that went into the mapping step.
 
 1. Percent on target modified (%): percent of mapping reads after filtering the raw bam based on quality, read length or any other filtering performed that mapped to a specific reference:
-  $$ PercentOnTargetModified = { MappedPostFiltering \over TotalReads \ast 100 } $$
-  Where $ MappedPostFiltering $ are the number of reads mapping to the reference after applying the filters, and $ TotalReads $ are the total number of reads that went into the mapping step.
+   $$ PercentOnTargetModified = { MappedPostFiltering \over TotalReads \ast 100 } $$
+   Where $ MappedPostFiltering $ are the number of reads mapping to the reference after applying the filters, and $ TotalReads $ are the total number of reads that went into the mapping step.
 
 1. Percent on target postdedup (%): percent of deduplicated reads (either raw mapped reads or filtered mapped reads) that mapped to a specific reference:
-  $$ PercentOnTargetPostdedup = { MappedPostDedup \over TotalReads \ast 100 } $$
-  Where $ MappedPostDedup $ is the total number of unique reads (after filtering, if that was performed), and $ TotalReads $ are the total number of reads that went into the mapping step.
+   $$ PercentOnTargetPostdedup = { MappedPostDedup \over TotalReads \ast 100 } $$
+   Where $ MappedPostDedup $ is the total number of unique reads (after filtering, if that was performed), and $ TotalReads $ are the total number of reads that went into the mapping step.
 
 Additionally, this script provides two different ways of estimating library complexity:
 
 1. Clonality (i.e. Cluster Factor): ratio of reads that have duplicated reads
-  $$ Clonality = { TotalReadsPreDedup \over MappedReadsDedup } $$
+   $$ Clonality = { TotalReadsPreDedup \over MappedReadsDedup } $$
 
 1. Percent Duplicates (%): percent of mapping reads that have at least 1 duplicate. It is calculated as follows:
-  $$ PercentDuplicates = {(TotalReadsPreDedup - MappedReadsDedup) \over TotalReadsPreDedup \ast 100} $$
+   $$ PercentDuplicates = {(TotalReadsPreDedup - MappedReadsDedup) \over TotalReadsPreDedup \ast 100} $$
 
 The combination of reported statistics will vary depending on the steps of the pippeline that were ran:
 
@@ -431,6 +431,7 @@ Alternatively you could use the resulting files for manual metagenomic screen ou
 nf-core/eager can perform a range of different length, quality, and/or mapped-unmapped filtering of BAM files, and generate converted FASTQ files for manual analysis outside the pipeline.
 
 If bam filtering is turned on, by default only mapped reads are retained for downstream genomic analysis.
+
 > ⚠️ Additionally, please note that removal of PCR duplicates in nf-core/eager will additionally filter for mapped reads only!
 
 Please be aware, that intermediate length and mapping quality filtered genomic BAM files are _not_ saved in the results directory automatically, with the assumption that downstream deduplicated BAM files are preferred for further analyses - see the [parameters](https://nf-co.re/eager/parameters) page for more information if you wish to save these.
@@ -453,7 +454,7 @@ BAM Fitlering output may also be generated if metagenomic screening is turned on
 </details>
 
 [BBDuk](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/) is an Adapter trimming, quality filtering, and contaminant removal tool, which was developed to combine most common data-quality-related trimming, filtering, and masking operations into a single high-performance tool.
-The “Duk” in the name stands for "Decontamination Using Kmers". 
+The “Duk” in the name stands for "Decontamination Using Kmers".
 The entropy filter of BBDuk is used to remove reads from the fastq-files for metagenomics screening that don't pass the `--metagenomics_complexity_entropy` threshold. When ommiting the flag, a default value of 0.3 is applied.
 To cite the docs:
 
@@ -481,7 +482,7 @@ Otherwise, only the log file will be saved.
 [PRINSEQ++](https://github.com/Adrian-Cantu/PRINSEQ-plus-plus) is a C++ implementation of the prinseq-lite.pl program.
 It can be used to filter, reformat or trim genomic and metagenomic sequence data.
 PRINSEQ++ is an alternative to BBDuk for filtering the fastq files before metagenomics classification.
-Specifically, within nf-core/eager we have implemented  PRINSEQ++ filtering using the `dust` algorithm, or by `entropy` (as explained in the BBDuk section above).
+Specifically, within nf-core/eager we have implemented PRINSEQ++ filtering using the `dust` algorithm, or by `entropy` (as explained in the BBDuk section above).
 
 Using complexity-filtered fastq-files as input for metagenomic classifiers can reduce the number of false positive classifications, resulting in more precise taxonomic assignments of the sample.
 Save the complexity-filtered fastq-files to the output directory to perform additional downstream analyses, such as testing multiple metagenomic profilers (see the [nf-core/taxprofiler](https://github.com/nf-core/taxprofiler) pipeline).
@@ -547,7 +548,7 @@ The alignments are listed in tab-separated columns, including Read ID and Marker
 <summary>Output files</summary>
 
 - `metagenomics/kraken2/`
-  -`data/`
+  - `data/`
     - `*.classified.fastq.gz`: FASTQ file containing all reads that had a hit against a reference in the database for a given sample
     - `*.unclassified.fastq.gz`: FASTQ file containing all reads that did not have a hit in the database for a given sample
   - `stats/`

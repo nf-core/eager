@@ -255,6 +255,7 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
 This is _not_ recommended, since it can lead to different results on different machines dependent on the computer environment.
 
 Below is a list of profiles that are available across nf-core pipelines:
+
 - `test`
   - A profile with a complete configuration for automated testing
   - Includes links to test data so needs no other parameters
