@@ -93,6 +93,9 @@ params {
     preprocessing_savepreprocessedreads: Boolean
     preprocessing_fastp_complexityfilter: Boolean
     preprocessing_fastp_complexityfilter_threshold: Integer
+    preprocessing_fastp_polygtrimmode: String
+    preprocessing_fastp_polygfilter_minlength: Integer
+    preprocessing_fastp_polyxfilter_minlength: Integer
     preprocessing_adapterremoval_preserve5p: Boolean
     preprocessing_adapterremoval_skipqualitytrimming: Boolean
     preprocessing_adapterremoval_trimbasequalitymin: Integer
