@@ -1339,7 +1339,7 @@
                 "run_mtnucratio": {
                     "type": "boolean",
                     "description": "Specify to turn on mitochondrial to nuclear ratio calculation.",
-                    "help_text": "Specify to turn on estimation of the ratio of mitochondrial to nuclear reads.",
+                    "help_text": "Specify to turn on estimation of the mitochondrial to nuclear ratio, i.e. the ratio of the mean depth of coverage on the mitochondrial genome to the mean depth of coverage on the nuclear genome.",
                     "fa_icon": "fas fa-power-off"
                 },
                 "mitochondrion_header": {

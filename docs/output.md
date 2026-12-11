@@ -562,6 +562,14 @@ The `bedtools coverage` tool computes both the depth and breadth of coverage of 
 
 The output from this module can be useful for things such as checking for the presence/absence of virulence factors in ancient pathogen genomes, or getting statistics on SNP capture positions.
 
+#### MtNucRatio
+
+[MtNucRatioCalculator](https://github.com/apeltzer/MTNucRatioCalculator) calculates the ratio of the mean depth of coverage on the mitochondrial genome to the mean depth of coverage on the nuclear genome (i.e. all other sequences in the reference). Note that this is a ratio of mean coverages, not of read counts. It is only run if `--run_mtnucratio` is supplied, and requires the name of the mitochondrial sequence in the reference FASTA (`--mitochondrion_header`, or the `mitochondrion_header` column of the reference sheet).
+
+No output files are published to the results directory. The results are reported per library in the MultiQC report.
+
+The ratio will typically be high, but varies depending on the tissue type the DNA was extracted from.
+
 ### Damage Manipulation
 
 There are three different options for manipulation of ancient DNA damage.
