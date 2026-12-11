@@ -511,11 +511,11 @@ workflow EAGER {
     if (params.run_damagemanipulation_rescale || params.run_damagemanipulation_pmdfilter || params.run_damagemanipulation_bamutils) {
         MANIPULATE_DAMAGE(ch_dedupped_bams, ch_fasta_for_deduplication.fasta, REFERENCE_INDEXING.out.pmd_masking)
         ch_multiqc_files = ch_multiqc_files.mix(MANIPULATE_DAMAGE.out.flagstat.collect { it[1] }.ifEmpty([]))
-        ch_bams_for_library_merge = params.genotyping_source == 'rescaled' ? MANIPULATE_DAMAGE.out.rescaled : params.genotyping_source == 'pmd' ? MANIPULATE_DAMAGE.out.filtered : params.genotyping_source == 'trimmed' ? MANIPULATE_DAMAGE.out.trimmed : ch_merged_dedup_bams
+        ch_bams_for_library_merge = params.genotyping_source == 'rescaled' ? MANIPULATE_DAMAGE.out.rescaled : params.genotyping_source == 'pmd' ? MANIPULATE_DAMAGE.out.filtered : params.genotyping_source == 'trimmed' ? MANIPULATE_DAMAGE.out.trimmed : channel.empty()
 
-        // SUBWORKFLOW: merge libraries for genotyping
+        // SUBWORKFLOW: merge libraries for genotyping. Only for damage-manipulated BAMs: with --genotyping_source 'raw' (or none) the BAMs from MERGE_LIBRARIES are used as they are.
         MERGE_LIBRARIES_GENOTYPING(ch_bams_for_library_merge)
-        ch_bams_for_genotyping = MERGE_LIBRARIES_GENOTYPING.out.bam_bai
+        ch_bams_for_genotyping = params.genotyping_source in ['rescaled', 'pmd', 'trimmed'] ? MERGE_LIBRARIES_GENOTYPING.out.bam_bai : ch_merged_dedup_bams
         ch_multiqc_files = ch_multiqc_files.mix(MERGE_LIBRARIES_GENOTYPING.out.mqc.collect { it[1] }.ifEmpty([]))
     }
     else {
