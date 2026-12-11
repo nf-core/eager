@@ -101,7 +101,8 @@ nextflow_pipeline {
                 '**/*.fastq.gz',
                 '**/*.{biom,log,megan,rma6}',
                 '**/*table.tsv',
-                '**/log.txt'
+                '**/log.txt',
+                '**/*.pdf'
             ]
 
             def stable_content_metagenomics    = getAllFilesFromDir("$outputDir/metagenomics"       , includeDir: false         , ignore: unstable_patterns_meta , ignoreFile: null                 , include: ['**/*'] )
