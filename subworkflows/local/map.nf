@@ -5,14 +5,17 @@
 include { SEQKIT_SPLIT2                                       } from '../../modules/nf-core/seqkit/split2/main'
 include { FASTQ_ALIGN_BWAALN                                  } from '../../subworkflows/nf-core/fastq_align_bwaaln/main'
 include { MAPAD_MAP                                           } from '../../modules/nf-core/mapad/map/main'
+include { BREWERY_ALN                                         } from '../../modules/nf-core/brewery/aln/main'
 include { BWA_MEM                                             } from '../../modules/nf-core/bwa/mem/main'
 include { BOWTIE2_ALIGN                                       } from '../../modules/nf-core/bowtie2/align/main'
 include { SAMTOOLS_MERGE    as SAMTOOLS_MERGE_LANES           } from '../../modules/nf-core/samtools/merge/main'
 include { SAMTOOLS_SORT     as SAMTOOLS_SORT_MERGED_LANES     } from '../../modules/nf-core/samtools/sort/main'
 include { SAMTOOLS_SORT     as SAMTOOLS_SORT_MAPAD            } from '../../modules/nf-core/samtools/sort/main'
+include { SAMTOOLS_SORT     as SAMTOOLS_SORT_BREWERY          } from '../../modules/nf-core/samtools/sort/main'
 include { SAMTOOLS_INDEX    as SAMTOOLS_INDEX_MEM             } from '../../modules/nf-core/samtools/index/main'
 include { SAMTOOLS_INDEX    as SAMTOOLS_INDEX_BT2             } from '../../modules/nf-core/samtools/index/main'
 include { SAMTOOLS_INDEX    as SAMTOOLS_INDEX_MAPAD           } from '../../modules/nf-core/samtools/index/main'
+include { SAMTOOLS_INDEX    as SAMTOOLS_INDEX_BREWERY         } from '../../modules/nf-core/samtools/index/main'
 include { SAMTOOLS_INDEX    as SAMTOOLS_INDEX_MERGED_LANES    } from '../../modules/nf-core/samtools/index/main'
 include { SAMTOOLS_FLAGSTAT as SAMTOOLS_FLAGSTAT_MERGED_LANES } from '../../modules/nf-core/samtools/flagstat/main'
 include { CIRCULARMAPPER                                      } from '../../subworkflows/local/circularmapper'
@@ -135,6 +138,25 @@ workflow MAP {
 
         SAMTOOLS_INDEX_MAPAD ( ch_mapped_lane_bam )
         ch_mapped_lane_bai = SAMTOOLS_INDEX_MAPAD.out.index
+
+    } else if ( params.mapping_tool == 'brewery' ) {
+        ch_input_for_mapping = ch_input_for_mapping
+                            .combine( index.map{ meta, index_, _fasta -> [ meta, index_ ] } )
+                            .multiMap {
+                                meta, reads_, meta2, index_ ->
+                                    def new_meta = meta + [ reference: meta2.id ]
+                                    reads: [ new_meta, reads_ ]
+                                    index: [ meta2, index_ ]
+                            }
+
+        // BreWeRY aligns single-end, merged and paired-end reads in one pass, writing the reads in input order
+        BREWERY_ALN ( ch_input_for_mapping.reads, ch_input_for_mapping.index )
+
+        SAMTOOLS_SORT_BREWERY ( BREWERY_ALN.out.bam, [[], [], []], '' )
+        ch_mapped_lane_bam = SAMTOOLS_SORT_BREWERY.out.bam
+
+        SAMTOOLS_INDEX_BREWERY ( ch_mapped_lane_bam )
+        ch_mapped_lane_bai = SAMTOOLS_INDEX_BREWERY.out.index
 
     }
 

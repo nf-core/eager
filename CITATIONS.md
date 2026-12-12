@@ -56,6 +56,10 @@
 
   > Heide, J. C., & Kelso, J. (2025). mpieva/mapAD [Computer software]. Zenodo. doi: [10.5281/zenodo.7836925](https://doi.org/10.5281/zenodo.7836925)
 
+- [BreWeRY](https://github.com/grenaud/brewery)
+
+  > Renaud, G. (2026). BreWeRY: fast and accurate ancient DNA mapping using a Burrows-Wheeler encoding of RYmers. bioRxiv. doi: [10.64898/2026.11.28.769906](https://doi.org/10.64898/2026.11.28.769906)
+
 - [SAMtools](https://doi.org/10.1093/bioinformatics/btp352)
 
   > Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis, G., Durbin, R., & 1000 Genome Project Data Processing Subgroup. (2009). The Sequence Alignment/Map format and SAMtools. Bioinformatics , 25(16), 2078–2079. doi: [10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)

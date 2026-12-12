@@ -9,6 +9,7 @@ include { BOWTIE2_BUILD                   } from '../../modules/nf-core/bowtie2/
 include { SAMTOOLS_FAIDX                  } from '../../modules/nf-core/samtools/faidx/main'
 include { PICARD_CREATESEQUENCEDICTIONARY } from '../../modules/nf-core/picard/createsequencedictionary/main'
 include { MAPAD_INDEX                     } from '../../modules/nf-core/mapad/index/main'
+include { BREWERY_INDEX                   } from '../../modules/nf-core/brewery/index/main'
 
 workflow REFERENCE_INDEXING_SINGLE {
 
@@ -69,6 +70,14 @@ workflow REFERENCE_INDEXING_SINGLE {
             ch_fasta_mapperindexdir = MAPAD_INDEX ( ch_ungz_ref ).index
         } else {
             ch_fasta_mapperindexdir = Channel.fromPath(fasta_mapperindexdir).map{[[id: clean_name], it ]}
+        }
+
+    } else if ( params.mapping_tool == "brewery" ) {
+
+        if ( !fasta_mapperindexdir ) {
+            ch_fasta_mapperindexdir = BREWERY_INDEX ( ch_ungz_ref ).index
+        } else {
+            ch_fasta_mapperindexdir = channel.fromPath(fasta_mapperindexdir).map { index_dir -> [ [id: clean_name], index_dir ] }
         }
     }
 

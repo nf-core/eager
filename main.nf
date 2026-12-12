@@ -118,6 +118,8 @@ params {
     mapping_circularmapper_circularfilter: Boolean
     mapping_mapad_ignorebasequal: Boolean
     mapping_mapad_nosearchlimitrecovery: Boolean
+    mapping_brewery_mode: String
+    mapping_brewery_damage: String
 
     // BAM Filtering
     run_bamfiltering: Boolean
