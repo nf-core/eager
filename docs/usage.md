@@ -116,6 +116,51 @@ tannerella_forsythia,/home/james/data/reference/tannerella_forstythia.fasta,/hom
 
 > ⚠️ The names of the files in the `mapper_index` directory must have the same basename as the FASTA itself! e.g. if FASTA is Mammoth_MT_Krause.fasta, then each BWA index file should be Mammoth_MT_Krause.fasta.\<suffix\>
 
+## Preprocessing
+
+### fastp: poly-G and poly-X trimming
+
+Illumina sequencers with two-colour chemistry (e.g. NextSeq and NovaSeq) read 'no signal' as a G. When there is nothing left to sequence, as is common for the short molecules of ancient DNA, the read ends in a run of Gs that was never part of the molecule: a poly-G tail. These tails inflate the reported GC content and can cause problems during mapping. fastp can cut them off the 3' end of the reads, and can do the same for tails made of any other single base (poly-X, e.g. poly-A).
+
+Three parameters control this. They are only used when preprocessing is done with fastp (`--preprocessing_tool fastp`, the default):
+
+| Parameter                                     | Default   | What it does                                                                                                                                                                                                |
+| --------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--preprocessing_fastp_polygtrimmode`         | `2colour` | Which libraries get poly-G tails trimmed: `none`, `2colour` or `all` (see the next table).                                                                                                                  |
+| `--preprocessing_fastp_polygfilter_minlength` | `10`      | Minimum length of a poly-G tail for it to be trimmed. Always given to fastp as `--poly_g_min_len <value>`; it has no effect on libraries for which poly-G trimming is off.                                  |
+| `--preprocessing_fastp_polyxfilter_minlength` | `0`       | Minimum length of a poly-X tail for it to be trimmed. `0` means no poly-X trimming. Any higher value adds `--trim_poly_x --poly_x_min_len <value>` for all libraries, regardless of their colour chemistry. |
+
+The poly-G mode is combined with the `colour_chemistry` column of the samplesheet (`2` or `4`), and every fastp task gets exactly one of two fastp flags:
+
+| `--preprocessing_fastp_polygtrimmode` | Libraries with `colour_chemistry` 2 | Libraries with `colour_chemistry` 4 |
+| ------------------------------------- | ----------------------------------- | ----------------------------------- |
+| `2colour` (default)                   | `--trim_poly_g`                     | `--disable_trim_poly_g`             |
+| `all`                                 | `--trim_poly_g`                     | `--trim_poly_g`                     |
+| `none`                                | `--disable_trim_poly_g`             | `--disable_trim_poly_g`             |
+
+The pipeline always sets the flag itself and never leaves the decision to fastp. Without either flag, fastp guesses the chemistry from the start of the name of the first read only. fastp 1.4.0, the version used by the pipeline, takes read names starting with e.g. `@NB`, `@VH`, `@LH`, or simply `@A`, as two-colour data. This misses two-colour data with other read names, such as downloads from the SRA (`@SRR...`), and it also trims four-colour data whose read names happen to start with `@A` (e.g. the HiSeq reads of the pipeline's test data). The list of recognised names also differs between fastp versions (0.23.4 only knew `@NS`, `@NB`, `@NDX` and `@A0`). Make sure that the `colour_chemistry` column of your samplesheet is correct, as it is the only information used.
+
+> ⚠️ Poly-X trimming removes a tail of any single base, including G. With `--preprocessing_fastp_polyxfilter_minlength` above 0, poly-G tails are therefore also removed from libraries that are excluded from poly-G trimming (4-colour libraries in `2colour` mode, all libraries in `none` mode).
+
+If both are turned on, fastp trims the poly-G tail first and the poly-X tail after that. A read ending in a poly-A stretch followed by a poly-G tail loses both; a read ending in a poly-G stretch followed by a poly-A tail only loses the poly-A tail.
+
+With `--preprocessing_tool adapterremoval` the three parameters are accepted but ignored, without a warning: AdapterRemoval has no poly-G or poly-X trimming, so these tails stay in the reads.
+
+For example, to trim poly-G tails from all libraries whatever their colour chemistry, and poly-X tails of 12 or more bases (the fastp command lines then contain `--trim_poly_g --poly_g_min_len 10 --trim_poly_x --poly_x_min_len 12`):
+
+```bash
+nextflow run nf-core/eager -profile docker --input samplesheet.tsv --fasta reference.fasta --outdir ./results \
+    --preprocessing_fastp_polygtrimmode all \
+    --preprocessing_fastp_polyxfilter_minlength 12
+```
+
+To switch poly-G trimming off for all libraries (the fastp command lines then contain `--disable_trim_poly_g --poly_g_min_len 10`):
+
+```bash
+nextflow run nf-core/eager -profile docker --input samplesheet.tsv --fasta reference.fasta --outdir ./results \
+    --preprocessing_fastp_polygtrimmode none
+```
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

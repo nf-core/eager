@@ -392,7 +392,7 @@
                 "JK2782_TGGCCGATCAACGA_L008_R1_001.fastq.gz.tengrand.fq.gz_summary.txt:md5,94084072099cf808f6400797249516ce",
                 "JK2782_TGGCCGATCAACGA_L008_R2_001.fastq.gz.tengrand.fq.gz_fastqc_data.txt:md5,58502a630d08f36efbc33a0589252492",
                 "JK2782_TGGCCGATCAACGA_L008_R2_001.fastq.gz.tengrand.fq.gz_summary.txt:md5,933f618ff5b432e1e395d930f119ff15",
-                "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.json:md5,601a28a93c230d7523d39e773f991073"
+                "JK2782_JK2782_TGGCCGATCAACGA_L1.fastp.json:md5,9f4ea5b0541654bfd462928e0c18bf49"
             ],
             [
                 "JK2782_JK2782_TGGCCGATCAACGA_L1_report.html",
