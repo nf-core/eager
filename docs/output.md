@@ -214,12 +214,19 @@ The resulting FASTQ files will only be present in your results directory if you 
 <summary>Output files</summary>
 
 - `host_removal/`
-  - `*.fq.gz`: FASTQ files containing only reads that did not map
-    to the reference genome.
+  - `*_hostremoved.r1.fq.gz`: FASTQ file per library, lane and reference, containing only reads that did not map to the reference genome (or, with `--hostremoval_mode replace`, all reads with the sequence of the mapped ones replaced by `N`s).
+  - `*_hostremoved.r2.fq.gz`: the same for the reverse reads. Only present when the FASTQ files used for host removal are paired (see below).
 
 </details>
 
-The nf-core/eager host removal step removes any reads from the original input FASTQ files that mapped to the provided reference. This step is performed by a custom python script [extract_map_reads.py](https://github.com/nf-core/eager/blob/master/bin/extract_map_reads.py).
+The nf-core/eager host removal step removes any reads that mapped to the provided reference from the FASTQ files of each library and lane. This step is performed by a custom python script [extract_map_reads.py](https://github.com/nf-core/eager/blob/master/bin/extract_map_reads.py).
+
+Which FASTQ files the reads are removed from is set with `--hostremoval_input`:
+
+- `preprocessed` (default): the reads as they went into mapping, i.e. after adapter clipping, read-pair merging and trimming. Use these for upload to sequencing archives such as the [ENA](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/reads.html), which ask for reads without adapters. Reads discarded during preprocessing (e.g. too short) are not in these files. If read pairs were merged (the default for paired-end data), the output is a single `r1` file of merged reads per library and lane and not the original pairs: it also contains the pairs that could not be merged unless `--preprocessing_excludeunmerged` is set, and reads merged by AdapterRemoval keep the `M_` / `MT_` prefix in their name. With `--preprocessing_skippairmerging` you get the clipped `r1` and `r2` files.
+- `raw`: the FASTQ files as supplied to the pipeline (or converted from the input BAM), i.e. before adapter clipping and read-pair merging. These keep the original read pairs and read lengths, but still contain the adapters.
+
+With `--skip_preprocessing` both settings use the same files. Reads are matched by name, so both mates of a read pair are removed if the merged read or either of the mates mapped.
 
 The resulting FASTQ files can be used for data sharing purposes where the host DNA should not be made publically available for ethical reasons (for example when you do not have permission to analyse the host DNA but only analysis on the metagenomic content were agreed) or for due to identifiability reasons (for example, for individuals that died in recent times and could be identified based on their DNA alone).
 

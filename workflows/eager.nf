@@ -305,9 +305,10 @@ workflow EAGER {
                 addNewMetaFromAttributes(it, meta_attributes, meta_attributes, false)
             } // [ new_meta, bam_meta, bam, bai]
         // Preparing fastq channel for host removal to be combined with the bam channel
+        // Either the reads that went into mapping (after adapter clipping / pair merging, before sharding) or the FASTQs as supplied.
         // The meta of the fastq channel contains additional fields when compared to the meta from the bam channel: lane, colour_chemistry,
         // and not necessarily matching single_end. Those fields are dropped of the meta in the map and stored in new_meta
-        ch_fastqs_for_host_removal = ch_fastqs_for_preprocessing
+        ch_fastqs_for_host_removal = (params.hostremoval_input == 'preprocessed' ? ch_reads_for_mapping : ch_fastqs_for_preprocessing)
             .map {
                     def meta_attributes=['sample_id','library_id','strandedness','damage_treatment','vcf_reference_id','id']
                     addNewMetaFromAttributes(it, meta_attributes, meta_attributes, false)
