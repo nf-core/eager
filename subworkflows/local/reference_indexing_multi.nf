@@ -8,6 +8,7 @@ include { BOWTIE2_BUILD                   } from '../../modules/nf-core/bowtie2/
 include { SAMTOOLS_FAIDX                  } from '../../modules/nf-core/samtools/faidx/main'
 include { PICARD_CREATESEQUENCEDICTIONARY } from '../../modules/nf-core/picard/createsequencedictionary/main'
 include { MAPAD_INDEX                     } from '../../modules/nf-core/mapad/index/main'
+include { BREWERY_INDEX                   } from '../../modules/nf-core/brewery/index/main'
 include { samplesheetToList               } from 'plugin/nf-schema'
 
 workflow REFERENCE_INDEXING_MULTI {
@@ -168,6 +169,9 @@ workflow REFERENCE_INDEXING_MULTI {
     } else if (params.mapping_tool == "mapad") {
         MAPAD_INDEX (ch_mapindex_input.index)
         ch_indexed_forremap = MAPAD_INDEX.out.index
+    } else if (params.mapping_tool == "brewery") {
+        BREWERY_INDEX (ch_mapindex_input.index)
+        ch_indexed_forremap = BREWERY_INDEX.out.index
     }
 
     ch_indexed_formix = ch_indexed_forremap

@@ -1,0 +1,458 @@
+{
+    "all_files": {
+        "content": [
+            [
+                "JK2782_lib1_Mammoth_MT_Krause_percent_on_target_mqc.json",
+                "JK2802_lib1_Mammoth_MT_Krause_percent_on_target_mqc.json",
+                "JK2782_Mammoth_MT_Krause.bam",
+                "JK2782_Mammoth_MT_Krause.bam.bai",
+                "JK2802_Mammoth_MT_Krause.bam",
+                "JK2802_Mammoth_MT_Krause.bam.bai",
+                "JK2782_Mammoth_MT_Krause.flagstat",
+                "JK2802_Mammoth_MT_Krause.flagstat",
+                "JK2782_lib1_Mammoth_MT_Krause_sorted.bam",
+                "JK2782_lib1_Mammoth_MT_Krause_sorted.bam.bai",
+                "JK2802_lib1_Mammoth_MT_Krause_sorted.bam",
+                "JK2802_lib1_Mammoth_MT_Krause_sorted.bam.bai",
+                "JK2782_lib1_L1_Mammoth_MT_Krause.log",
+                "JK2802_lib1_L2_Mammoth_MT_Krause.log",
+                "JK2782_lib1_Mammoth_MT_Krause_sorted.flagstat",
+                "JK2802_lib1_Mammoth_MT_Krause_sorted.flagstat",
+                "fastp-insert-size-plot.txt",
+                "fastp-seq-content-gc-plot_Merged_and_filtered.txt",
+                "fastp-seq-content-gc-plot_Read_1_After_filtering.txt",
+                "fastp-seq-content-gc-plot_Read_1_Before_filtering.txt",
+                "fastp-seq-content-gc-plot_Read_2_Before_filtering.txt",
+                "fastp-seq-content-n-plot_Merged_and_filtered.txt",
+                "fastp-seq-content-n-plot_Read_1_After_filtering.txt",
+                "fastp-seq-content-n-plot_Read_1_Before_filtering.txt",
+                "fastp-seq-content-n-plot_Read_2_Before_filtering.txt",
+                "fastp-seq-quality-plot_Merged_and_filtered.txt",
+                "fastp-seq-quality-plot_Read_1_After_filtering.txt",
+                "fastp-seq-quality-plot_Read_1_Before_filtering.txt",
+                "fastp-seq-quality-plot_Read_2_Before_filtering.txt",
+                "fastp_filtered_reads_plot.txt",
+                "fastqc-status-check-heatmap.txt",
+                "fastqc_adapter_content_plot.txt",
+                "fastqc_per_base_n_content_plot.txt",
+                "fastqc_per_base_sequence_quality_plot.txt",
+                "fastqc_per_sequence_gc_content_plot_Counts.txt",
+                "fastqc_per_sequence_gc_content_plot_Percentages.txt",
+                "fastqc_per_sequence_quality_scores_plot.txt",
+                "fastqc_sequence_counts_plot.txt",
+                "fastqc_sequence_duplication_levels_plot.txt",
+                "fastqc_sequence_length_distribution_plot.txt",
+                "fastqc_top_overrepresented_sequences_table.txt",
+                "llms-full.txt",
+                "multiqc.log",
+                "multiqc.parquet",
+                "multiqc_citations.txt",
+                "multiqc_data.json",
+                "multiqc_fastp.txt",
+                "multiqc_fastqc.txt",
+                "multiqc_general_stats.txt",
+                "multiqc_samtools_flagstat.txt",
+                "multiqc_software_versions.txt",
+                "multiqc_sources.txt",
+                "samtools-flagstat-pct-table.txt",
+                "samtools-flagstat-table.txt",
+                "fastp-insert-size-plot.pdf",
+                "fastp-seq-content-gc-plot_Merged_and_filtered.pdf",
+                "fastp-seq-content-gc-plot_Read_1_After_filtering.pdf",
+                "fastp-seq-content-gc-plot_Read_1_Before_filtering.pdf",
+                "fastp-seq-content-gc-plot_Read_2_Before_filtering.pdf",
+                "fastp-seq-content-n-plot_Merged_and_filtered.pdf",
+                "fastp-seq-content-n-plot_Read_1_After_filtering.pdf",
+                "fastp-seq-content-n-plot_Read_1_Before_filtering.pdf",
+                "fastp-seq-content-n-plot_Read_2_Before_filtering.pdf",
+                "fastp-seq-quality-plot_Merged_and_filtered.pdf",
+                "fastp-seq-quality-plot_Read_1_After_filtering.pdf",
+                "fastp-seq-quality-plot_Read_1_Before_filtering.pdf",
+                "fastp-seq-quality-plot_Read_2_Before_filtering.pdf",
+                "fastp_filtered_reads_plot-cnt.pdf",
+                "fastp_filtered_reads_plot-pct.pdf",
+                "fastqc-status-check-heatmap.pdf",
+                "fastqc_adapter_content_plot.pdf",
+                "fastqc_per_base_n_content_plot.pdf",
+                "fastqc_per_base_sequence_quality_plot.pdf",
+                "fastqc_per_sequence_gc_content_plot_Counts.pdf",
+                "fastqc_per_sequence_gc_content_plot_Percentages.pdf",
+                "fastqc_per_sequence_quality_scores_plot.pdf",
+                "fastqc_sequence_counts_plot-cnt.pdf",
+                "fastqc_sequence_counts_plot-pct.pdf",
+                "fastqc_sequence_duplication_levels_plot.pdf",
+                "fastqc_sequence_length_distribution_plot.pdf",
+                "fastqc_top_overrepresented_sequences_table.pdf",
+                "samtools-flagstat-pct-table.pdf",
+                "samtools-flagstat-table.pdf",
+                "fastp-insert-size-plot.png",
+                "fastp-seq-content-gc-plot_Merged_and_filtered.png",
+                "fastp-seq-content-gc-plot_Read_1_After_filtering.png",
+                "fastp-seq-content-gc-plot_Read_1_Before_filtering.png",
+                "fastp-seq-content-gc-plot_Read_2_Before_filtering.png",
+                "fastp-seq-content-n-plot_Merged_and_filtered.png",
+                "fastp-seq-content-n-plot_Read_1_After_filtering.png",
+                "fastp-seq-content-n-plot_Read_1_Before_filtering.png",
+                "fastp-seq-content-n-plot_Read_2_Before_filtering.png",
+                "fastp-seq-quality-plot_Merged_and_filtered.png",
+                "fastp-seq-quality-plot_Read_1_After_filtering.png",
+                "fastp-seq-quality-plot_Read_1_Before_filtering.png",
+                "fastp-seq-quality-plot_Read_2_Before_filtering.png",
+                "fastp_filtered_reads_plot-cnt.png",
+                "fastp_filtered_reads_plot-pct.png",
+                "fastqc-status-check-heatmap.png",
+                "fastqc_adapter_content_plot.png",
+                "fastqc_per_base_n_content_plot.png",
+                "fastqc_per_base_sequence_quality_plot.png",
+                "fastqc_per_sequence_gc_content_plot_Counts.png",
+                "fastqc_per_sequence_gc_content_plot_Percentages.png",
+                "fastqc_per_sequence_quality_scores_plot.png",
+                "fastqc_sequence_counts_plot-cnt.png",
+                "fastqc_sequence_counts_plot-pct.png",
+                "fastqc_sequence_duplication_levels_plot.png",
+                "fastqc_sequence_length_distribution_plot.png",
+                "fastqc_top_overrepresented_sequences_table.png",
+                "samtools-flagstat-pct-table.png",
+                "samtools-flagstat-table.png",
+                "fastp-insert-size-plot.svg",
+                "fastp-seq-content-gc-plot_Merged_and_filtered.svg",
+                "fastp-seq-content-gc-plot_Read_1_After_filtering.svg",
+                "fastp-seq-content-gc-plot_Read_1_Before_filtering.svg",
+                "fastp-seq-content-gc-plot_Read_2_Before_filtering.svg",
+                "fastp-seq-content-n-plot_Merged_and_filtered.svg",
+                "fastp-seq-content-n-plot_Read_1_After_filtering.svg",
+                "fastp-seq-content-n-plot_Read_1_Before_filtering.svg",
+                "fastp-seq-content-n-plot_Read_2_Before_filtering.svg",
+                "fastp-seq-quality-plot_Merged_and_filtered.svg",
+                "fastp-seq-quality-plot_Read_1_After_filtering.svg",
+                "fastp-seq-quality-plot_Read_1_Before_filtering.svg",
+                "fastp-seq-quality-plot_Read_2_Before_filtering.svg",
+                "fastp_filtered_reads_plot-cnt.svg",
+                "fastp_filtered_reads_plot-pct.svg",
+                "fastqc-status-check-heatmap.svg",
+                "fastqc_adapter_content_plot.svg",
+                "fastqc_per_base_n_content_plot.svg",
+                "fastqc_per_base_sequence_quality_plot.svg",
+                "fastqc_per_sequence_gc_content_plot_Counts.svg",
+                "fastqc_per_sequence_gc_content_plot_Percentages.svg",
+                "fastqc_per_sequence_quality_scores_plot.svg",
+                "fastqc_sequence_counts_plot-cnt.svg",
+                "fastqc_sequence_counts_plot-pct.svg",
+                "fastqc_sequence_duplication_levels_plot.svg",
+                "fastqc_sequence_length_distribution_plot.svg",
+                "fastqc_top_overrepresented_sequences_table.svg",
+                "samtools-flagstat-pct-table.svg",
+                "samtools-flagstat-table.svg",
+                "multiqc_report.html",
+                "JK2782_lib1_L1.fastp.html",
+                "JK2782_lib1_L1.fastp.json",
+                "JK2782_lib1_L1.fastp.log",
+                "JK2802_lib1_L2.fastp.html",
+                "JK2802_lib1_L2.fastp.json",
+                "JK2802_lib1_L2.fastp.log",
+                "JK2782_lib1_L1_fastqc.html",
+                "JK2782_lib1_L1_fastqc.zip",
+                "JK2802_lib1_L2_fastqc.html",
+                "JK2802_lib1_L2_fastqc.zip",
+                "JK2782_lib1_L1_1_fastqc.html",
+                "JK2782_lib1_L1_1_fastqc.zip",
+                "JK2782_lib1_L1_2_fastqc.html",
+                "JK2782_lib1_L1_2_fastqc.zip",
+                "JK2802_lib1_L2_fastqc.html",
+                "JK2802_lib1_L2_fastqc.zip"
+            ]
+        ],
+        "timestamp": "2026-12-12T11:52:05.537046",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "Testing `test_brewery` profile:": {
+        "content": [
+            {
+                "BREWERY_ALN": {
+                    "brewery": "1.0.2"
+                },
+                "BREWERY_INDEX": {
+                    "brewery": "1.0.2"
+                },
+                "ENDORSPY": {
+                    "endorspy": 1.3
+                },
+                "FASTP_PAIRED": {
+                    "fastp": "1.4.0"
+                },
+                "FASTP_SINGLE": {
+                    "fastp": "1.4.0"
+                },
+                "FASTQC": {
+                    "fastqc": "0.13.0"
+                },
+                "FASTQC_PROCESSED": {
+                    "fastqc": "0.13.0"
+                },
+                "PICARD_CREATESEQUENCEDICTIONARY": {
+                    "picard": "3.5.0"
+                },
+                "SAMTOOLS_FAIDX": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX_BREWERY": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_MERGE_LIBRARIES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT_BREWERY": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT_MERGED_LANES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT_MERGED_LIBRARIES": {
+                    "samtools": 1.25
+                },
+                "Workflow": {
+                    "nf-core/eager": "v3.0.0dev"
+                }
+            }
+        ],
+        "timestamp": "2026-12-12T10:13:24.800993",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "preprocessing": {
+        "content": [
+            [
+                "JK2782_lib1_L1.fastp.json:md5,85cdcbf4a802494ae58110b78832f1d8",
+                "JK2802_lib1_L2.fastp.json:md5,6a99b2fa3440d45cbaffb88bf3c812ee"
+            ],
+            [
+                "JK2782_lib1_L1.fastp.html",
+                "JK2782_lib1_L1.fastp.log",
+                "JK2802_lib1_L2.fastp.html",
+                "JK2802_lib1_L2.fastp.log",
+                "JK2782_lib1_L1_fastqc.html",
+                "JK2782_lib1_L1_fastqc.zip",
+                "JK2802_lib1_L2_fastqc.html",
+                "JK2802_lib1_L2_fastqc.zip",
+                "JK2782_lib1_L1_1_fastqc.html",
+                "JK2782_lib1_L1_1_fastqc.zip",
+                "JK2782_lib1_L1_2_fastqc.html",
+                "JK2782_lib1_L1_2_fastqc.zip",
+                "JK2802_lib1_L2_fastqc.html",
+                "JK2802_lib1_L2_fastqc.zip"
+            ]
+        ],
+        "timestamp": "2026-12-12T10:17:35.44138",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "final_bams": {
+        "content": [
+            [
+                "JK2782_Mammoth_MT_Krause.flagstat:md5,9be4a88c29e154bee83c0147c4750ad0",
+                "JK2802_Mammoth_MT_Krause.flagstat:md5,0dc03c2b360d37cfe20c1a602b1cccb2"
+            ],
+            [
+                "JK2782_Mammoth_MT_Krause.bam",
+                "JK2782_Mammoth_MT_Krause.bam.bai",
+                "JK2802_Mammoth_MT_Krause.bam",
+                "JK2802_Mammoth_MT_Krause.bam.bai"
+            ]
+        ],
+        "timestamp": "2026-12-12T10:13:24.765672",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "multiqc": {
+        "content": [
+            [
+                "fastp-insert-size-plot.txt",
+                "fastp-seq-content-gc-plot_Merged_and_filtered.txt",
+                "fastp-seq-content-gc-plot_Read_1_After_filtering.txt",
+                "fastp-seq-content-gc-plot_Read_1_Before_filtering.txt",
+                "fastp-seq-content-gc-plot_Read_2_Before_filtering.txt",
+                "fastp-seq-content-n-plot_Merged_and_filtered.txt",
+                "fastp-seq-content-n-plot_Read_1_After_filtering.txt",
+                "fastp-seq-content-n-plot_Read_1_Before_filtering.txt",
+                "fastp-seq-content-n-plot_Read_2_Before_filtering.txt",
+                "fastp-seq-quality-plot_Merged_and_filtered.txt",
+                "fastp-seq-quality-plot_Read_1_After_filtering.txt",
+                "fastp-seq-quality-plot_Read_1_Before_filtering.txt",
+                "fastp-seq-quality-plot_Read_2_Before_filtering.txt",
+                "fastp_filtered_reads_plot.txt",
+                "fastqc-status-check-heatmap.txt",
+                "fastqc_adapter_content_plot.txt",
+                "fastqc_per_base_n_content_plot.txt",
+                "fastqc_per_base_sequence_quality_plot.txt",
+                "fastqc_per_sequence_gc_content_plot_Counts.txt",
+                "fastqc_per_sequence_gc_content_plot_Percentages.txt",
+                "fastqc_per_sequence_quality_scores_plot.txt",
+                "fastqc_sequence_counts_plot.txt",
+                "fastqc_sequence_duplication_levels_plot.txt",
+                "fastqc_sequence_length_distribution_plot.txt",
+                "fastqc_top_overrepresented_sequences_table.txt",
+                "llms-full.txt",
+                "multiqc.log",
+                "multiqc.parquet",
+                "multiqc_citations.txt",
+                "multiqc_data.json",
+                "multiqc_fastp.txt",
+                "multiqc_fastqc.txt",
+                "multiqc_general_stats.txt",
+                "multiqc_samtools_flagstat.txt",
+                "multiqc_software_versions.txt",
+                "multiqc_sources.txt",
+                "samtools-flagstat-pct-table.txt",
+                "samtools-flagstat-table.txt",
+                "fastp-insert-size-plot.pdf",
+                "fastp-seq-content-gc-plot_Merged_and_filtered.pdf",
+                "fastp-seq-content-gc-plot_Read_1_After_filtering.pdf",
+                "fastp-seq-content-gc-plot_Read_1_Before_filtering.pdf",
+                "fastp-seq-content-gc-plot_Read_2_Before_filtering.pdf",
+                "fastp-seq-content-n-plot_Merged_and_filtered.pdf",
+                "fastp-seq-content-n-plot_Read_1_After_filtering.pdf",
+                "fastp-seq-content-n-plot_Read_1_Before_filtering.pdf",
+                "fastp-seq-content-n-plot_Read_2_Before_filtering.pdf",
+                "fastp-seq-quality-plot_Merged_and_filtered.pdf",
+                "fastp-seq-quality-plot_Read_1_After_filtering.pdf",
+                "fastp-seq-quality-plot_Read_1_Before_filtering.pdf",
+                "fastp-seq-quality-plot_Read_2_Before_filtering.pdf",
+                "fastp_filtered_reads_plot-cnt.pdf",
+                "fastp_filtered_reads_plot-pct.pdf",
+                "fastqc-status-check-heatmap.pdf",
+                "fastqc_adapter_content_plot.pdf",
+                "fastqc_per_base_n_content_plot.pdf",
+                "fastqc_per_base_sequence_quality_plot.pdf",
+                "fastqc_per_sequence_gc_content_plot_Counts.pdf",
+                "fastqc_per_sequence_gc_content_plot_Percentages.pdf",
+                "fastqc_per_sequence_quality_scores_plot.pdf",
+                "fastqc_sequence_counts_plot-cnt.pdf",
+                "fastqc_sequence_counts_plot-pct.pdf",
+                "fastqc_sequence_duplication_levels_plot.pdf",
+                "fastqc_sequence_length_distribution_plot.pdf",
+                "fastqc_top_overrepresented_sequences_table.pdf",
+                "samtools-flagstat-pct-table.pdf",
+                "samtools-flagstat-table.pdf",
+                "fastp-insert-size-plot.png",
+                "fastp-seq-content-gc-plot_Merged_and_filtered.png",
+                "fastp-seq-content-gc-plot_Read_1_After_filtering.png",
+                "fastp-seq-content-gc-plot_Read_1_Before_filtering.png",
+                "fastp-seq-content-gc-plot_Read_2_Before_filtering.png",
+                "fastp-seq-content-n-plot_Merged_and_filtered.png",
+                "fastp-seq-content-n-plot_Read_1_After_filtering.png",
+                "fastp-seq-content-n-plot_Read_1_Before_filtering.png",
+                "fastp-seq-content-n-plot_Read_2_Before_filtering.png",
+                "fastp-seq-quality-plot_Merged_and_filtered.png",
+                "fastp-seq-quality-plot_Read_1_After_filtering.png",
+                "fastp-seq-quality-plot_Read_1_Before_filtering.png",
+                "fastp-seq-quality-plot_Read_2_Before_filtering.png",
+                "fastp_filtered_reads_plot-cnt.png",
+                "fastp_filtered_reads_plot-pct.png",
+                "fastqc-status-check-heatmap.png",
+                "fastqc_adapter_content_plot.png",
+                "fastqc_per_base_n_content_plot.png",
+                "fastqc_per_base_sequence_quality_plot.png",
+                "fastqc_per_sequence_gc_content_plot_Counts.png",
+                "fastqc_per_sequence_gc_content_plot_Percentages.png",
+                "fastqc_per_sequence_quality_scores_plot.png",
+                "fastqc_sequence_counts_plot-cnt.png",
+                "fastqc_sequence_counts_plot-pct.png",
+                "fastqc_sequence_duplication_levels_plot.png",
+                "fastqc_sequence_length_distribution_plot.png",
+                "fastqc_top_overrepresented_sequences_table.png",
+                "samtools-flagstat-pct-table.png",
+                "samtools-flagstat-table.png",
+                "fastp-insert-size-plot.svg",
+                "fastp-seq-content-gc-plot_Merged_and_filtered.svg",
+                "fastp-seq-content-gc-plot_Read_1_After_filtering.svg",
+                "fastp-seq-content-gc-plot_Read_1_Before_filtering.svg",
+                "fastp-seq-content-gc-plot_Read_2_Before_filtering.svg",
+                "fastp-seq-content-n-plot_Merged_and_filtered.svg",
+                "fastp-seq-content-n-plot_Read_1_After_filtering.svg",
+                "fastp-seq-content-n-plot_Read_1_Before_filtering.svg",
+                "fastp-seq-content-n-plot_Read_2_Before_filtering.svg",
+                "fastp-seq-quality-plot_Merged_and_filtered.svg",
+                "fastp-seq-quality-plot_Read_1_After_filtering.svg",
+                "fastp-seq-quality-plot_Read_1_Before_filtering.svg",
+                "fastp-seq-quality-plot_Read_2_Before_filtering.svg",
+                "fastp_filtered_reads_plot-cnt.svg",
+                "fastp_filtered_reads_plot-pct.svg",
+                "fastqc-status-check-heatmap.svg",
+                "fastqc_adapter_content_plot.svg",
+                "fastqc_per_base_n_content_plot.svg",
+                "fastqc_per_base_sequence_quality_plot.svg",
+                "fastqc_per_sequence_gc_content_plot_Counts.svg",
+                "fastqc_per_sequence_gc_content_plot_Percentages.svg",
+                "fastqc_per_sequence_quality_scores_plot.svg",
+                "fastqc_sequence_counts_plot-cnt.svg",
+                "fastqc_sequence_counts_plot-pct.svg",
+                "fastqc_sequence_duplication_levels_plot.svg",
+                "fastqc_sequence_length_distribution_plot.svg",
+                "fastqc_top_overrepresented_sequences_table.svg",
+                "samtools-flagstat-pct-table.svg",
+                "samtools-flagstat-table.svg",
+                "multiqc_report.html"
+            ]
+        ],
+        "timestamp": "2026-12-12T11:52:05.563778",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "mapping_output": {
+        "content": [
+            [
+                "JK2782_lib1_Mammoth_MT_Krause_sorted.flagstat:md5,9be4a88c29e154bee83c0147c4750ad0",
+                "JK2802_lib1_Mammoth_MT_Krause_sorted.flagstat:md5,0dc03c2b360d37cfe20c1a602b1cccb2"
+            ],
+            [
+                "JK2782_lib1_Mammoth_MT_Krause_sorted.bam",
+                "JK2782_lib1_Mammoth_MT_Krause_sorted.bam.bai",
+                "JK2802_lib1_Mammoth_MT_Krause_sorted.bam",
+                "JK2802_lib1_Mammoth_MT_Krause_sorted.bam.bai",
+                "JK2782_lib1_L1_Mammoth_MT_Krause.log",
+                "JK2802_lib1_L2_Mammoth_MT_Krause.log"
+            ]
+        ],
+        "timestamp": "2026-12-12T10:13:24.769096",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "authentication": {
+        "content": [
+            [
+                "JK2782_lib1_Mammoth_MT_Krause_percent_on_target_mqc.json:md5,3ee7bed9022165e23b8bd3a1a21856cc",
+                "JK2802_lib1_Mammoth_MT_Krause_percent_on_target_mqc.json:md5,7b641f36546c4e8b4a046876e5c7c4b4"
+            ]
+        ],
+        "timestamp": "2026-12-12T10:13:24.761367",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}

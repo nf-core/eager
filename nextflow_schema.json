@@ -81,7 +81,7 @@
                 "fasta_mapperindexdir": {
                     "type": "string",
                     "description": "Specify path to directory containing index files of the FASTA for a given mapper.",
-                    "help_text": "For most people this will likely be the same directory that contains the file you provided to `--fasta`.\n\nIf you want to use pre-existing `bwa index` indices, the directory should contain files ending in '.amb' '.ann' '.bwt'. If you want to use pre-existing `bowtie2 build` indices, the directory should contain files ending in'.1.bt2', '.2.bt2', '.rev.1.bt2'.\n\nIn any case do not include the files themselves in the path. nf-core/eager will automagically detect the index files by searching for the FASTA filename with the corresponding `bwa index`/`bowtie2 build` file suffixes. If not supplied, the indices will be generated for you.\n\n",
+                    "help_text": "For most people this will likely be the same directory that contains the file you provided to `--fasta`.\n\nIf you want to use pre-existing `bwa index` indices, the directory should contain files ending in '.amb' '.ann' '.bwt'. If you want to use pre-existing `bowtie2 build` indices, the directory should contain files ending in'.1.bt2', '.2.bt2', '.rev.1.bt2'. If you want to use a pre-existing `brewery index`, the directory should contain files ending in '.rybwt', '.rysa', '.ryhi', '.pac', '.ann' and '.amb'.\n\nIn any case do not include the files themselves in the path. nf-core/eager will automagically detect the index files by searching for the FASTA filename with the corresponding `bwa index`/`bowtie2 build` file suffixes. If not supplied, the indices will be generated for you.\n\n",
                     "fa_icon": "fas fa-folder-open"
                 },
                 "fasta_largeref": {
@@ -475,9 +475,9 @@
                 "mapping_tool": {
                     "type": "string",
                     "default": "bwaaln",
-                    "enum": ["bwaaln", "bwamem", "bowtie2", "circularmapper", "mapad"],
+                    "enum": ["bwaaln", "bwamem", "bowtie2", "circularmapper", "mapad", "brewery"],
                     "description": "Specify which mapper to use.",
-                    "help_text": "Specify which mapping tool to use. Options are BWA aln ('`bwaaln`'), BWA mem ('`bwamem`'), circularmapper ('`circularmapper`'), Bowtie 2 ('`bowtie2`'), or mapAD ('`mapad`'). BWA aln is the default and highly suited for short-read ancient DNA. BWA mem can be quite useful for modern DNA, but is rarely used in projects for ancient DNA. CircularMapper enhances the mapping procedure to circular references, using the BWA algorithm but utilizing an extend-remap procedure (see [Peltzer et al 2016](https://doi.org/10.1186/s13059-016-0918-z) for details). Bowtie 2 is similar to BWA aln, and has recently been suggested to provide slightly better results under certain conditions ([Poullet and Orlando 2020](https://doi.org/10.3389/fevo.2020.00105)), as well as providing extra functionality (such as FASTQ trimming). mapAD is a short-read mapper tailored for highly degraded ancient DNA, and has been suggested to provide improved mapping results in very short and damaged read contexts.\n\nMore documentation can be seen for each tool under:\n\n- [BWA aln](http://bio-bwa.sourceforge.net/bwa.shtml#3)\n- [BWA mem](http://bio-bwa.sourceforge.net/bwa.shtml#3)\n- [CircularMapper](https://circularmapper.readthedocs.io/en/latest/contents/userguide.html)\n- [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#command-line)\n- [mapAD](http://github.com/mpieva/mapad)",
+                    "help_text": "Specify which mapping tool to use. Options are BWA aln ('`bwaaln`'), BWA mem ('`bwamem`'), circularmapper ('`circularmapper`'), Bowtie 2 ('`bowtie2`'), mapAD ('`mapad`'), or BreWeRY ('`brewery`'). BWA aln is the default and highly suited for short-read ancient DNA. BWA mem can be quite useful for modern DNA, but is rarely used in projects for ancient DNA. CircularMapper enhances the mapping procedure to circular references, using the BWA algorithm but utilizing an extend-remap procedure (see [Peltzer et al 2016](https://doi.org/10.1186/s13059-016-0918-z) for details). Bowtie 2 is similar to BWA aln, and has recently been suggested to provide slightly better results under certain conditions ([Poullet and Orlando 2020](https://doi.org/10.3389/fevo.2020.00105)), as well as providing extra functionality (such as FASTQ trimming). mapAD is a short-read mapper tailored for highly degraded ancient DNA, and has been suggested to provide improved mapping results in very short and damaged read contexts. BreWeRY is a BWA aln-style mapper for ancient DNA: it searches the reference in a two-letter alphabet (A and G as one letter, C and T as the other), so C to T and G to A damage costs no difference in the search, and it scores damage by its distance from the molecule end ([Renaud 2026](https://doi.org/10.64898/2026.11.28.769906)).\n\nMore documentation can be seen for each tool under:\n\n- [BWA aln](http://bio-bwa.sourceforge.net/bwa.shtml#3)\n- [BWA mem](http://bio-bwa.sourceforge.net/bwa.shtml#3)\n- [CircularMapper](https://circularmapper.readthedocs.io/en/latest/contents/userguide.html)\n- [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#command-line)\n- [mapAD](http://github.com/mpieva/mapad)\n- [BreWeRY](https://github.com/grenaud/brewery)",
                     "fa_icon": "fas fa-hammer"
                 },
                 "mapping_bwaaln_n": {
@@ -660,6 +660,22 @@
                     "description": "Set the --no_search_limit_recovery flag, which instructs mapAD to abort instead of trying to recover from full internal data structures.",
                     "help_text": "Mapping of reads which are particularly difficult to align can exceed the limits of the internal search space. By default, mapAD attempts to recover from these cases by discarding the lowest scoring sub-alignments. If this flag is set, these reads are instead immediately reported as unmapped, which slightly increases the mapping speed at the cost of decreasing sensitivity. Default is set to mapAD's default.\n\n> Modifies mapAD map parameter: `--no_search_limit_recovery`",
                     "fa_icon": "fab fa-stack-overflow"
+                },
+                "mapping_brewery_mode": {
+                    "type": "string",
+                    "default": "fast",
+                    "enum": ["fast", "adna", "sensitive"],
+                    "description": "Specify the mapping mode of BreWeRY, which sets its mismatch, gap and seed settings.",
+                    "help_text": "Selects one of BreWeRY's settings for ancient DNA. `fast` (BreWeRY's default) uses `-n 0.02 -o 2 -l 16500`: damage does not use up the difference budget, so the budget only needs to cover divergence and sequencing errors. `adna` uses the usual ancient DNA settings of BWA aln (`-n 0.01 -o 2 -l 16500`). `sensitive` is `adna` with a larger budget for transversions and indels (`--ry-err 0.01`), at about the run time of BWA aln.\n\n> Modifies BreWeRY aln parameter: `--fast`, `--adna` or `--sensitive`",
+                    "fa_icon": "fas fa-tachometer-alt"
+                },
+                "mapping_brewery_damage": {
+                    "type": "string",
+                    "default": "auto",
+                    "pattern": "^(auto|auto-const|0(\\.[0-9]+)?)$",
+                    "description": "Specify the damage model of BreWeRY: estimated from the reads ('auto' or 'auto-const'), or a fixed C to T / G to A rate at the molecule ends.",
+                    "help_text": "By default (`auto`) BreWeRY estimates its positional damage model (the C to T and G to A rate at the molecule ends, its decay towards the inside of the molecule, and the rate inside) from the reads of each mapping job (one per lane, or per shard with `--run_fastqsharding`), and writes the model into the `@PG` header line of the BAM. `auto-const` estimates one constant rate instead. A number from 0 to below 1 gives a fixed model with that rate at the molecule ends; `0.3` is BreWeRY's fixed default model. A mapping job with fewer than 10,000 informative reads is mapped with the fixed default model.\n\nLibraries with `single` in the `strandedness` column of the input sheet are mapped with BreWeRY's single-stranded library model (`--ss-library`).\n\n> Modifies BreWeRY aln parameter: `--damage`",
+                    "fa_icon": "fas fa-chart-line"
                 }
             },
             "fa_icon": "fas fa-layer-group"
