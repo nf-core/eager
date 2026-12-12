@@ -20,6 +20,7 @@ include { CIRCULARMAPPER                                      } from '../../subw
 workflow MAP {
     take:
     reads              // [ [meta], [read1, reads2] ] or [ [meta], [read1] ]
+    input_bams         // [ [meta], bam ], input BAMs of libraries that are also supplied as FASTQ, to be lane-merged with the mapped reads
     index              // [ [meta], [ index ], [ fasta ] ]
     elogated_index     // [ [meta], circularmapper_elongated_fasta, circularmapper_elongated_index ]
     elongated_chr_list // [ [meta], elongated_chr_list ]
@@ -139,8 +140,17 @@ workflow MAP {
     }
 
 
+    // Input BAMs of a library that is also supplied as FASTQ are further lanes of that library (for the reference of the BAM).
+    // Their meta has 'reference' and 'id_index', as that of lanes mapped with bwaaln or circularmapper. The other mappers only set 'reference'.
+    ch_input_bam_lanes = input_bams
+                            .map {
+                                meta, bam ->
+                                [ params.mapping_tool in ['bwaaln', 'circularmapper'] ? meta : meta - meta.subMap('id_index'), bam ]
+                            }
+
     // Only run merge lanes if we have more than one BAM to merge!
     ch_input_for_lane_merge = ch_mapped_lane_bam
+                                .mix( ch_input_bam_lanes )
                                 .toSortedList {
                                     a, b ->
                                     a[0]['lane'] <=> b[0]['lane'] ?: a[0]['colour_chemistry'] <=> b[0]['colour_chemistry'] ?: a[0]['shard_number'] <=> b[0]['shard_number']
