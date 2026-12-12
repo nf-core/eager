@@ -191,6 +191,7 @@ params {
     // Genotyping
     run_genotyping: Boolean
     genotyping_source: String?
+    genotyping_use_unmerged_libraries: Boolean
     genotyping_tool: String?
     skip_genotyping_bcftoolsstats: Boolean
     genotyping_reference_ploidy: Integer

@@ -27,12 +27,12 @@
                 "JK2802_Mammoth_MT_Krause.bam.bai",
                 "JK2782_Mammoth_MT_Krause.flagstat",
                 "JK2802_Mammoth_MT_Krause.flagstat",
-                "JK2782_Mammoth_MT_Krause.bam",
-                "JK2782_Mammoth_MT_Krause.bam.bai",
-                "JK2802_Mammoth_MT_Krause.bam",
-                "JK2802_Mammoth_MT_Krause.bam.bai",
-                "JK2782_Mammoth_MT_Krause.flagstat",
-                "JK2802_Mammoth_MT_Krause.flagstat",
+                "JK2782_rescaled_Mammoth_MT_Krause.bam",
+                "JK2782_rescaled_Mammoth_MT_Krause.bam.bai",
+                "JK2802_rescaled_Mammoth_MT_Krause.bam",
+                "JK2802_rescaled_Mammoth_MT_Krause.bam.bai",
+                "JK2782_rescaled_Mammoth_MT_Krause.flagstat",
+                "JK2802_rescaled_Mammoth_MT_Krause.flagstat",
                 "JK2782_Mammoth_MT_Krause.bcftools_stats.txt",
                 "JK2802_Mammoth_MT_Krause.bcftools_stats.txt",
                 "JK2782_Mammoth_MT_Krause.vcf.gz",
@@ -239,18 +239,18 @@
             [
                 "JK2782_Mammoth_MT_Krause.flagstat:md5,9ebb4b5e99894d2a87ac3b60a78e7142",
                 "JK2802_Mammoth_MT_Krause.flagstat:md5,51816d63f34b4818ed6f1ec968f05fc0",
-                "JK2782_Mammoth_MT_Krause.flagstat:md5,9ebb4b5e99894d2a87ac3b60a78e7142",
-                "JK2802_Mammoth_MT_Krause.flagstat:md5,51816d63f34b4818ed6f1ec968f05fc0"
+                "JK2782_rescaled_Mammoth_MT_Krause.flagstat:md5,9ebb4b5e99894d2a87ac3b60a78e7142",
+                "JK2802_rescaled_Mammoth_MT_Krause.flagstat:md5,51816d63f34b4818ed6f1ec968f05fc0"
             ],
             [
                 "JK2782_Mammoth_MT_Krause.bam",
                 "JK2782_Mammoth_MT_Krause.bam.bai",
                 "JK2802_Mammoth_MT_Krause.bam",
                 "JK2802_Mammoth_MT_Krause.bam.bai",
-                "JK2782_Mammoth_MT_Krause.bam",
-                "JK2782_Mammoth_MT_Krause.bam.bai",
-                "JK2802_Mammoth_MT_Krause.bam",
-                "JK2802_Mammoth_MT_Krause.bam.bai"
+                "JK2782_rescaled_Mammoth_MT_Krause.bam",
+                "JK2782_rescaled_Mammoth_MT_Krause.bam.bai",
+                "JK2802_rescaled_Mammoth_MT_Krause.bam",
+                "JK2802_rescaled_Mammoth_MT_Krause.bam.bai"
             ]
         ],
         "timestamp": "2026-10-30T11:31:56.167761",

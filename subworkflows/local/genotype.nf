@@ -2,6 +2,7 @@
 // Genotype the input data using the requested genotyper.
 //
 
+include { PICARD_ADDORREPLACEREADGROUPS                     } from '../../modules/nf-core/picard/addorreplacereadgroups/main'
 include { SAMTOOLS_MPILEUP as SAMTOOLS_MPILEUP_PILEUPCALLER } from '../../modules/nf-core/samtools/mpileup/main'
 include { EIGENSTRATDATABASETOOLS_EIGENSTRATSNPCOVERAGE     } from '../../modules/nf-core/eigenstratdatabasetools/eigenstratsnpcoverage/main'
 include { SEQUENCETOOLS_PILEUPCALLER                        } from '../../modules/nf-core/sequencetools/pileupcaller/main'
@@ -60,16 +61,45 @@ workflow GENOTYPE {
             } // RESULT: [ [combination_meta], [ref_meta], fasta, fai, dict, bed, snp ]
 
         // Prepare collect bams for mpileup
-        ch_mpileup_inputs_bams = ch_bam_bai
+        // Recreate Read Group headers if no genotyping input is library-by-library
+        if ( params.genotyping_use_unmerged_libraries ) {
+            ch_input_for_rewriting_readgroups = ch_bam_bai
             .map {
-                addNewMetaFromAttributes( it, ["reference", "strandedness"] , ["reference", "strandedness"] , false )
+                addNewMetaFromAttributes( it, "reference", "reference" , false )
             }
-            .groupTuple()
-            .map {
-                combo_meta, metas, bams, bais ->
-                def ids = metas.collect { meta -> meta.sample_id }
-                [ combo_meta + [sample_id: ids], bams ] // Drop bais
-            } // Collect all IDs into a list in meta.sample_id. Useful when running pileupCaller later
+            .combine( ch_refs_for_mpileup_pileupcaller , by:0 )
+            .multiMap {
+                ignore_me, combo_meta, bams, bais, ref_meta, fasta, fai, dict, bed, snp ->
+                    bams:  [ combo_meta, bams ]
+                    fasta: [ ref_meta, fasta, fai ]
+            }
+
+            PICARD_ADDORREPLACEREADGROUPS(ch_input_for_rewriting_readgroups.bams, ch_input_for_rewriting_readgroups.fasta)
+
+            ch_mpileup_inputs_bams = PICARD_ADDORREPLACEREADGROUPS.out.bam
+                .map {
+                    addNewMetaFromAttributes( it, ["reference", "strandedness"] , ["reference", "strandedness"] , false )
+                }
+                .groupTuple()
+                .map {
+                    combo_meta, metas, bams ->
+                    def ids = metas.collect { meta -> meta.library_id }
+                    [ combo_meta + [sample_id: ids], bams ]
+                } // Collect all LIBRARY IDs into a list in meta.sample_id. Useful when running pileupCaller later
+                // distinct from running merged libraries as single sample -- libraries must be unique
+        }
+        else {
+            ch_mpileup_inputs_bams = ch_bam_bai
+                .map {
+                    addNewMetaFromAttributes( it, ["reference", "strandedness"] , ["reference", "strandedness"] , false )
+                }
+                .groupTuple()
+                .map {
+                    combo_meta, metas, bams, bais ->
+                    def ids = metas.collect { meta -> meta.sample_id }
+                    [ combo_meta + [sample_id: ids], bams ] // Drop bais
+                } // Collect all IDs into a list in meta.sample_id. Useful when running pileupCaller later
+        }
 
             // Combine prepped bams and references
             ch_mpileup_inputs = ch_mpileup_inputs_bams
@@ -356,7 +386,8 @@ workflow GENOTYPE {
                 .map {
                     combo_meta, metas, bams, bais ->
                     def new_map = [:]
-                    def ids = metas.collect { meta -> meta.sample_id }
+                    // ids will either be sampleID or libraryID depending on desired input for genotyping (default is use meta.sample_id, for merged sample data)
+                    def ids = params.genotyping_use_unmerged_libraries ? metas.collect { meta -> meta.library_id } : metas.collect { meta -> meta.sample_id }
                     def strandedness = metas.collect { meta -> meta.strandedness }
                     def single_ends = metas.collect { meta -> meta.single_end }
                     def reference = combo_meta.reference
