@@ -150,7 +150,8 @@ workflow MAP {
                             }
 
         // BreWeRY aligns single-end, merged and paired-end reads in one pass, writing the reads in input order
-        BREWERY_ALN ( ch_input_for_mapping.reads, ch_input_for_mapping.index )
+        // The reference FASTA is only needed to decode CRAM input, and the reads are always FASTQ here
+        BREWERY_ALN ( ch_input_for_mapping.reads, ch_input_for_mapping.index, [[], [], []] )
 
         SAMTOOLS_SORT_BREWERY ( BREWERY_ALN.out.bam, [[], [], []], '' )
         ch_mapped_lane_bam = SAMTOOLS_SORT_BREWERY.out.bam
