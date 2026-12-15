@@ -8,8 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Added`
 
 - [#1006](https://github.com/nf-core/eager/issues/1006) Added feature to shard fastqs before mapping, allowing more flexibility in parallelisation of mapping.
+- [#1200](https://github.com/nf-core/eager/pull/1200) Bedtools breadth of coverage (`BEDTOOLS_COVERAGE_BREADTH`) is now run alongside depth of coverage.
+- [#1200](https://github.com/nf-core/eager/pull/1200) Updated the usage and output documentation to the DSL2 version of the pipeline.
 
 ### `Fixed`
+
+- [#1200](https://github.com/nf-core/eager/pull/1200) The taxpasta table of runs with a single metagenomics sample is now named `<profiler>_taxpasta_table.tsv`, like that of runs with several samples.
+- [#1200](https://github.com/nf-core/eager/pull/1200) The warning about reference parameters being ignored when a reference sheet is supplied now checks the correct parameters.
+- [#1200](https://github.com/nf-core/eager/pull/1200) Replaced outdated parameter names in the parameter help texts.
 
 ### `Dependencies`
 
