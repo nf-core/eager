@@ -75,6 +75,16 @@
                         "git_sha": "796f2973ba567710522580d4d8e4ab18ce8a08cc",
                         "installed_by": ["modules"]
                     },
+                    "brewery/aln": {
+                        "branch": "master",
+                        "git_sha": "0be616ccf7fd91b2cd9c5d9105fd10621e0f9e90",
+                        "installed_by": ["modules"]
+                    },
+                    "brewery/index": {
+                        "branch": "master",
+                        "git_sha": "0be616ccf7fd91b2cd9c5d9105fd10621e0f9e90",
+                        "installed_by": ["modules"]
+                    },
                     "bwa/aln": {
                         "branch": "master",
                         "git_sha": "f5408179d4b14af7c2429fa5cf8ef1075b3a4071",

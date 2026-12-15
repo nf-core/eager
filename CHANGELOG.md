@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1006](https://github.com/nf-core/eager/issues/1006) Added feature to shard fastqs before mapping, allowing more flexibility in parallelisation of mapping.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Bedtools breadth of coverage (`BEDTOOLS_COVERAGE_BREADTH`) is now run alongside depth of coverage.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Updated the usage and output documentation to the DSL2 version of the pipeline.
+- [#1234](https://github.com/nf-core/eager/issues/1234) Added BreWeRY as an alternative mapper for ancient DNA (`--mapping_tool brewery`), with its damage model estimated from the reads by default.
 
 ### `Fixed`
 
