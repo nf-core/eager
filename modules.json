@@ -197,7 +197,7 @@
                     },
                     "haplogrep3/classify": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "3f525f1a045809fd0d7d342eca12daa695338247",
                         "installed_by": ["modules"]
                     },
                     "kraken2/kraken2": {
@@ -207,17 +207,17 @@
                     },
                     "krakenuniq/preloadedkrakenuniq": {
                         "branch": "master",
-                        "git_sha": "c578dba977c0ce72256de346cde6731045714313",
+                        "git_sha": "edbd0aaf909ce5ccc1022b9d462e338653be2b30",
                         "installed_by": ["modules"]
                     },
                     "malt/run": {
                         "branch": "master",
-                        "git_sha": "c4d0cf8a8dc293b806163dcfdd8cdd3b6a17a386",
+                        "git_sha": "ce1d18eb669b4fa2971a0c2703aee9de135e5198",
                         "installed_by": ["modules"]
                     },
                     "maltextract": {
                         "branch": "master",
-                        "git_sha": "bb3ab792823283f877b681b86115d2bdfd78124c",
+                        "git_sha": "82b55294665d2c05c6c05918af5a80e0f5631463",
                         "installed_by": ["modules"]
                     },
                     "mapad/index": {
@@ -232,12 +232,12 @@
                     },
                     "mapdamage2": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "80cdd20b1c3fcb07c9f476d8c948c056562b5543",
                         "installed_by": ["modules"]
                     },
                     "megan/rma2info": {
                         "branch": "master",
-                        "git_sha": "93327148f7cc1c43447266236883d048029af301",
+                        "git_sha": "07bd7a56bffe44ab85911a015c51ad5294c364a9",
                         "installed_by": ["modules"]
                     },
                     "metaphlan/metaphlan": {
@@ -247,7 +247,7 @@
                     },
                     "mtnucratio": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "ebdf443e56e25570fa03c0cbfcca8dc208271798",
                         "installed_by": ["modules"]
                     },
                     "multiqc": {
@@ -287,7 +287,7 @@
                     },
                     "prinseqplusplus": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "cf2381dccf6c49986a6e40b0b882b5fb890dba87",
                         "installed_by": ["modules"]
                     },
                     "qualimap/bamqc": {
@@ -362,7 +362,7 @@
                     },
                     "sexdeterrmine": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "5d1afecfcb60e52af46ec028b6ffc995a63501f2",
                         "installed_by": ["modules"]
                     },
                     "taxpasta/merge": {
