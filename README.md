@@ -78,6 +78,7 @@ Additional functionality contained by the pipeline currently includes:
 
 - Mitochondrial to Nuclear read ratio calculation (`MtNucRatioCalculator`)
 - Statistical sex determination of human individuals (`Sex.DetERRmine`)
+- Mitochondrial haplogroup classification of human individuals (`Haplogrep3`)
 - Depth and breadth of coverage of features of the reference genome (`bedtools`)
 
 #### Metagenomic Screening

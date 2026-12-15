@@ -32,6 +32,7 @@ include { METAGENOMICS                                        } from '../subwork
 include { ESTIMATE_CONTAMINATION                              } from '../subworkflows/local/estimate_contamination'
 include { CALCULATE_DAMAGE                                    } from '../subworkflows/local/calculate_damage'
 include { RUN_SEXDETERRMINE                                   } from '../subworkflows/local/run_sex_determination'
+include { CLASSIFY_MTDNA_HAPLOGROUP                           } from '../subworkflows/local/classify_mtdna_haplogroup'
 include { MERGE_LIBRARIES                                     } from '../subworkflows/local/merge_libraries'
 include { GENOTYPE                                            } from '../subworkflows/local/genotype'
 include { CONSENSUS_SEQUENCE                                  } from '../subworkflows/local/consensus_sequence'
@@ -557,7 +558,15 @@ workflow EAGER {
         )
     }
 
-
+    //
+    // SUBWORKFLOW: Run mtDNA Haplogroup Classification
+    //
+    if (params.run_mtdnahaplogroup) {
+        CLASSIFY_MTDNA_HAPLOGROUP(
+            GENOTYPE.out.vcf,
+            REFERENCE_INDEXING.out.mitochondrion_header,
+        )
+    }
 
     //
     // Collate and save software versions
