@@ -37,7 +37,7 @@
 - Post-mapping processing, statistics and conversion to bam (`samtools`)
 - Endogenous DNA and clonality calculation (`endorS.py`)
 - Ancient DNA C-to-T damage pattern visualisation (`DamageProfiler` or `mapDamage2`)
-- PCR duplicate removal (`DeDup` or `MarkDuplicates`)
+- PCR duplicate removal (`dedup-rs`, the successor of `DeDup`, or `MarkDuplicates`)
 - Post-mapping statistics and BAM quality control (`Qualimap`)
 - Library Complexity Estimation (`preseq`)
 - Overall pipeline statistics summaries (`MultiQC`)

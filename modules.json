@@ -120,9 +120,9 @@
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
-                    "dedup": {
+                    "deduprs": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "3a17fb4d7a0520e7a16782a8af3394d09ddefeb8",
                         "installed_by": ["modules"]
                     },
                     "eigenstratdatabasetools/eigenstratsnpcoverage": {

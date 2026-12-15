@@ -18,7 +18,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Replaced outdated parameter names in the parameter help texts.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Merged AdapterRemoval reads saved with `--preprocessing_savepreprocessedreads` are no longer named `<sample>_<library>_L<lane>_null.merged.fastq.gz`.
 
+### `Changed`
+
+- [#1269](https://github.com/nf-core/eager/issues/1269) `--deduplication_tool dedup` now runs [dedup-rs](https://github.com/apeltzer/dedup-rs), a Rust port of DeDup 0.13.0, instead of DeDup 0.12.9. The parameter value, the checks (merged paired-end reads only) and the output files stay the same. **This changes results**: merged reads mapped to opposite strands are no longer duplicates of each other, so fewer reads are removed (most of all at high depth, e.g. mitochondrial DNA), and secondary and supplementary alignments are passed through and not counted as duplicates.
+- The MALT logs are concatenated with the nf-core `find/concatenate` module (process `FIND_CONCATENATE_MALT`) instead of the deprecated `cat/cat` module. The file name is unchanged; the logs are now concatenated in the order of their file names.
+
 ### `Dependencies`
+
+- [#1269](https://github.com/nf-core/eager/issues/1269) Updated nf-core modules and subworkflows:
+
+| Module / subworkflow                                                        | Before       | Now                                               |
+| --------------------------------------------------------------------------- | ------------ | ------------------------------------------------- |
+| `dedup` replaced by `deduprs`                                               | DeDup 0.12.9 | dedup-rs 1.0.0                                    |
+| `cat/cat` (deprecated upstream) replaced by `find/concatenate`              | pigz 2.8     | coreutils 9.4, findutils 4.6.0, pigz 2.8          |
+| `bbmap/bbduk`                                                               | BBMap 40.06  | BBMap 40.06 (new module interface, rebuilt image) |
+| `multiqc`                                                                   | MultiQC 1.35 | MultiQC 1.35 (module tests only)                  |
+| `tabix/bgzip` (deprecated upstream, never called)                           | htslib 1.21  | removed                                           |
+| `utils_nextflow_pipeline`, `utils_nfcore_pipeline`, `utils_nfschema_plugin` | -            | latest; the `utils_nfcore_pipeline` patch is kept |
+| nf-schema plugin (needed by the new `utils_nfschema_plugin`)                | 2.7.3        | 3.1.0                                             |
+
+- `metaphlan/metaphlan` stays at MetaPhlAn 4.1.1: the nf-core module now runs MetaPhlAn 4.3, which needs a newer database than the one of the test profile and writes either the `.biom` or the profile file, not both.
 
 ### `Deprecated`
 

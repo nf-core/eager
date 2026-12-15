@@ -4,4 +4,4 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconda::dedup=0.12.9
+  - bioconda::dedup-rs=1.0.0

@@ -774,11 +774,15 @@ To speed up deduplication of large references, each BAM file is by default split
 
 [Picard](http://broadinstitute.github.io/picard/) is a toolkit for general BAM file manipulation with many different functions. nf-core/eager most visibly uses the 'markduplicates' tool, for the removal of exact PCR duplicates that can occur during library amplification and results in false inflated coverages (and overly-confident genotyping calls).
 
-#### DeDup
+#### DeDup (dedup-rs)
 
 [DeDup](https://github.com/apeltzer/DeDup) is a merged-read deduplication tool capable of performing merged-read deduplication on paired-end sequencing data in BAM files.
 In contrast to MarkDuplicates, which only considers the 5' position of a read, DeDup considers both ends of merged reads.
 It can therefore only be used on merged reads: `--deduplication_tool dedup` requires `--preprocessing_excludeunmerged`, and cannot be used on runs that include single-end data.
+
+`--deduplication_tool dedup` runs [dedup-rs](https://github.com/apeltzer/dedup-rs), a Rust port of DeDup 0.13.0 that keeps the same reads and is several times faster.
+Compared to DeDup 0.12, which earlier versions of nf-core/eager used, merged reads mapped to opposite strands are no longer duplicates of each other, so slightly fewer reads are removed, most of all at high depth (e.g. mitochondrial DNA).
+Secondary and supplementary alignments are kept as they are and not counted as duplicates.
 
 ### Final BAM files
 

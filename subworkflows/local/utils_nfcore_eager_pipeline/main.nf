@@ -280,7 +280,7 @@ def validateInputParameters() {
     if ( !params.fasta                                    && !params.fasta_sheet                    ) { exit 1, "[nf-core/eager] ERROR: Neither FASTA file --fasta nor reference sheet --fasta_sheet have been provided."}
     if ( params.fasta                                     && params.fasta_sheet                     ) { exit 1, "[nf-core/eager] ERROR: A FASTA file --fasta and a reference sheet --fasta_sheet have been provided. These parameters are mutually exclusive."}
     if ( params.preprocessing_adapterlist                 && params.preprocessing_skipadaptertrim   ) { log.warn("[nf-core/eager] WARNING: --preprocessing_skipadaptertrim will override --preprocessing_adapterlist. Adapter trimming will be skipped!") }
-    if ( params.deduplication_tool == 'dedup'             && ! params.preprocessing_excludeunmerged ) { exit 1, "[nf-core/eager] ERROR: Dedup can only be used on collapsed (i.e. merged) PE reads without singletons. If you want to use Dedup, please provide --preprocessing_excludeunmerged. For all other cases, please set --deduplication_tool to 'markduplicates'."}
+    if ( params.deduplication_tool == 'dedup'             && ! params.preprocessing_excludeunmerged ) { exit 1, "[nf-core/eager] ERROR: DeDup (dedup-rs) can only be used on collapsed (i.e. merged) PE reads without singletons. If you want to use DeDup, please provide --preprocessing_excludeunmerged. For all other cases, please set --deduplication_tool to 'markduplicates'."}
     if ( params.bamfiltering_retainunmappedgenomicbam     && params.bamfiltering_mappingquality > 0 ) { exit 1, ("[nf-core/eager] ERROR: You cannot both retain unmapped reads and perform quality filtering, as unmapped reads have a mapping quality of 0. Pick one or the other functionality.") }
     if ( params.bamfiltering_retainunmappedgenomicbam     && ((params.bamfiltering_genomicbamfilterflag as Integer) & 4) != 0 ) { exit 1, ("[nf-core/eager] ERROR: You cannot both retain unmapped reads with --bamfiltering_retainunmappedgenomicbam and remove them with --bamfiltering_genomicbamfilterflag ${params.bamfiltering_genomicbamfilterflag}, as this flag includes 4 (read unmapped). Pick one or the other functionality.") }
     if ( params.bamfiltering_generatefastq                && ! params.run_bamfiltering              ) { exit 1, ("[nf-core/eager] ERROR: --bamfiltering_generatefastq will NOT generate a fastq file unless BAM filtering is turned on with `--run_bamfiltering`") }
@@ -369,7 +369,7 @@ def toolCitationText() {
 
     def text_deduplication = [
         "PCR duplicates were removed with",
-        params.deduplication_tool == "dedup" ? "DeDup (Peltzer et al. 2016)." : "Picard MarkDuplicates (Broad Institute 2019).",
+        params.deduplication_tool == "dedup" ? "dedup-rs (Peltzer 2026), a port of DeDup (Peltzer et al. 2016)." : "Picard MarkDuplicates (Broad Institute 2019).",
     ].join(' ').trim()
 
     def text_mapstats = [
@@ -474,6 +474,7 @@ def toolBibliographyText() {
         params.mapping_tool == "mapad" ? "<li>Heide, J. C., & Kelso, J. (2025). mpieva/mapAD [Computer software]. Zenodo. doi: <a href='https://doi.org/10.5281/zenodo.7836925'>10.5281/zenodo.7836925</a></li>" : "",
         "<li>Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis, G., Durbin, R., & 1000 Genome Project Data Processing Subgroup. (2009). The Sequence Alignment/Map format and SAMtools. Bioinformatics, 25(16), 2078–2079. doi: <a href='https://doi.org/10.1093/bioinformatics/btp352'>10.1093/bioinformatics/btp352</a></li>",
         !params.fasta_fai || !params.fasta_dict || !params.fasta_mapperindexdir || (!params.skip_deduplication && params.deduplication_tool != "dedup") ? "<li>Broad Institute (2019). Picard Toolkit. URL: <a href='https://broadinstitute.github.io/picard/'>https://broadinstitute.github.io/picard/</a></li>" : "",
+        !params.skip_deduplication && params.deduplication_tool == "dedup" ? "<li>Peltzer, A. (2026). dedup-rs: merged-read aware PCR duplicate removal for ancient DNA. URL: <a href='https://github.com/apeltzer/dedup-rs'>https://github.com/apeltzer/dedup-rs</a></li>" : "",
         params.mapping_tool == "circularmapper" || (!params.skip_deduplication && params.deduplication_tool == "dedup") || params.run_mtnucratio ? "<li>Peltzer, A., Jäger, G., Herbig, A., Seitz, A., Kniep, C., Krause, J., & Nieselt, K. (2016). EAGER: efficient ancient genome reconstruction. Genome Biology, 17(1), 60. doi: <a href='https://doi.org/10.1186/s13059-016-0918-z'>10.1186/s13059-016-0918-z</a></li>" : "",
     ].join(' ').trim()
 

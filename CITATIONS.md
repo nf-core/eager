@@ -68,7 +68,9 @@
 
   > pysam developers. Pysam: a Python module for reading and manipulating files in the SAM/BAM format. GitHub Repository: [https://github.com/pysam-developers/pysam](https://github.com/pysam-developers/pysam)
 
-- [DeDup](https://doi.org/10.1186/s13059-016-0918-z)
+- [dedup-rs](https://github.com/apeltzer/dedup-rs), a port of [DeDup](https://doi.org/10.1186/s13059-016-0918-z)
+
+  > Peltzer, A. (2026). dedup-rs: merged-read aware PCR duplicate removal for ancient DNA. GitHub Repository: [https://github.com/apeltzer/dedup-rs](https://github.com/apeltzer/dedup-rs)
 
   > Peltzer, A., Jäger, G., Herbig, A., Seitz, A., Kniep, C., Krause, J., & Nieselt, K. (2016). EAGER: efficient ancient genome reconstruction. Genome Biology, 17(1), 1–14. doi: [10.1186/s13059-016-0918-z](https://doi.org/10.1186/s13059-016-0918-z)
 
