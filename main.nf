@@ -45,9 +45,6 @@ params {
     fasta_largeref: Boolean
     save_reference: Boolean
     fasta_sheet: String?
-    genome: String?
-    igenomes_base: String
-    igenomes_ignore: Boolean
     fasta_circular_target: String?
     fasta_circularmapper_elongationfactor: Integer
     fasta_circularmapper_elongatedfasta: String?
