@@ -195,14 +195,11 @@
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_sorted.flagstat",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_sorted.flagstat",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_sorted.flagstat",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.biom",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.bowtie2out.txt",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.mapout.bz2",
                 "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_profile.txt",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.biom",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.bowtie2out.txt",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.mapout.bz2",
                 "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_profile.txt",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.biom",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.bowtie2out.txt",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.mapout.bz2",
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_profile.txt",
                 "metaphlan_taxpasta_table.tsv",
                 "ar_length_count_plot_All.txt",
@@ -482,7 +479,7 @@
                     "gatk": "3.5-0-g36282e4"
                 },
                 "METAPHLAN_METAPHLAN": {
-                    "metaphlan": "4.1.1"
+                    "metaphlan": 4.3
                 },
                 "MULTIVCFANALYZER": {
                     "multivcfanalyzer": "0.89.0",
@@ -746,17 +743,14 @@
     "metagenomics": {
         "content": [
             [
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.bowtie2out.txt:md5,425fb9641154896ccadc44225cd91865",
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_profile.txt:md5,f97d4768259fbe1bab54b4f98736db0f",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.bowtie2out.txt:md5,0387726acd3919b086534e2bac18b04f",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_profile.txt:md5,4981b0c8f7da1b43f61d66eda3507994",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.bowtie2out.txt:md5,7b7855eb48245bcc1d42a12d95f72828",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_profile.txt:md5,972eae17173668cc544f1d4e46af1ffb"
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.mapout.bz2:md5,bfe44f6f0901e42389f823dbf169ff98",
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause_profile.txt:md5,5992f342fc532bccd8b068aedd562f8a",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.mapout.bz2:md5,e924e44036e588a9803a2e5da1a34b31",
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_profile.txt:md5,4da7ae7d700cfe63a72ec2c7b761b275",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.mapout.bz2:md5,00334cbf59386eeb7da453e11ebd14f6",
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_profile.txt:md5,083dc9610fa6b0469b1bf551f0ca02d5"
             ],
             [
-                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause.biom",
-                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause.biom",
-                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause.biom",
                 "metaphlan_taxpasta_table.tsv"
             ]
         ],
