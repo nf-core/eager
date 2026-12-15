@@ -1,0 +1,3 @@
+sample_id,library_id,lane,colour_chemistry,pairment,strandedness,damage_treatment,r1,r2,bam,bam_reference_id
+JK2782,lib1,1,4,paired,double,none,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2782_TGGCCGATCAACGA_L007_R1_001.fastq.gz.tengrand.fq.gz,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2782_TGGCCGATCAACGA_L007_R2_001.fastq.gz.tengrand.fq.gz,,
+JK2802,lib1,2,4,single,single,none,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2802_AGAATAACCTACCA_L008_R1_001.fastq.gz.tengrand.fq.gz,,,
