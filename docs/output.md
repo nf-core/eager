@@ -164,6 +164,8 @@ The resulting FASTQ files will only be present in your results directory if you 
 
 The resulting FASTQ files will only be present in your results directory if you run with `--preprocessing_savepreprocessedreads`. The various log files should always be present if fastp has been run.
 
+If poly-X trimming is turned on (`--preprocessing_fastp_polyxfilter_minlength` above 0), the `.json` and `.log` files additionally give the number of reads and bases that were poly-X trimmed; fastp reports no such numbers for poly-G trimming, where only the command line stored in these files shows whether it was on (`--trim_poly_g`) or off (`--disable_trim_poly_g`).
+
 ### Mapping
 
 #### BWA
