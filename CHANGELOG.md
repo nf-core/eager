@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Changed`
 
 - [#1157](https://github.com/nf-core/eager/issues/1157) The default branch of the pipeline will be `main` instead of `master` from this release on: `manifest.defaultBranch`, the schema `$id`s and links to the repository now point to `main`.
+- [#918](https://github.com/nf-core/eager/issues/918) Updated the metro map to the tools of version 3, and fixed the misspelled `preferred-citation` key and the article link in `CITATION.cff`.
 
 ### `Dependencies`
 
