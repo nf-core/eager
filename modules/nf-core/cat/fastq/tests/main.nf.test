@@ -11,12 +11,9 @@ nextflow_process {
     test("test_cat_fastq_single_end") {
 
         when {
-            params {
-                outdir   = "$outputDir"
-            }
             process {
                 """
-                input[0] = Channel.of([
+                input[0] = channel.of([
                     [ id:'test', single_end:true ], // meta map
                     [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
                     file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)]
@@ -36,12 +33,9 @@ nextflow_process {
     test("test_cat_fastq_paired_end") {
 
         when {
-            params {
-                outdir   = "$outputDir"
-            }
             process {
                 """
-                input[0] = Channel.of([
+                input[0] = channel.of([
                     [ id:'test', single_end:false ], // meta map
                     [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
                     file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true),
@@ -63,12 +57,9 @@ nextflow_process {
     test("test_cat_fastq_single_end_same_name") {
 
         when {
-            params {
-                outdir   = "$outputDir"
-            }
             process {
                 """
-                input[0] = Channel.of([
+                input[0] = channel.of([
                     [ id:'test', single_end:true ], // meta map
                     [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
                     file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true)]
@@ -88,12 +79,9 @@ nextflow_process {
     test("test_cat_fastq_paired_end_same_name") {
 
         when {
-            params {
-                outdir   = "$outputDir"
-            }
             process {
                 """
-                input[0] = Channel.of([
+                input[0] = channel.of([
                     [ id:'test', single_end:false ], // meta map
                     [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
                     file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true),
@@ -112,15 +100,70 @@ nextflow_process {
         }
     }
 
+    test("test_cat_fastq_single_end_uncompressed") {
+
+        def test_1
+        def test_2
+        setup {
+            // params.modules_testdata_base_path is null outside the process string, so use the same env var and default as tests/config/nf-test.config
+            def modules_testdata_base_path = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'
+            test_1 = extract(modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', path: 'test_1.fastq')
+            test_2 = extract(modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', path: 'test_2.fastq')
+        }
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test', single_end:true ], [ file('${test_1}'), file('${test_2}') ] ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_paired_end_uncompressed") {
+
+        def test_1
+        def test_2
+        def test2_1
+        def test2_2
+        setup {
+            // params.modules_testdata_base_path is null outside the process string, so use the same env var and default as tests/config/nf-test.config
+            def modules_testdata_base_path = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'
+            test_1 = extract(modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', path: 'test_1.fastq')
+            test_2 = extract(modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', path: 'test_2.fastq')
+            test2_1 = extract(modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test2_1.fastq.gz', path: 'test2_1.fastq')
+            test2_2 = extract(modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test2_2.fastq.gz', path: 'test2_2.fastq')
+        }
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test', single_end:false ], [ file('${test_1}'), file('${test_2}'), file('${test2_1}'), file('${test2_2}') ] ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
     test("test_cat_fastq_single_end_single_file") {
 
         when {
-            params {
-                outdir   = "$outputDir"
-            }
             process {
                 """
-                input[0] = Channel.of([
+                input[0] = channel.of([
                     [ id:'test', single_end:true ], // meta map
                     [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true)]
                 ])
@@ -132,6 +175,217 @@ nextflow_process {
             assertAll(
                 { assert process.success },
                 { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_single_end - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:true ], // meta map
+                    [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)]
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_paired_end - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:false ], // meta map
+                    [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test2_1.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test2_2.fastq.gz', checkIfExists: true)]
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_single_end_same_name - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:true ], // meta map
+                    [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true)]
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_paired_end_same_name - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:false ], // meta map
+                    [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)]
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_single_end_single_file - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:true ], // meta map
+                    [ file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true)]
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_single_end_no_files") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:true ], // meta map
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert snapshot((process.stdout + process.stderr).find { it.contains("-- Check script") }.split(" -- Check script")[0]).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_paired_end_no_files") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:false ], // meta map
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert snapshot((process.stdout + process.stderr).find { it.contains("-- Check script") }.split(" -- Check script")[0]).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_single_end_no_files - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:true ], // meta map
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert snapshot((process.stdout + process.stderr).find { it.contains("-- Check script") }.split(" -- Check script")[0]).match() }
+            )
+        }
+    }
+
+    test("test_cat_fastq_paired_end_no_files - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:false ], // meta map
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert snapshot((process.stdout + process.stderr).find { it.contains("-- Check script") }.split(" -- Check script")[0]).match() }
             )
         }
     }

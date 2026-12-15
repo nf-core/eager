@@ -110,7 +110,7 @@
             "sexdeterrmine_snp_bed": {
                 "type": "string",
                 "format": "file-path",
-                "pattern": "^\\S+\\.bed?(\\.gz)$",
+                "pattern": "^\\S+\\.bed(\\.gz)?$",
                 "exists": true,
                 "errorMessage": "SNP capture bed files for SexDetERRmine must not contain any spaces and have file extensions '.bed' or '.bed.gz'."
             },

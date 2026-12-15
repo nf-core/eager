@@ -90,10 +90,6 @@
                 "length-distribution-Forward.txt",
                 "length-distribution-Reverse.txt",
                 "llms-full.txt",
-                "mapdamage-fiveprime_misinc_plot.txt",
-                "mapdamage-length-distribution-Forward.txt",
-                "mapdamage-length-distribution-Reverse.txt",
-                "mapdamage-threeprime_misinc_plot.txt",
                 "multiqc.log",
                 "multiqc.parquet",
                 "multiqc_bcftools_stats.txt",
@@ -101,11 +97,15 @@
                 "multiqc_damageprofiler_metrics.txt",
                 "multiqc_data.json",
                 "multiqc_general_stats.txt",
+                "multiqc_qualimap_bamqc_genome_results.txt",
                 "multiqc_samtools_flagstat.txt",
                 "multiqc_software_versions.txt",
                 "multiqc_sources.txt",
                 "preseq.txt",
                 "preseq_complexity_plot_molecules.txt",
+                "qualimap_coverage_histogram.txt",
+                "qualimap_gc_content.txt",
+                "qualimap_genome_fraction.txt",
                 "samtools-flagstat-pct-table.txt",
                 "samtools-flagstat-table.txt",
                 "threeprime_misinc_plot.txt",
@@ -121,11 +121,10 @@
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
-                "mapdamage-fiveprime_misinc_plot.pdf",
-                "mapdamage-length-distribution-Forward.pdf",
-                "mapdamage-length-distribution-Reverse.pdf",
-                "mapdamage-threeprime_misinc_plot.pdf",
                 "preseq_complexity_plot_molecules.pdf",
+                "qualimap_coverage_histogram.pdf",
+                "qualimap_gc_content.pdf",
+                "qualimap_genome_fraction.pdf",
                 "samtools-flagstat-pct-table.pdf",
                 "samtools-flagstat-table.pdf",
                 "threeprime_misinc_plot.pdf",
@@ -141,11 +140,10 @@
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
-                "mapdamage-fiveprime_misinc_plot.png",
-                "mapdamage-length-distribution-Forward.png",
-                "mapdamage-length-distribution-Reverse.png",
-                "mapdamage-threeprime_misinc_plot.png",
                 "preseq_complexity_plot_molecules.png",
+                "qualimap_coverage_histogram.png",
+                "qualimap_gc_content.png",
+                "qualimap_genome_fraction.png",
                 "samtools-flagstat-pct-table.png",
                 "samtools-flagstat-table.png",
                 "threeprime_misinc_plot.png",
@@ -161,11 +159,10 @@
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
-                "mapdamage-fiveprime_misinc_plot.svg",
-                "mapdamage-length-distribution-Forward.svg",
-                "mapdamage-length-distribution-Reverse.svg",
-                "mapdamage-threeprime_misinc_plot.svg",
                 "preseq_complexity_plot_molecules.svg",
+                "qualimap_coverage_histogram.svg",
+                "qualimap_gc_content.svg",
+                "qualimap_genome_fraction.svg",
                 "samtools-flagstat-pct-table.svg",
                 "samtools-flagstat-table.svg",
                 "threeprime_misinc_plot.svg",
@@ -193,7 +190,7 @@
     "genotyping": {
         "content": [
             [
-                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,d8d225da168bc52a01957fc4f38c8dd6"
+                "JK2782_Mammoth_MT_Krause.bcftools_stats.txt:md5,c2bb7333bf154fa18271ae7d09129648"
             ],
             [
                 "JK2782_Mammoth_MT_Krause.vcf.gz.tbi"
@@ -209,7 +206,7 @@
         "content": [
             {
                 "BCFTOOLS_STATS_GENOTYPING": {
-                    "bcftools": 1.18
+                    "bcftools": 1.25
                 },
                 "BUILD_INTERVALS": {
                     "gawk": "5.1.0"
@@ -224,55 +221,61 @@
                     "endorspy": 1.3
                 },
                 "GATK4_HAPLOTYPECALLER": {
-                    "gatk4": "4.5.0.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "PICARD_CREATESEQUENCEDICTIONARY": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PICARD_MARKDUPLICATES": {
-                    "picard": "3.1.1"
+                    "picard": "3.5.0"
                 },
                 "PRESEQ_CCURVE": {
-                    "preseq": "3.1.1"
+                    "preseq": "3.2.0"
                 },
                 "QUALIMAP_BAMQC_NOBED": {
                     "qualimap": 2.3
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.18
-                },
-                "SAMTOOLS_INDEX_BAM_INPUT": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_DEDUPPED": {
-                    "samtools": 1.18
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT_MERGED_LIBRARIES": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW": {
-                    "samtools": 1.18
+                    "samtools": 1.25
                 },
                 "Workflow": {
                     "nf-core/eager": "v3.0.0dev"
@@ -331,10 +334,6 @@
                 "length-distribution-Forward.txt",
                 "length-distribution-Reverse.txt",
                 "llms-full.txt",
-                "mapdamage-fiveprime_misinc_plot.txt",
-                "mapdamage-length-distribution-Forward.txt",
-                "mapdamage-length-distribution-Reverse.txt",
-                "mapdamage-threeprime_misinc_plot.txt",
                 "multiqc.log",
                 "multiqc.parquet",
                 "multiqc_bcftools_stats.txt",
@@ -342,11 +341,15 @@
                 "multiqc_damageprofiler_metrics.txt",
                 "multiqc_data.json",
                 "multiqc_general_stats.txt",
+                "multiqc_qualimap_bamqc_genome_results.txt",
                 "multiqc_samtools_flagstat.txt",
                 "multiqc_software_versions.txt",
                 "multiqc_sources.txt",
                 "preseq.txt",
                 "preseq_complexity_plot_molecules.txt",
+                "qualimap_coverage_histogram.txt",
+                "qualimap_gc_content.txt",
+                "qualimap_genome_fraction.txt",
                 "samtools-flagstat-pct-table.txt",
                 "samtools-flagstat-table.txt",
                 "threeprime_misinc_plot.txt",
@@ -362,11 +365,10 @@
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
-                "mapdamage-fiveprime_misinc_plot.pdf",
-                "mapdamage-length-distribution-Forward.pdf",
-                "mapdamage-length-distribution-Reverse.pdf",
-                "mapdamage-threeprime_misinc_plot.pdf",
                 "preseq_complexity_plot_molecules.pdf",
+                "qualimap_coverage_histogram.pdf",
+                "qualimap_gc_content.pdf",
+                "qualimap_genome_fraction.pdf",
                 "samtools-flagstat-pct-table.pdf",
                 "samtools-flagstat-table.pdf",
                 "threeprime_misinc_plot.pdf",
@@ -382,11 +384,10 @@
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
-                "mapdamage-fiveprime_misinc_plot.png",
-                "mapdamage-length-distribution-Forward.png",
-                "mapdamage-length-distribution-Reverse.png",
-                "mapdamage-threeprime_misinc_plot.png",
                 "preseq_complexity_plot_molecules.png",
+                "qualimap_coverage_histogram.png",
+                "qualimap_gc_content.png",
+                "qualimap_genome_fraction.png",
                 "samtools-flagstat-pct-table.png",
                 "samtools-flagstat-table.png",
                 "threeprime_misinc_plot.png",
@@ -402,11 +403,10 @@
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
-                "mapdamage-fiveprime_misinc_plot.svg",
-                "mapdamage-length-distribution-Forward.svg",
-                "mapdamage-length-distribution-Reverse.svg",
-                "mapdamage-threeprime_misinc_plot.svg",
                 "preseq_complexity_plot_molecules.svg",
+                "qualimap_coverage_histogram.svg",
+                "qualimap_gc_content.svg",
+                "qualimap_genome_fraction.svg",
                 "samtools-flagstat-pct-table.svg",
                 "samtools-flagstat-table.svg",
                 "threeprime_misinc_plot.svg",

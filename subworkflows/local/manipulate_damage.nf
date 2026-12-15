@@ -21,7 +21,6 @@ workflow MANIPULATE_DAMAGE {
     ch_pmd_masking         // [ [ meta ], masked_fasta, bed_for_masking ]
 
     main:
-    ch_versions              = Channel.empty()
     ch_rescaled_bams         = Channel.empty()
     ch_pmd_filtered_bams     = Channel.empty()
     ch_trimmed_bams          = Channel.empty()
@@ -41,7 +40,7 @@ workflow MANIPULATE_DAMAGE {
         }
         .combine( ch_refs, by: 0 ) // [ [combine_meta], [meta], bam, bai, [ref_meta], fasta ]
 
-    if ( params.run_mapdamage_rescaling ) {
+    if ( params.run_damagemanipulation_rescale ) {
         ch_mapdamage_prep = ch_input_for_damage_manipulation
             .branch {
                 ignore_me, meta, bam, bai, ref_meta, fasta ->
@@ -63,18 +62,16 @@ workflow MANIPULATE_DAMAGE {
             }
 
         MAPDAMAGE2( ch_mapdamage_input.bam, ch_mapdamage_input.fasta )
-        ch_versions       = ch_versions.mix( MAPDAMAGE2.out.versions.first() )
 
         SAMTOOLS_INDEX_DAMAGE_RESCALED( MAPDAMAGE2.out.rescaled )
-        ch_versions       = ch_versions.mix( SAMTOOLS_INDEX_DAMAGE_RESCALED.out.versions.first() )
-        ch_rescaled_index = params.fasta_largeref ? SAMTOOLS_INDEX_DAMAGE_RESCALED.out.csi : SAMTOOLS_INDEX_DAMAGE_RESCALED.out.bai
+        ch_rescaled_index = SAMTOOLS_INDEX_DAMAGE_RESCALED.out.index
 
         // TODO When adding library-level data merging pre-genotyping, make sure that rescaled bams are not merged in any way as the underlying damage model could differ between libraries
         ch_rescaled_bams  = MAPDAMAGE2.out.rescaled.join(ch_rescaled_index)
             .mix(ch_skip_rescale) // Should these be mixed actually, or excluded? Might not make sense to take rescaled and non-rescaled bams togetehr for anything downstream.
     }
 
-    if ( params.run_pmd_filtering ) {
+    if ( params.run_damagemanipulation_pmdfilter ) {
         ch_masking_prep = ch_pmd_masking
                     .combine( ch_fasta, by: 0 ) // [ [meta], masked_fasta, bed, fasta ]
                     .branch {
@@ -93,7 +90,6 @@ workflow MANIPULATE_DAMAGE {
 
         BEDTOOLS_MASKFASTA( ch_masking_input.bed, ch_masking_input.fasta )
         ch_masking_output = BEDTOOLS_MASKFASTA.out.fasta
-        ch_versions       = ch_versions.mix( BEDTOOLS_MASKFASTA.out.versions.first() )
 
         ch_already_masked = ch_masking_prep.alreadymasked
                     .map {
@@ -122,22 +118,19 @@ workflow MANIPULATE_DAMAGE {
                         fasta: fasta
                     }
 
-        PMDTOOLS_FILTER( ch_pmdtools_input.bam, params.damage_manipulation_pmdtools_threshold, ch_pmdtools_input.fasta )
-        ch_versions       = ch_versions.mix( PMDTOOLS_FILTER.out.versions.first() )
+        PMDTOOLS_FILTER( ch_pmdtools_input.bam, params.damagemanipulation_pmdfilter_threshold, ch_pmdtools_input.fasta )
 
         SAMTOOLS_INDEX_DAMAGE_FILTERED( PMDTOOLS_FILTER.out.bam )
-        ch_versions       = ch_versions.mix( SAMTOOLS_INDEX_DAMAGE_FILTERED.out.versions.first() )
-        ch_filtered_index = params.fasta_largeref ? SAMTOOLS_INDEX_DAMAGE_FILTERED.out.csi : SAMTOOLS_INDEX_DAMAGE_FILTERED.out.bai
+        ch_filtered_index = SAMTOOLS_INDEX_DAMAGE_FILTERED.out.index
 
         ch_pmd_filtered_bams = PMDTOOLS_FILTER.out.bam.join( ch_filtered_index )
 
         SAMTOOLS_FLAGSTAT_DAMAGE_FILTERED( ch_pmd_filtered_bams )
         ch_pmd_filtered_flagstat = SAMTOOLS_FLAGSTAT_DAMAGE_FILTERED.out.flagstat
-        ch_versions              = ch_versions.mix( SAMTOOLS_FLAGSTAT_DAMAGE_FILTERED.out.versions.first() )
     }
 
-    if ( params.run_trim_bam ) {
-        if ( params.run_pmd_filtering ) {
+    if ( params.run_damagemanipulation_bamutils ) {
+        if ( params.run_damagemanipulation_pmdfilter ) {
             ch_to_trim = ch_pmd_filtered_bams
                 .map{
                     meta, bam, bai ->
@@ -154,17 +147,15 @@ workflow MANIPULATE_DAMAGE {
         ch_trimbam_input = ch_to_trim
             .map {
                 meta, bam ->
-                    def trim_left  = meta.strandedness == 'single' ? ( meta.damage_treatment == 'none' ? params.damage_manipulation_bamutils_trim_single_stranded_none_udg_left  : meta.damage_treatment == 'half' ? params.damage_manipulation_bamutils_trim_single_stranded_half_udg_left  : 0 ) : ( meta.damage_treatment == 'none' ? params.damage_manipulation_bamutils_trim_double_stranded_none_udg_left  : meta.damage_treatment == 'half' ? params.damage_manipulation_bamutils_trim_double_stranded_half_udg_left  : 0 )
-                    def trim_right = meta.strandedness == 'single' ? ( meta.damage_treatment == 'none' ? params.damage_manipulation_bamutils_trim_single_stranded_none_udg_right : meta.damage_treatment == 'half' ? params.damage_manipulation_bamutils_trim_single_stranded_half_udg_right : 0 ) : ( meta.damage_treatment == 'none' ? params.damage_manipulation_bamutils_trim_double_stranded_none_udg_right : meta.damage_treatment == 'half' ? params.damage_manipulation_bamutils_trim_double_stranded_half_udg_right : 0 )
+                    def trim_left  = meta.strandedness == 'single' ? ( meta.damage_treatment == 'none' ? params.damagemanipulation_bamutils_trim_single_stranded_none_udg_left  : meta.damage_treatment == 'half' ? params.damagemanipulation_bamutils_trim_single_stranded_half_udg_left  : 0 ) : ( meta.damage_treatment == 'none' ? params.damagemanipulation_bamutils_trim_double_stranded_none_udg_left  : meta.damage_treatment == 'half' ? params.damagemanipulation_bamutils_trim_double_stranded_half_udg_left  : 0 )
+                    def trim_right = meta.strandedness == 'single' ? ( meta.damage_treatment == 'none' ? params.damagemanipulation_bamutils_trim_single_stranded_none_udg_right : meta.damage_treatment == 'half' ? params.damagemanipulation_bamutils_trim_single_stranded_half_udg_right : 0 ) : ( meta.damage_treatment == 'none' ? params.damagemanipulation_bamutils_trim_double_stranded_none_udg_right : meta.damage_treatment == 'half' ? params.damagemanipulation_bamutils_trim_double_stranded_half_udg_right : 0 )
                 [ meta, bam, trim_left, trim_right ]
             }
 
         BAMUTIL_TRIMBAM( ch_trimbam_input )
-        ch_versions      = ch_versions.mix( BAMUTIL_TRIMBAM.out.versions.first() )
 
         SAMTOOLS_INDEX_DAMAGE_TRIMMED( BAMUTIL_TRIMBAM.out.bam )
-        ch_versions      = ch_versions.mix( SAMTOOLS_INDEX_DAMAGE_TRIMMED.out.versions.first() )
-        ch_trimmed_index = params.fasta_largeref ? SAMTOOLS_INDEX_DAMAGE_TRIMMED.out.csi : SAMTOOLS_INDEX_DAMAGE_TRIMMED.out.bai
+        ch_trimmed_index = SAMTOOLS_INDEX_DAMAGE_TRIMMED.out.index
 
         ch_trimmed_bams  = BAMUTIL_TRIMBAM.out.bam.join( ch_trimmed_index )
     }
@@ -174,5 +165,4 @@ workflow MANIPULATE_DAMAGE {
     filtered = ch_pmd_filtered_bams     // [ meta, bam, bai ]
     trimmed  = ch_trimmed_bams          // [ meta, bam, bai ]
     flagstat = ch_pmd_filtered_flagstat // [ meta, flagstat ]
-    versions = ch_versions
 }

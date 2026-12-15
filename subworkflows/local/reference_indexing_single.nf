@@ -20,8 +20,6 @@ workflow REFERENCE_INDEXING_SINGLE {
 
     main:
 
-    ch_versions = Channel.empty()
-
     def fasta_ext = grabUngzippedExtension(fasta)
     def clean_name = fasta.name.toString() - fasta_ext
 
@@ -30,15 +28,13 @@ workflow REFERENCE_INDEXING_SINGLE {
         ch_gz_ref = Channel.fromPath(fasta).map{[[id: clean_name], it]}
         GUNZIP_FASTA ( ch_gz_ref )
         ch_ungz_ref = GUNZIP_FASTA.out.gunzip
-        ch_versions = ch_versions.mix( GUNZIP_FASTA.out.versions.first())
     } else {
         ch_ungz_ref = Channel.fromPath(fasta).map{[[id: clean_name], it ]}
     }
 
     // Generate FAI if not supplied, and if supplied generate meta ID
     if ( !fasta_fai ) {
-        ch_fasta_fai = SAMTOOLS_FAIDX ( ch_ungz_ref, [ [], [] ] ).fai.map{[ [id: clean_name - '.fai'], it[1] ] }
-        ch_versions = ch_versions.mix( SAMTOOLS_FAIDX.out.versions.first())
+        ch_fasta_fai = SAMTOOLS_FAIDX ( ch_ungz_ref.map{ meta, ref_fasta -> [ meta, ref_fasta, [] ] }, false ).fai.map{[ [id: clean_name - '.fai'], it[1] ] }
     } else {
         ch_fasta_fai = Channel.fromPath(fasta_fai).map{[[id: clean_name], it ]}
     }
@@ -46,7 +42,6 @@ workflow REFERENCE_INDEXING_SINGLE {
     // Generate DICT if not supplied, and if supplied generate meta
     if ( !fasta_dict ) {
         ch_fasta_dict = PICARD_CREATESEQUENCEDICTIONARY ( ch_ungz_ref ).reference_dict.map{[ [id: clean_name - '.fai'], it[1] ] }
-        ch_versions = ch_versions.mix( PICARD_CREATESEQUENCEDICTIONARY.out.versions.first())
     } else {
         ch_fasta_dict = Channel.fromPath(fasta_dict).map{[[id: clean_name], it ]}
     }
@@ -55,8 +50,7 @@ workflow REFERENCE_INDEXING_SINGLE {
     if ( params.mapping_tool == 'bwaaln' || params.mapping_tool == 'bwamem' || params.mapping_tool == 'circularmapper' ){
 
         if ( !fasta_mapperindexdir ) {
-            ch_fasta_mapperindexdir = BWA_INDEX ( ch_ungz_ref ).index
-            // ch_versions = ch_versions.mix( BWA_INDEX.out.versions_bwa.first())
+            ch_fasta_mapperindexdir = BWA_INDEX ( ch_ungz_ref, [] ).index
         } else {
             ch_fasta_mapperindexdir = Channel.fromPath(fasta_mapperindexdir).map{[[id: clean_name], it ]}
         }
@@ -65,7 +59,6 @@ workflow REFERENCE_INDEXING_SINGLE {
 
         if ( !fasta_mapperindexdir ) {
             ch_fasta_mapperindexdir = BOWTIE2_BUILD ( ch_ungz_ref ).index
-            ch_versions = ch_versions.mix( BOWTIE2_BUILD.out.versions.first())
         } else {
             ch_fasta_mapperindexdir = Channel.fromPath(fasta_mapperindexdir).map{[[id: clean_name], it ]}
         }
@@ -74,7 +67,6 @@ workflow REFERENCE_INDEXING_SINGLE {
 
         if ( !fasta_mapperindexdir ) {
             ch_fasta_mapperindexdir = MAPAD_INDEX ( ch_ungz_ref ).index
-            ch_versions = ch_versions.mix( MAPAD_INDEX.out.versions.first())
         } else {
             ch_fasta_mapperindexdir = Channel.fromPath(fasta_mapperindexdir).map{[[id: clean_name], it ]}
         }
@@ -88,9 +80,9 @@ workflow REFERENCE_INDEXING_SINGLE {
                                 .join(ch_fasta_mapperindexdir, failOnMismatch: true)
                                 .map{
                                     meta, fasta_, fai, dict, mapper_index ->
-                                    def contamination_estimation_angsd_hapmap = params.contamination_estimation_angsd_hapmap != null ? file( params.contamination_estimation_angsd_hapmap, checkIfExists: true ) : ""
-                                    def pmd_masked_fasta                      = params.damage_manipulation_pmdtools_masked_reference != null ? file(params.damage_manipulation_pmdtools_masked_reference, checkIfExists: true ) : ""
-                                    def pmd_bed_for_masking                   = params.damage_manipulation_pmdtools_reference_mask != null ? file(params.damage_manipulation_pmdtools_reference_mask, checkIfExists: true ) : ""
+                                    def contamination_estimation_angsd_hapmap = params.contaminationestimation_angsd_hapmap != null ? file( params.contaminationestimation_angsd_hapmap, checkIfExists: true ) : ""
+                                    def pmd_masked_fasta                      = params.damagemanipulation_pmdfilter_masked_reference != null ? file(params.damagemanipulation_pmdfilter_masked_reference, checkIfExists: true ) : ""
+                                    def pmd_bed_for_masking                   = params.damagemanipulation_pmdfilter_reference_mask != null ? file(params.damagemanipulation_pmdfilter_reference_mask, checkIfExists: true ) : ""
                                     def capture_bed                           = params.snpcapture_bed != null ? file(params.snpcapture_bed, checkIfExists: true ) : ""
                                     def pileupcaller_bed                      = params.genotyping_pileupcaller_bedfile != null ? file(params.genotyping_pileupcaller_bedfile, checkIfExists: true ) : ""
                                     def pileupcaller_snp                      = params.genotyping_pileupcaller_snpfile != null ? file(params.genotyping_pileupcaller_snpfile, checkIfExists: true ) : ""
@@ -136,6 +128,5 @@ workflow REFERENCE_INDEXING_SINGLE {
     bedtools_feature     = ch_ref_index_single.bedtools_feature      // [ meta, bedtools_feature ]
     dbsnp                = ch_ref_index_single.dbsnp                 // [ meta, genotyping_gatk_dbsnp ]
     mva                  = ch_ref_index_single.mva                   // [ meta, consensus_multivcfanalyzer_reference_gff_annotations, consensus_multivcfanalyzer_reference_gff_exclude, consensus_multivcfanalyzer_reference_snpeff_results ]
-    versions             = ch_versions
 
 }

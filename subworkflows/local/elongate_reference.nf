@@ -13,7 +13,6 @@ workflow ELONGATE_REFERENCE {
     ch_elongated_reference  // [ meta, circular_target, circularmapper_elongated_fasta, circularmapper_elongated_index ]
 
     main:
-    ch_versions           = Channel.empty()
     ch_multiqc_files      = Channel.empty()
     ch_circular_reference = Channel.empty()
     ch_elongated_unzipped = Channel.empty()
@@ -34,7 +33,6 @@ workflow ELONGATE_REFERENCE {
                             }
 
     GUNZIP_ELONGATED_FASTA( ch_elongated_for_gunzip )
-    ch_versions = ch_versions.mix( GUNZIP_ELONGATED_FASTA.out.versions.first() )
 
     ch_elongated_unzipped = ch_elongated_reference
                             .join( GUNZIP_ELONGATED_FASTA.out.gunzip )
@@ -117,7 +115,6 @@ workflow ELONGATE_REFERENCE {
         ch_references_to_elongate.target
     )
     ch_elongated_chr = ch_chr_list_for_already_elongated_ref.mix(CIRCULARMAPPER_CIRCULARGENERATOR.out.elongated)
-    ch_versions      = ch_versions.mix( CIRCULARMAPPER_CIRCULARGENERATOR.out.versions.first() )
 
     // Collect newly generated circular references and provided ones without an index, and index them.
     ch_input_for_circular_indexing = ch_circulargenerator_input.needs_index
@@ -127,8 +124,7 @@ workflow ELONGATE_REFERENCE {
                             }
                             .mix( CIRCULARMAPPER_CIRCULARGENERATOR.out.fasta )
 
-    BWA_INDEX_CIRCULARISED(ch_input_for_circular_indexing)
-    // ch_versions = ch_versions.mix( BWA_INDEX_CIRCULARISED.out.versions.first() )
+    BWA_INDEX_CIRCULARISED(ch_input_for_circular_indexing, [])
 
     ch_indexed_references = ch_input_for_circular_indexing
                             .join( BWA_INDEX_CIRCULARISED.out.index )
@@ -144,6 +140,5 @@ workflow ELONGATE_REFERENCE {
     emit:
     circular_reference = ch_circular_reference // [ meta, fasta, index ]
     elongated_chr_list = ch_elongated_chr      // [ meta, elongated_chr_list ]
-    versions           = ch_versions
     mqc                = ch_multiqc_files
 }

@@ -1,0 +1,9 @@
+sample_id,library_id,lane,colour_chemistry,pairment,strandedness,damage_treatment,r1,r2,bam,bam_reference_id
+JK2782,lib1,1,4,paired,double,none,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2782_TGGCCGATCAACGA_L007_R1_001.fastq.gz.tengrand.fq.gz,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2782_TGGCCGATCAACGA_L007_R2_001.fastq.gz.tengrand.fq.gz,,
+JK2782,lib1,2,2,single,double,none,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2782_TGGCCGATCAACGA_L008_R1_001.fastq.gz.tengrand.fq.gz,,,
+JK2782,lib2,1,4,single,double,half,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2782_TGGCCGATCAACGA_L008_R2_001.fastq.gz.tengrand.fq.gz,,,
+JK2782,lib3,1,4,single,double,full,,,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/bam/JK2782_JK2782_TGGCCGATCAACGA_BAM.bam,Mammoth_MT_Krause
+JK2782,lib3,2,4,single,double,full,,,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/bam/JK2782_TGGCCGATCAACGA_L008_R1_001.fastq.gz.tengrand.fq.combined.fq.mapped.bam,Mammoth_MT_Krause
+JK2802,lib1,3,4,paired,double,none,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2802_AGAATAACCTACCA_L007_R1_001.fastq.gz.tengrand.fq.gz,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2802_AGAATAACCTACCA_L007_R2_001.fastq.gz.tengrand.fq.gz,,
+JK2802,lib2,3,4,single,double,half,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/fastq/JK2802_AGAATAACCTACCA_L008_R1_001.fastq.gz.tengrand.fq.gz,,,
+JK2802,lib3,3,4,single,double,full,,,https://raw.githubusercontent.com/nf-core/test-datasets/eager/testdata/Mammoth/bam/JK2802_JK2802_AGAATAACCTACCA_BAM.bam,Mammoth_MT_Krause

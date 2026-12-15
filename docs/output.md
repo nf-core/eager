@@ -188,6 +188,8 @@ The `.settings` log files should always be present if AdapterRemoval has been ru
 The resulting FASTQ files will only be present in your results directory if you run with `--preprocessing_savepreprocessedreads`.
 The various log files should always be present if fastp has been run.
 
+If poly-X trimming is turned on (`--preprocessing_fastp_polyxfilter_minlength` above 0), the `.json` and `.log` files additionally give the number of reads and bases that were poly-X trimmed; fastp reports no such numbers for poly-G trimming, where only the command line stored in these files shows whether it was on (`--trim_poly_g`) or off (`--disable_trim_poly_g`).
+
 ### Mapping
 
 #### BWA
@@ -342,10 +344,10 @@ These curves are displayed in the MultiQC report of your run, but you can also u
 <details markdown="1">
 <summary>Output files</summary>
 
-- `qualimap/`
+- `authentication/qualimap/`
   - `stats/`
     - `<reference_id>/`
-      - `<sample_id>/`
+      - `<sample_id>_<reference_id>/`
         - `*.html`: in-depth report including percent coverage, depth coverage, GC content, etc. of mapped reads
         - `genome_results.txt`
         - `css/`: HTML CSS styling used for the report
@@ -463,7 +465,7 @@ BAM Fitlering output may also be generated if metagenomic screening is turned on
 
 [BBDuk](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/) is an Adapter trimming, quality filtering, and contaminant removal tool, which was developed to combine most common data-quality-related trimming, filtering, and masking operations into a single high-performance tool.
 The “Duk” in the name stands for "Decontamination Using Kmers".
-The entropy filter of BBDuk is used to remove reads from the fastq-files for metagenomics screening that don't pass the `--metagenomics_complexity_entropy` threshold. When ommiting the flag, a default value of 0.3 is applied.
+The entropy filter of BBDuk is used to remove reads from the fastq-files for metagenomics screening that don't pass the `--metagenomics_complexityfilter_entropy` threshold. When ommiting the flag, a default value of 0.3 is applied.
 To cite the docs:
 
 > A homopolymer such as AAAAAAAAAAAAAA would have entropy of zero; completely random sequence would have entropy approaching 1.
@@ -471,7 +473,7 @@ To cite the docs:
 Using complexity-filtered fastq-files as input for metagenomic classifiers can reduce the number of false positive classifications, resulting in more precise taxonomic assignments of the sample through removal of reads that can align equally well to multiple reference genomes.
 Save the complexity-filtered fastq-files to the output directory to perform additional downstream analyses, such as testing multiple metagenomic profilers (see the [nf-core/taxprofiler](https://github.com/nf-core/taxprofiler) pipeline).
 
-**Note:** To save output FastQ files, set the `--metagenomics_complexity_savefastq` flag.
+**Note:** To save output FastQ files, set the `--metagenomics_complexityfilter_savefastq` flag.
 Otherwise, only the log file will be saved.
 
 #### PRINSEQ++
@@ -498,7 +500,7 @@ Save the complexity-filtered fastq-files to the output directory to perform addi
 The saved files are the _good_ files, passing the `dust` or `entropy` filter treshold specified.
 The logs contain information about the amount of reads filtered.
 
-**Note:** To save output FastQ files, set the `--metagenomics_complexity_savefastq` flag.
+**Note:** To save output FastQ files, set the `--metagenomics_complexityfilter_savefastq` flag.
 Otherwise, only the log file will be saved.
 
 ### Metagenomics Profiling
@@ -630,8 +632,21 @@ maltExtract applies various heuristics of ancient authenticity and presence to M
   - `stats/`: Results output by maltextract
     - `ancient/`: Directory containing summary TSV tables for reads with evidence of aDNA damage
     - `default/`: Directory containing summary TSV tables for all reads
-    - `pdf_candidate_profiles/`: Directory containing directories for each candidate taxon with varying levels of support for presence of genetic material for a given sample
     - `count_table.tsv`: TSV containing reads assigned to each node in candidate taxon list across all samples
+
+</details>
+
+#### AMPS
+
+The summary of the maltExtract results made by the HOPS postprocessing script (AMPS), which scores each sample and candidate taxon for presence and for evidence of ancient DNA.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `metagenomics/amps/`
+  - `stats/`: Results output by AMPS
+    - `heatmap_overview_Wevid.{pdf,tsv,json}`: Overview heatmap of all samples against all candidate taxa, as PDF, as table, and as JSON (the JSON is also shown in the MultiQC report)
+    - `pdf_candidate_profiles/`: Directory containing directories for each candidate taxon with varying levels of support for presence of genetic material for a given sample
 
 </details>
 
@@ -709,7 +724,7 @@ Be advised that this process introduces reference bias in the resulting rescaled
 [pmdtools](https://github.com/pontussk/PMDtools) implements a likelihood framework incorporating a postmortem damage (PMD) score, base quality scores and biological polymorphism to identify degraded DNA sequences that are unlikely to originate from modern contamination.
 Using the model, each sequence is assigned a PMD score, for which positive values indicate support for the sequence being genuinely ancient.
 By filtering a BAM file for damaged reads in this way, it is possible to ameliorate the effects of present-day contamination, and isolate sequences of likely ancient origin to be used downstream.
-By default, all positions are assessed for damage, but it is possible to provide a FASTA file masked for specific references (`--damage_manipulation_pmdtools_masked_reference`) or a BED file to mask the reference FASTA within nf-core/eager (`--damage_manipulation_pmdtools_reference_mask`).
+By default, all positions are assessed for damage, but it is possible to provide a FASTA file masked for specific references (`--damagemanipulation_pmdfilter_masked_reference`) or a BED file to mask the reference FASTA within nf-core/eager (`--damagemanipulation_pmdfilter_reference_mask`).
 This can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.
 
 ### Base Trimming
@@ -893,3 +908,20 @@ When using pileupCaller for genotyping, single-stranded and double-stranded libr
 </details>
 
 [MultiVCFAnalyzer](https://github.com/alexherbig/MultiVCFAnalyzer) is a SNP filtering and SNP alignment generation tool, designed around (but not limited to) low coverage ancient DNA data. MultiVCFanalyzer reads multiple VCF files as produced by GATK UnifiedGenotyper, performs filtering based on a number of criteria, and provides the combined genotype calls in a number of formats that are suitable for follow-up analyses such as phylogenetic reconstruction, SNP effect analyses, population genetic analyses etc. Furthermore, the results are provided in the form of various tables for manual inspection and presentation/publication purposes.
+
+### mtDNA Haplogroup Classification
+
+#### Haplogrep3
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `mtdna_haplogroup/haplogrep3/`
+  - `stats/`
+    - `*.txt`: Tab-separated table with the haplogroup assigned to the sample (`Haplogroup`), the rank of the assignment (`Rank`), its quality score (`Quality`) and the range of the mitochondrial genome that was considered (`Range`). One file per sample and reference.
+
+</details>
+
+[Haplogrep 3](https://haplogrep.readthedocs.io/en/latest/) classifies human mitochondrial DNA into haplogroups based on a phylogenetic tree of known mtDNA variation (Phylotree). In nf-core/eager it is run on the VCF file of each sample produced by the genotyping step (GATK UnifiedGenotyper, GATK HaplotypeCaller or FreeBayes), after restricting the VCF file to the mitochondrial contig of the reference genome (as specified with `--mitochondrion_header`) with `bcftools view`. The mitochondrial sequence of the reference genome must be rCRS or RSRS (see `--mtdnahaplogroup_reference`).
+
+A table that only contains the header line means that no variants were found on the mitochondrial contig. In that case check that `--mitochondrion_header` matches the name of the mitochondrial contig in your reference FASTA.

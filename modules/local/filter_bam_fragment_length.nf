@@ -12,7 +12,8 @@ process FILTER_BAM_FRAGMENT_LENGTH {
 
     output:
     tuple val(meta), path("*filtered.bam"), emit: bam
-    path "versions.yml"                   , emit: versions
+    tuple val("${task.process}"), val('python'), eval("python --version | sed 's/Python //g'"), topic: versions, emit: versions_python
+    tuple val("${task.process}"), val('pysam'), eval("python -c 'import pysam; print(pysam.__version__)'"), topic: versions, emit: versions_pysam
 
     when:
     task.ext.when == null || task.ext.when
@@ -20,19 +21,12 @@ process FILTER_BAM_FRAGMENT_LENGTH {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
-    def VERSION_PYSAM = '0.20.0'
     """
     filter_bam_fragment_length.py \\
         -a \\
         $args \\
         -o ${prefix}_lengthonly \\
         $bam
-
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        python: \$(python --version | sed 's/Python //g')
-        pysam: $VERSION_PYSAM
-    END_VERSIONS
     """
 
 }

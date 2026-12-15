@@ -1,55 +1,17 @@
 {
-    "sarscov2 - fastq, index, false, false - sam2": {
-        "content": [
-            [
-                "ERR5069949.2151832\t16\tMT192765.1\t17453\t42\t150M\t*\t0\t0\tACGCACATTGCTAACTAAGGGCACACTAGAACCAGAATATTTCAATTCAGTGTGTAGACTTATGAAAACTATAGGTCCAGACATGTTCCTCGGAACTTGTCGGCGTTGTCCTGCTGAAATTGTTGACACTGTGAGTGCTTTGGTTTATGA\tAAAA<EEEEEEAEEEAEAAAAEEEEEEEEEAAAEE<EEEEEAAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAEEEEAAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAAAAAA\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:150\tYT:Z:UU",
-                "ERR5069949.576388\t16\tMT192765.1\t5798\t42\t77M\t*\t0\t0\tGCATAGACGGTGCTTTACTTACAAAGTCCTCAGAATACAAAGGTCCTATTACGGATGTTTTCTACAAAGAAAACAGT\tEA/AEEE/<EEEEEEEEEEEAA<EEEEEEEEEEEEEEEEEEEEEAEEEEEAEEEAEE6/EEEAEEEEEEEEEA6AAA\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:77\tYT:Z:UU",
-                "ERR5069949.501486\t16\tMT192765.1\t5423\t42\t146M\t*\t0\t0\tTAGGTGAGTTAGGTGATGTTAGAGAAACAATGAGTTACTTGTTTCAACATGCCAATTTAGATTCTTGCAAAAGAGTCTTGAACGTGGTGTGTAAAACTTGTGGACAACAGCAGACAACCCTTAAGGGTGTAGAAGCTGTTATGTAC\tEAAAAEAEEEE6E<AEEEEEEEE<EEEEEEAAEE/EEEEEE/<EEEEEEAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAEEEEEEEEEEAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAAAAA\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:146\tYT:Z:UU",
-                "ERR5069949.1331889\t0\tMT192765.1\t13010\t42\t132M\t*\t0\t0\tGTCTACAAGCTGGTAATGCAACAGAAGTGCCTGCCAATTCAACTGTATTATCTTTCTGTGCTTTTGCTGTAGATGCTGCTAAAGCTTACAAAGATTATCTAGCTAGTGGGGGACAACCAATCACTAATTGTG\tA/AAAEEEEEEEEEEEEEEEEEEEAEEEEAEEEEEEEEEEEAEEEEEEEEEEEEEEE/EEEEE<AEAEEEEE/EAEAEEE/AEEEEEEEEEEEEEEEEEEEEAE/EEEEEEEEEEEEEEEEEEEEEEEA<EE\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:132\tYT:Z:UU",
-                "ERR5069949.2161340\t0\tMT192765.1\t17482\t42\t80M\t*\t0\t0\tAACCAGAATATTTCAATTCAGTGTGTAGACTTATGAAAACTATAGGTCCAGACATGTTCCTCGGAACTTGTCGGCGTTGT\tA/AA//EEAEA/E/AEEEE6EE/EEEA/6AEEEEEEEEE6EEEAEAEE//A/EEEEEE//E/E/A//E/E/<<EE</E/E\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:80\tYT:Z:UU"
-            ],
-            [
-                [
-                    {
-                        "id": "test",
-                        "single_end": true
-                    },
-                    "test.bowtie2.log:md5,7b8a9e61b7646da1089b041333c41a87"
-                ]
-            ],
-            [
-
-            ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
-        ],
-        "timestamp": "2023-11-23T11:31:43.71534618"
-    },
-    "sarscov2 - fastq, index, false, false - bam": {
+    "sarscov2 - [fastq1, fastq2], index, fasta_fai, true, true - bam": {
         "content": [
             "test.bam",
-            [
-                [
-                    {
-                        "id": "test",
-                        "single_end": true
-                    },
-                    "test.bowtie2.log:md5,7b8a9e61b7646da1089b041333c41a87"
-                ]
-            ],
-            [
-
-            ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
-        ],
-        "timestamp": "2023-11-23T10:51:15.152469637"
-    },
-    "sarscov2 - [fastq1, fastq2], index, true, false - bam": {
-        "content": [
-            "test.bam",
+            {
+                "maxReadLength": 151,
+                "minReadLength": 53,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 200,
+                "duplicateReadCount": 0
+            },
             [
                 [
                     {
@@ -71,76 +33,104 @@
                     ]
                 ]
             ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-11-23T11:32:26.773226801"
+        "timestamp": "2026-11-10T22:26:49.887994839",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
     },
-    "sarscov2 - [fastq1, fastq2], index, false, false - stub": {
+    "sarscov2 - [fastq1, fastq2], large_index, fasta_fai, false, true - bam": {
         "content": [
             "test.bam",
-            "test.bowtie2.log",
-            [
-
-            ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
-        ],
-        "timestamp": "2023-11-23T11:38:10.240204508"
-    },
-    "sarscov2 - fastq, index, false, false - sam": {
-        "content": [
-            [
-                "ERR5069949.2151832\t16\tMT192765.1\t17453\t42\t150M\t*\t0\t0\tACGCACATTGCTAACTAAGGGCACACTAGAACCAGAATATTTCAATTCAGTGTGTAGACTTATGAAAACTATAGGTCCAGACATGTTCCTCGGAACTTGTCGGCGTTGTCCTGCTGAAATTGTTGACACTGTGAGTGCTTTGGTTTATGA\tAAAA<EEEEEEAEEEAEAAAAEEEEEEEEEAAAEE<EEEEEAAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAEEEEAAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAAAAAA\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:150\tYT:Z:UU",
-                "ERR5069949.576388\t16\tMT192765.1\t5798\t42\t77M\t*\t0\t0\tGCATAGACGGTGCTTTACTTACAAAGTCCTCAGAATACAAAGGTCCTATTACGGATGTTTTCTACAAAGAAAACAGT\tEA/AEEE/<EEEEEEEEEEEAA<EEEEEEEEEEEEEEEEEEEEEAEEEEEAEEEAEE6/EEEAEEEEEEEEEA6AAA\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:77\tYT:Z:UU",
-                "ERR5069949.501486\t16\tMT192765.1\t5423\t42\t146M\t*\t0\t0\tTAGGTGAGTTAGGTGATGTTAGAGAAACAATGAGTTACTTGTTTCAACATGCCAATTTAGATTCTTGCAAAAGAGTCTTGAACGTGGTGTGTAAAACTTGTGGACAACAGCAGACAACCCTTAAGGGTGTAGAAGCTGTTATGTAC\tEAAAAEAEEEE6E<AEEEEEEEE<EEEEEEAAEE/EEEEEE/<EEEEEEAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAEEEEEEEEEEAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEAAAAA\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:146\tYT:Z:UU",
-                "ERR5069949.1331889\t0\tMT192765.1\t13010\t42\t132M\t*\t0\t0\tGTCTACAAGCTGGTAATGCAACAGAAGTGCCTGCCAATTCAACTGTATTATCTTTCTGTGCTTTTGCTGTAGATGCTGCTAAAGCTTACAAAGATTATCTAGCTAGTGGGGGACAACCAATCACTAATTGTG\tA/AAAEEEEEEEEEEEEEEEEEEEAEEEEAEEEEEEEEEEEAEEEEEEEEEEEEEEE/EEEEE<AEAEEEEE/EAEAEEE/AEEEEEEEEEEEEEEEEEEEEAE/EEEEEEEEEEEEEEEEEEEEEEEA<EE\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:132\tYT:Z:UU",
-                "ERR5069949.2161340\t0\tMT192765.1\t17482\t42\t80M\t*\t0\t0\tAACCAGAATATTTCAATTCAGTGTGTAGACTTATGAAAACTATAGGTCCAGACATGTTCCTCGGAACTTGTCGGCGTTGT\tA/AA//EEAEA/E/AEEEE6EE/EEEA/6AEEEEEEEEE6EEEAEAEE//A/EEEEEE//E/E/A//E/E/<<EE</E/E\tAS:i:0\tXN:i:0\tXM:i:0\tXO:i:0\tXG:i:0\tNM:i:0\tMD:Z:80\tYT:Z:UU"
-            ],
+            {
+                "maxReadLength": 151,
+                "minReadLength": 53,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 200,
+                "duplicateReadCount": 0
+            },
             [
                 [
                     {
                         "id": "test",
-                        "single_end": true
+                        "single_end": false
                     },
-                    "test.bowtie2.log:md5,7b8a9e61b7646da1089b041333c41a87"
+                    "test.bowtie2.log:md5,bd89ce1b28c93bf822bae391ffcedd19"
                 ]
             ],
             [
-
+                
             ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
-        ],
-        "timestamp": "2023-11-23T10:54:41.68497071"
-    },
-    "sarscov2 - fastq, index, false, true - bam": {
-        "content": [
-            "test.bam",
-            [
-                [
-                    {
-                        "id": "test",
-                        "single_end": true
-                    },
-                    "test.bowtie2.log:md5,7b8a9e61b7646da1089b041333c41a87"
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
                 ]
-            ],
-            [
-
-            ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
+            }
         ],
-        "timestamp": "2023-11-23T11:31:51.235960009"
+        "timestamp": "2026-11-10T22:27:01.430540551",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
     },
-    "sarscov2 - fastq, index, true, false - bam": {
+    "sarscov2 - fastq, index, fasta_fai, true, true - bam": {
         "content": [
             "test.bam",
+            {
+                "maxReadLength": 151,
+                "minReadLength": 72,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 100,
+                "duplicateReadCount": 0
+            },
             [
                 [
                     {
@@ -159,26 +149,49 @@
                     "test.unmapped.fastq.gz:md5,d17d9a4ff728b6a6afa6203a746b7a01"
                 ]
             ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-11-23T11:32:34.218783018"
+        "timestamp": "2026-11-10T22:26:38.523300126",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
     },
-    "sarscov2 - fastq, index, true, false - stub": {
+    "sarscov2 - fastq, large_index, fasta_fai, false, true - bam": {
         "content": [
             "test.bam",
-            "test.bowtie2.log",
-            "test.unmapped.fastq.gz",
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
-        ],
-        "timestamp": "2023-11-23T11:47:34.072444428"
-    },
-    "sarscov2 - fastq, large_index, false, false - bam": {
-        "content": [
-            "test.bam",
+            {
+                "maxReadLength": 151,
+                "minReadLength": 72,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 100,
+                "duplicateReadCount": 0
+            },
             [
                 [
                     {
@@ -189,17 +202,144 @@
                 ]
             ],
             [
-
+                
             ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-11-23T11:32:11.560260131"
+        "timestamp": "2026-11-10T22:26:55.651405844",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
     },
-    "sarscov2 - [fastq1, fastq2], large_index, false, false - bam": {
+    "sarscov2 - fastq, index, fasta_fai, false, true - bam": {
         "content": [
             "test.bam",
+            {
+                "maxReadLength": 151,
+                "minReadLength": 72,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 100,
+                "duplicateReadCount": 0
+            },
+            [
+                [
+                    {
+                        "id": "test",
+                        "single_end": true
+                    },
+                    "test.bowtie2.log:md5,7b8a9e61b7646da1089b041333c41a87"
+                ]
+            ],
+            [
+                
+            ],
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-10T22:26:21.303196301",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "sarscov2 - [fastq1, fastq2], index, fasta_fai, false, false - stub": {
+        "content": [
+            "test.bam",
+            "test.csi",
+            "test.bowtie2.log",
+            [
+                
+            ],
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-10-20T08:40:17.632491",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.7"
+        }
+    },
+    "sarscov2 - [fastq1, fastq2], index, fasta_fai, false, true - bam": {
+        "content": [
+            "test.bam",
+            {
+                "maxReadLength": 151,
+                "minReadLength": 53,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 200,
+                "duplicateReadCount": 0
+            },
             [
                 [
                     {
@@ -210,54 +350,234 @@
                 ]
             ],
             [
-
+                
             ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-11-23T11:32:19.342811204"
+        "timestamp": "2026-11-10T22:26:44.21719385",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
     },
-    "sarscov2 - [fastq1, fastq2], index, false, false - bam": {
+    "sarscov2 - fastq, index, fasta_fai, false, true - sam": {
         "content": [
-            "test.bam",
+            "test.sam",
+            {
+                "maxReadLength": 151,
+                "minReadLength": 72,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 100,
+                "duplicateReadCount": 0
+            },
             [
                 [
                     {
                         "id": "test",
-                        "single_end": false
+                        "single_end": true
                     },
-                    "test.bowtie2.log:md5,bd89ce1b28c93bf822bae391ffcedd19"
+                    "test.bowtie2.log:md5,7b8a9e61b7646da1089b041333c41a87"
                 ]
             ],
             [
-
+                
             ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-11-23T11:40:46.647809118"
+        "timestamp": "2026-11-10T22:26:27.129299096",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
     },
-    "sarscov2 - [fastq1, fastq2], index, false, true - bam": {
+    "sarscov2 - fastq, index, fasta_fai, true, false - stub": {
         "content": [
             "test.bam",
+            "test.csi",
+            "test.bowtie2.log",
             [
                 [
                     {
                         "id": "test",
-                        "single_end": false
+                        "single_end": true
                     },
-                    "test.bowtie2.log:md5,bd89ce1b28c93bf822bae391ffcedd19"
+                    "test.unmapped.fastq.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                ]
+            ],
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-10-20T08:40:23.991519",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.7"
+        }
+    },
+    "sarscov2 - fastq, index, fasta_fai, false, true - sam2": {
+        "content": [
+            "test.sam",
+            {
+                "maxReadLength": 151,
+                "minReadLength": 72,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 100,
+                "duplicateReadCount": 0
+            },
+            [
+                [
+                    {
+                        "id": "test",
+                        "single_end": true
+                    },
+                    "test.bowtie2.log:md5,7b8a9e61b7646da1089b041333c41a87"
                 ]
             ],
             [
-
+                
             ],
-            [
-                "versions.yml:md5,01d18ab035146ea790e9a0f70adb758f"
-            ]
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2023-11-23T11:40:54.988626035"
+        "timestamp": "2026-11-10T22:26:32.853275789",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "sarscov2 - [fastq1, fastq2], index, fasta_fai, false, true - cram": {
+        "content": [
+            "test.cram",
+            "test.cram.crai",
+            {
+                "maxReadLength": 151,
+                "minReadLength": 53,
+                "meanReadLength": 138,
+                "maxQuality": 42,
+                "minQuality": 0,
+                "meanQuality": 41,
+                "readCount": 200,
+                "duplicateReadCount": 0
+            },
+            {
+                "versions_bowtie2": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "bowtie2",
+                        "2.5.5"
+                    ]
+                ],
+                "versions_pigz": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "pigz",
+                        "2.8"
+                    ]
+                ],
+                "versions_samtools": [
+                    [
+                        "BOWTIE2_ALIGN",
+                        "samtools",
+                        "1.24"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-10-20T08:40:10.444707",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.7"
+        }
     }
 }

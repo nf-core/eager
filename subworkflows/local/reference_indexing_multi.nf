@@ -15,7 +15,6 @@ workflow REFERENCE_INDEXING_MULTI {
     referencesheet // file: /path/to/name.{csv,tsv}
 
     main:
-    ch_versions = Channel.empty()
 
     // Import reference sheet and change empty arrays to empty strings for compatibility with single reference input
     ch_splitreferencesheet_for_branch = Channel
@@ -84,7 +83,6 @@ workflow REFERENCE_INDEXING_MULTI {
 
 
     GUNZIP_FASTA(ch_gunzip_input.gunzip)
-    ch_versions = ch_versions.mix(GUNZIP_FASTA.out.versions)
 
     // Mix back gunzipped fasta with remaining files, and then mix back with pre-gunzipped references
     ch_gunzippedfasta_formix = GUNZIP_FASTA.out.gunzip.join(ch_gunzip_input.remainder, failOnMismatch: true)
@@ -102,12 +100,11 @@ workflow REFERENCE_INDEXING_MULTI {
 
     // Split channel to ensure cardinality matching
     ch_faidx_input = ch_fasta_for_faidx.forfaidx.multiMap { meta, fasta, fai, dict, mapper_index ->
-        faidx: [meta, fasta]
+        faidx: [meta, fasta, []]
         remainder: [meta, fasta, dict, mapper_index]
     }
 
-    SAMTOOLS_FAIDX(ch_faidx_input.faidx, [[], []])
-    ch_versions = ch_versions.mix(SAMTOOLS_FAIDX.out.versions)
+    SAMTOOLS_FAIDX(ch_faidx_input.faidx, false)
 
     // Rejoin output channel with main reference indicies channel elements
     ch_faidxed_formix = SAMTOOLS_FAIDX.out.fai
@@ -135,7 +132,6 @@ workflow REFERENCE_INDEXING_MULTI {
     }
 
     PICARD_CREATESEQUENCEDICTIONARY(ch_dict_input.dict)
-    ch_versions = ch_versions.mix(PICARD_CREATESEQUENCEDICTIONARY.out.versions)
 
     ch_dicted_formix = PICARD_CREATESEQUENCEDICTIONARY.out.reference_dict
         .join(ch_dict_input.remainder, failOnMismatch: true)
@@ -163,17 +159,14 @@ workflow REFERENCE_INDEXING_MULTI {
     }
 
     if (params.mapping_tool == "bwaaln" || params.mapping_tool == "bwamem" || params.mapping_tool == "circularmapper") {
-        BWA_INDEX(ch_mapindex_input.index)
-        // ch_versions = ch_versions.mix(BWA_INDEX.out.versions)
+        BWA_INDEX(ch_mapindex_input.index, [])
         ch_indexed_forremap = BWA_INDEX.out.index
     }
     else if (params.mapping_tool == "bowtie2") {
         BOWTIE2_BUILD(ch_mapindex_input.index)
-        ch_versions = ch_versions.mix(BOWTIE2_BUILD.out.versions)
         ch_indexed_forremap = BOWTIE2_BUILD.out.index
     } else if (params.mapping_tool == "mapad") {
         MAPAD_INDEX (ch_mapindex_input.index)
-        ch_versions = ch_versions.mix( MAPAD_INDEX.out.versions )
         ch_indexed_forremap = MAPAD_INDEX.out.index
     }
 
@@ -199,5 +192,4 @@ workflow REFERENCE_INDEXING_MULTI {
     bedtools_feature     = ch_input_from_referencesheet.bedtools_feature // [ meta, bedtools_feature ]
     dbsnp                = ch_input_from_referencesheet.dbsnp // [ meta, genotyping_gatk_dbsnp ]
     mva                  = ch_input_from_referencesheet.mva
-    versions             = ch_versions
 }

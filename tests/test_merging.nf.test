@@ -1,0 +1,101 @@
+nextflow_pipeline {
+
+    name "Test pipeline: NFCORE_EAGER"
+    script "main.nf"
+    tag "pipeline"
+    tag "nfcore_eager"
+    tag "test_merging"     // Tag containing the name of the profile to test. Should match the profile name below
+    profile "test_merging" // The name of the profile used when testing
+
+    test("Testing `test_merging` profile:") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+
+            ///////////////////
+            // DOCUMENTATION //
+            ///////////////////
+
+            // This test forces every merging level of the pipeline for FASTQ and BAM input, to check that
+            // no two tasks write an output file with the same name (https://github.com/nf-core/eager/issues/986).
+            //
+            // The input (tests/test_merging_samplesheet.csv) has two samples that use the same three library IDs:
+            //   - JK2782: lib1 (FASTQ, PE on lane 1 + SE on lane 2), lib2 (FASTQ, SE), lib3 (BAM, lanes 1 + 2)
+            //   - JK2802: lib1 (FASTQ, PE),                          lib2 (FASTQ, SE), lib3 (BAM)
+            //   Within a sample every library has another damage treatment.
+            // Merges: pairment and lane (-> one BAM per library), then library and damage treatment (-> one BAM per sample).
+            //
+            // A file name collision does not fail the pipeline: the second task silently overwrites the file of the first.
+            // It is therefore detected by counting: at every level the number of published BAMs must be equal to the
+            // expected number AND to the number of tasks that publish them.
+            //
+            // Only file names of the BAM directories are in the snapshot. MultiQC files, software versions and md5sums
+            // are covered by the other tests, and are left out here on purpose. For this reason the file is exempt from
+            // the `nf_test_content` check of `nf-core pipelines lint` (see .nf-core.yml).
+
+            // Generate with: nf-test test --profile +docker --tag test_merging --update-snapshot
+            // Test with:     nf-test test --profile +docker --tag test_merging
+
+            //////////////////////
+            // DEFINE VARIABLES //
+            //////////////////////
+
+            def n_libraries = 6 // 2 samples x 3 libraries
+            def n_samples   = 2
+
+            // Level                          : [ result directory (in outdir)               , processes that publish BAMs to the directory                                                 , expected number of BAMs ]
+            def levels = [
+                'lane merge'                  : [ 'mapping/bwaaln/data'                       , ['MAP:SAMTOOLS_SORT_MERGED_LANES', 'MERGE_LANES_INPUTBAM:SAMTOOLS_SORT_MERGED_LANES_BAMINPUT'], n_libraries     ],
+                // Two BAMs per library: length filtered, and length + mapping quality filtered
+                'BAM filtering'               : [ 'read_filtering/filtered_bams/data'         , ['FILTER_BAM:FILTER_BAM_FRAGMENT_LENGTH', 'FILTER_BAM:SAMTOOLS_VIEW_BAM_FILTERING']           , 2 * n_libraries ],
+                'deduplication'               : [ 'deduplication/markduplicates/data'         , ['DEDUPLICATE:SAMTOOLS_SORT_DEDUPPED']                                                        , n_libraries     ],
+                'damage manipulation'         : [ 'damage_manipulation/bamutils_trimbam/data' , ['MANIPULATE_DAMAGE:BAMUTIL_TRIMBAM']                                                         , n_libraries     ],
+                'library merge'               : [ 'final_bams/raw/data'                       , ['MERGE_LIBRARIES:SAMTOOLS_SORT_MERGED_LIBRARIES']                                            , n_samples       ],
+                'library merge for genotyping': [ 'final_bams/trimmed/data'                   , ['MERGE_LIBRARIES_GENOTYPING:SAMTOOLS_SORT_MERGED_LIBRARIES']                                 , n_samples       ],
+            ]
+
+            // Task names are '<process> (<tag>)'
+            def task_names = workflow.trace.tasks().collect { task -> task.name }
+            def countTasks = { processes -> task_names.count { name -> processes.any { process -> name.tokenize(' ')[0].endsWith(":${process}") } } }
+            def listFiles  = { dir, pattern -> getAllFilesFromDir("$outputDir/${dir}", includeDir: false, ignore: null, ignoreFile: null, include: [pattern]) }
+
+            // Tasks of the same process with the same tag: these would also write to the same file names
+            def duplicated_task_names = task_names.countBy { name -> name }.findAll { name, n -> n > 1 }.keySet().sort()
+
+            // File names (with their directory) of everything in the result directories that hold BAMs
+            def bam_dirs         = ['mapping', 'read_filtering', 'deduplication', 'damage_manipulation', 'final_bams']
+            def stable_name_bams = bam_dirs.collectMany { dir ->
+                listFiles(dir, '**/*').collect { f -> "${dir}/" + new File("$outputDir/${dir}").toPath().relativize(f.toPath()).toString() }
+            }.sort()
+
+            ///////////////////////
+            // DEFINE ASSERTIONS //
+            ///////////////////////
+
+            assertAll(
+                { assert workflow.success },
+
+                // No two tasks of the same process share a tag
+                { assert duplicated_task_names == [] },
+
+                // COLLISION CHECK: one BAM (and one index) per task and per expected library/sample, at every level
+                { levels.each { level, spec ->
+                    def (dir, processes, expected) = spec
+                    def bams = listFiles(dir, '*.bam')*.name
+                    def bais = listFiles(dir, '*.bai')*.name
+                    assert bams.size() == expected              : "${level}: expected ${expected} BAMs in ${dir}, found ${bams}"
+                    assert bams.size() == countTasks(processes) : "${level}: ${countTasks(processes)} tasks published ${bams.size()} BAMs to ${dir}: ${bams}"
+                    assert bais.size() == expected              : "${level}: expected ${expected} BAM indices in ${dir}, found ${bais}"
+                } },
+
+                // File names of all levels
+                { assert snapshot( stable_name_bams ).match("bam_file_names") },
+            )
+        }
+    }
+}

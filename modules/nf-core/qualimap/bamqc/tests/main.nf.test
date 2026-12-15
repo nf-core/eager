@@ -2,6 +2,7 @@ nextflow_process {
 
     name "Test Process QUALIMAP_BAMQC"
     script "../main.nf"
+    config "./nextflow.config"
     process "QUALIMAP_BAMQC"
     tag "modules"
     tag "modules_nfcore"
@@ -9,20 +10,14 @@ nextflow_process {
     tag "qualimap/bamqc"
 
     test("homo_sapiens [bam]") {
-
         when {
-            params {
-                outdir   = "$outputDir"
-            }
             process {
                 """
-                gff = []
-
-                input[0] = Channel.of([
-                    [ id:'test', single_end:false ], // meta map
+                input[0] = [
+                    [ id:'test', single_end:false ],
                     file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true)
-                ])
-                input[1] = gff
+                ]
+                input[1] = []
                 """
             }
         }
@@ -30,9 +25,29 @@ nextflow_process {
         then {
             assertAll (
                 { assert process.success },
-                { assert path("${process.out.results[0][1]}/qualimapReport.html").exists() },
-                { assert snapshot(path("${process.out.results[0][1]}/genome_results.txt")).match("genome_results") },
-                { assert snapshot(process.out.versions).match("versions") }
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys:["results"])).match() }
+            )
+        }
+    }
+
+    test("homo_sapiens [bam] - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test', single_end:false ],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true)
+                ]
+                input[1] = []
+                """
+            }
+        }
+
+        then {
+            assertAll (
+                { assert process.success },
+                { assert snapshot(sanitizeOutput(process.out)).match() }
             )
         }
     }
