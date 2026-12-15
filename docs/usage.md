@@ -16,7 +16,8 @@ Although primarily designed for ancient DNA, it is possible to configure eager f
 
 You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline.
 Use this parameter to specify its location.
-It has to be a comma-separated file with 3 columns, and a header row as shown in the examples below.
+It has to be a comma- or tab-separated file (with the extension `.csv` or `.tsv`) with a header row, as shown in the examples below.
+See [Full samplesheet](#full-samplesheet) for a description of all columns.
 
 ```bash
 --input '<path to samplesheet file>'
@@ -25,7 +26,12 @@ It has to be a comma-separated file with 3 columns, and a header row as shown in
 ### Multiple runs of the same sample
 
 The `sample_id` identifiers have to be the same when you have re-sequenced the same sample more than once e.g. to increase sequencing depth.
-The pipeline will concatenate the raw reads before mapping.
+Likewise, the `library_id` has to be the same for all sequencing runs of the same library.
+Each row is preprocessed and mapped separately; the BAM files of all lanes of a library are then merged after mapping, and the BAM files of all libraries of a sample are merged after deduplication.
+
+The combination of `library_id` and `lane` must be unique, so give each sequencing run of a library its own `lane` number (if a library was sequenced twice on lanes with the same number, e.g. on two different flow cells, simply number them `1` and `2`).
+All libraries of the same sample must have the same `strandedness`.
+
 Below is an example for the same sample sequenced across 3 lanes:
 
 ```csv title="samplesheet.csv"
@@ -43,27 +49,26 @@ This can allow you to skip earlier steps of the pipeline (preprocessing and mapp
 You can also convert input BAM files back to FASTQ files to re-undergo preprocessing and mapping.
 This may be desired when you want to standardise the mapping parameters between your own and previously published data.
 
-You will still need to fill the `pairment` column in the input TSV sheet for the BAM files.
-If you do not convert the BAM files back to FASTQ, you must specify the column as `single`.
-If you do do the conversion, you must specify the type of reads the BAM file contains, i.e.:
+The `bam_reference_id` must match the `reference_name` of a reference in the reference sheet (or, when a single FASTA is given with `--fasta`, the name of the FASTA file without its extension), so that the pipeline knows which reference the reads were mapped to.
 
-- If the mapped reads in the BAM file are single end then specify `single`
-- If the mapped reads in the BAM file are paired-end _but merged pairs_ (i.e. overlapping pairs collapsed to a single read), then you must also supply `single`
-- If the mapped reads in the BAM file are paired-end and are _not_ merged (i.e., paired-end mapping was originally performed), then you must specify `paired`
+You can also convert input BAM files back to FASTQ files with `--convert_inputbam`, so that they undergo preprocessing and mapping again.
+This may be desired when you want to standardise the mapping parameters between your own and previously published data.
+Be careful of biases that may come from re-processing: the BAM files may already be clipped, or may only contain the reads that mapped with other settings.
 
-Note that if you do not specify to merge BAM converted paired-end FASTQs (i.e., request paired-end mapping), only forward and reverse pairs will be used - singletons in the BAMs will be discarded!
+You will still need to fill the `pairment` column of the samplesheet for BAM files, and it must always be `single`: rows with a BAM file and `pairment` set to `paired` are rejected.
+BAM files are therefore always treated as single-end data, also when they are converted back to FASTQ.
 
 ### Full samplesheet
 
 The pipeline will detect whether a sample is single- or paired-end, sequenced using 2-colour or 4-colour chemistry, and/or damage-treated using the information provided in the samplesheet.
-A valid samplesheet must contain the columns `sample_id`, `library_id`, `lane`, `colour_chemistry`, `pairment`, `strandedness`, and `damage_treatment`, as well as at least one of `r1`(+`r2`), `bam`, or `vcf` (see table below for descriptions).
+A valid samplesheet must contain the columns `sample_id`, `library_id`, `lane`, `colour_chemistry`, `pairment`, `strandedness`, and `damage_treatment`, as well as at least one of `r1` (+`r2`), `bam`, or `vcf` (see table below for descriptions).
 If you are supplying BAM or VCF files, you must also provide the `bam_reference_id` or `vcf_reference_id` column respectively.
 A table containing the descriptions of each column is provided below.
 Any columns that are not provided in the samplesheet are assumed to be empty.
 Beyond those columns, the samplesheet can have as many columns as you desire, which will be ignored by the pipeline.
 
 A final samplesheet file consisting of both single- and paired-end data may look something like the one below.
-This is for 6 samples, where `TREATMENT_REP3` has been sequenced twice.
+This is for 6 samples, where the library of `TREATMENT_REP3` has been sequenced twice.
 
 ```csv title="samplesheet.csv"
 sample_id,library_id,lane,colour_chemistry,pairment,strandedness,damage_treatment,r1,r2
@@ -73,24 +78,24 @@ CONTROL_REP3,CONTROL_REP3_LIB3,1,4,paired,double,none,AEG588A3_S3_L002_R1_001.fa
 TREATMENT_REP1,TREATMENT_REP1_LIB1,1,4,single,double,none,AEG588A4_S4_L003_R1_001.fastq.gz,
 TREATMENT_REP2,TREATMENT_REP2_LIB1,1,4,single,double,none,AEG588A5_S5_L003_R1_001.fastq.gz,
 TREATMENT_REP3,TREATMENT_REP3_LIB1,1,4,single,double,none,AEG588A6_S6_L003_R1_001.fastq.gz,
-TREATMENT_REP3,TREATMENT_REP3_LIB1,1,4,single,double,none,AEG588A6_S6_L004_R1_001.fastq.gz,
+TREATMENT_REP3,TREATMENT_REP3_LIB1,2,4,single,double,none,AEG588A6_S6_L004_R1_001.fastq.gz,
 ```
 
-| Column             | Description                                                                                                                                                                                |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `sample_id`        | Custom sample name. This entry will be identical for multiple sequencing libraries/runs from the same sample. Spaces in sample names are automatically converted to underscores (`_`).     |
-| `library_id`       | Custom library name. This entry will be identical for multiple sequencing runs from the same library. Spaces in library names are automatically converted to underscores (`_`).            |
-| `lane`             | The lane number of the sequencing run the data belongs to.                                                                                                                                 |
-| `colour_chemistry` | The colour chemistry of the sequencer used in the production of the data.                                                                                                                  |
-| `pairment`         | Whether the reads are paired-end or single-end. Must be one of `paired` or `single`.                                                                                                       |
-| `strandedness`     | The strandedness of the aDNA libraries. Unless the data was produced using single-stranded lbrary preparation, which field should be set to `double`. Must be one of `double` or `single`. |
-| `damage_treatment` | The type of damage treatment applied to the samples. Must be one of `none`, `half`, or `full`.                                                                                             |
-| `r1`               | Full path to FastQ file for Illumina short reads 1. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                                 |
-| `r2`               | Full path to FastQ file for Illumina short reads 2. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                                 |
-| `bam`              | Full path to BAM file.                                                                                                                                                                     |
-| `bam_reference_id` | Custom reference name for the BAM file. This is required for BAM input files.                                                                                                              |
-| `vcf`              | Full path to input VCF file.                                                                                                                                                               |
-| `vcf_reference_id` | Custom reference name for the VCF file. This is required for VCF input files.                                                                                                              |
+| Column             | Description                                                                                                                                                                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sample_id`        | Custom sample name. This entry will be identical for multiple sequencing libraries/runs from the same sample. Must not contain spaces.                                                                                                                           |
+| `library_id`       | Custom library name. This entry will be identical for multiple sequencing runs from the same library. Must not contain spaces.                                                                                                                                   |
+| `lane`             | The lane number (an integer) of the sequencing run the data belongs to. The combination of `library_id` and `lane` must be unique.                                                                                                                               |
+| `colour_chemistry` | The colour chemistry of the sequencer used in the production of the data: `2` for two-colour chemistry (e.g. Illumina NextSeq, NovaSeq), `4` for four-colour chemistry (e.g. Illumina HiSeq, MiSeq, or BGI). Used to decide whether poly-G tails are trimmed with fastp. |
+| `pairment`         | Whether the reads are paired-end or single-end. Must be one of `paired` or `single`. Must be `single` for BAM and VCF input. `paired` requires `r2`, and `single` must not have `r2`.                                                                            |
+| `strandedness`     | The strandedness of the aDNA libraries. Unless the data was produced using single-stranded library preparation, this field should be set to `double`. Must be one of `double` or `single`. All libraries of a sample must have the same strandedness.            |
+| `damage_treatment` | The type of damage treatment (UDG treatment) applied to the libraries. Must be one of `none`, `half`, or `full`.                                                                                                                                                 |
+| `r1`               | Full path to FastQ file for Illumina short reads 1. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                                                                                                       |
+| `r2`               | Full path to FastQ file for Illumina short reads 2. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz". Requires `r1`.                                                                                                                        |
+| `bam`              | Full path to BAM file, with the extension ".bam".                                                                                                                                                                                                                |
+| `bam_reference_id` | Name of the reference the BAM file was mapped to, which must match a reference name given to the pipeline. Required for (and only allowed with) BAM input files.                                                                                                 |
+| `vcf`              | Full path to a gzipped VCF file (extension ".vcf.gz"). These VCF files are only used for consensus calling with MultiVCFAnalyzer, where they are analysed together with the VCF files produced by the pipeline.                                                  |
+| `vcf_reference_id` | Name of the reference the VCF file was produced against, which must match a reference name given to the pipeline. Required for (and only allowed with) VCF input files.                                                                                          |
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 
@@ -113,8 +118,8 @@ Beyond those columns, the reference sheet can have as many columns as you desire
 An example of a reference sheet in `csv` format is as follows:
 
 ```txt
-reference_name,fasta,fai,dict,mapper_index,circular_target, mitochondrion_header
-Mammoth_MT_Krause,//<path>/<to>/data/Mammoth_MT_Krause.fasta,/<path>/<to>/data/Mammoth_MT_Krause.fasta.fai,/<path>/<to>/data/Mammoth_MT_Krause.dict,/<path>/<to>/data/,NC_007596.2,NC_007596.2
+reference_name,fasta,fai,dict,mapper_index,circular_target,mitochondrion_header
+Mammoth_MT_Krause,/<path>/<to>/data/Mammoth_MT_Krause.fasta,/<path>/<to>/data/Mammoth_MT_Krause.fasta.fai,/<path>/<to>/data/Mammoth_MT_Krause.dict,/<path>/<to>/data/,NC_007596.2,NC_007596.2
 Human_MT,/<path>/<to>/data/Human_MT.fasta.gz,,,,,
 ```
 
@@ -130,10 +135,10 @@ Only the `reference_name`, and `fasta` columns are mandatory, whereas all other 
 | circular_target                                      | No       | Optional string, and only required for CircularMapper, with name of entry in FASTA to extend (up to first space in header). |
 | circularmapper_elongatedfasta                        | No       | Optional path to an already elongated FASTA file for CircularMapper.                                                        |
 | circularmapper_elongatedindex                        | No       | Optional path to pre-build index of the elongated FASTA file for CircularMapper.                                            |
-| mitochondrion_header                                 | No       | Optional string, and only required for MTNucRatio, with name of entry in FASTA of mitochondrion entry's header.             |
+| mitochondrion_header                                 | No       | Optional string with the name of the mitochondrial entry in the FASTA, required for MTNucRatio and Haplogrep3.              |
 | snpcapture_bed                                       | No       | Optional path to BED file with SNP capture positions, only required for QualiMap.                                           |
-| pileupcaller_bedfile                                 | No       | Optional path to BED file with SNP capture positions for genotyping with pileupCaller.                                      |
-| pileupcaller_snpfile                                 | No       | Optional path to EIGENSTRAT SNP panel file for genotyping with pileupCaller.                                                |
+| pileupcaller_bedfile                                 | No       | Optional path to BED file with SNP capture positions for genotyping with pileupCaller. Requires `pileupcaller_snpfile`.     |
+| pileupcaller_snpfile                                 | No       | Optional path to EIGENSTRAT SNP panel file (`.snp`) for genotyping with pileupCaller. Requires `pileupcaller_bedfile`.      |
 | hapmap_file                                          | No       | Optional path to HapMap files for contamination estimation with ANGSD.                                                      |
 | pmdtools_masked_fasta                                | No       | Optional path to masked FASTA files for PMDtools.                                                                           |
 | pmdtools_bed_for_masking                             | No       | Optional path to SNP capture BED file to mask the reference for PMDtools.                                                   |
@@ -141,9 +146,11 @@ Only the `reference_name`, and `fasta` columns are mandatory, whereas all other 
 | bedtools_feature_file                                | No       | Optional path to feature file for coverage calculation with bedtools.                                                       |
 | genotyping_reference_ploidy                          | No       | Optional integer to specify organism ploidy for genotyping with GATK or FreeBayes.                                          |
 | genotyping_gatk_dbsnp                                | No       | Optional path to SNP annotation file for genotyping with GATK.                                                              |
-| consensus_multivcfanalyzer_reference_gff_annotations | No       | Optional path to path to the reference genome annotations in '.gff' format.                                                 |
-| consensus_multivcfanalyzer_reference_gff_exclude     | No       | Optional path to the positions to be excluded, in '.gff' format.                                                            |
-| consensus_multivcfanalyzer_reference_snpeff_results  | No       | Optional path to existing SNP effect output.                                                                                |
+| consensus_multivcfanalyzer_reference_gff_annotations | No       | Optional path to the reference genome annotations in '.gff' format.                                                         |
+| consensus_multivcfanalyzer_reference_gff_exclude     | No       | Optional path to the positions to be excluded by MultiVCFAnalyzer, in '.bed' format.                                        |
+| consensus_multivcfanalyzer_reference_snpeff_results  | No       | Optional path to existing SnpEff results ('.txt') for MultiVCFAnalyzer.                                                     |
+
+The reference sheet and `--fasta` are mutually exclusive: supply exactly one of them.
 
 Files for `fai`, `dict`, `mapper_index` will be generated by the pipeline for you if not specified.
 Similarly, if `--mapping_tool 'circularmapper'` is specified, but `circularmapper_elongatedfasta` and/or `circularmapper_elongatedindex` are not specified, the pipeline will generate these for you.
@@ -152,7 +159,7 @@ In such cases, it is a good idea to then update your reference sheet with the pa
 A real-world example could look as follows, where a user-supplied `.dict` file and `circular_target` and `mitochondrion_header` are not specified:
 
 ```txt
-reference_name,fasta,fai,dict,mapper_index,circular_target,mitochondrion
+reference_name,fasta,fai,dict,mapper_index,circular_target,mitochondrion_header
 tannerella_forsythia,/home/james/data/reference/tannerella_forstythia.fasta,/home/james/data/reference/tannerella_forstythia.fasta.fai,,/home/james/data/reference/,,
 ```
 
@@ -288,7 +295,7 @@ First, go to the [nf-core/eager releases page](https://github.com/nf-core/eager/
 Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 3.0.0`.
 Of course, you can switch to another version by changing the number after the `-r` flag.
 
-This version number, togethere with the version of all tools used within the pipeline, will be logged at the bottom of the MultiQC report.
+This version number, together with the version of all tools used within the pipeline, will be logged at the bottom of the MultiQC report.
 This will help you know what you used when you look back in the future, and aids in reproducibility.
 
 To further assist in reproducibility, you can use share and reuse [parameter files](#running-the-pipeline) to repeat pipeline runs with the same settings without having to write out a command with every single parameter.
@@ -325,6 +332,7 @@ Below is a list of profiles that are available across nf-core pipelines:
 - `test`
   - A profile with a complete configuration for automated testing
   - Includes links to test data so needs no other parameters
+  - nf-core/eager also has further test profiles that each test a different part of the pipeline: `test_minimal`, `test_modern`, `test_microbial`, `test_shortdna`, `test_humanpopgen`, `test_long`, `test_merging` and `test_full` (a full-size test run on AWS)
 - `docker`
   - A generic configuration profile to be used with [Docker](https://docker.com/)
 - `singularity`
@@ -407,7 +415,7 @@ Some HPC setups also allow you to run nextflow within a cluster job submitted yo
 ## Nextflow memory requirements
 
 In some cases, the Nextflow Java virtual machines can start to request a large amount of memory.
-We recommend adding the following line to your environment to limit this (typically in `~/.bashrc` or `~./bash_profile`):
+We recommend adding the following line to your environment to limit this (typically in `~/.bashrc` or `~/.bash_profile`):
 
 ```bash
 NXF_OPTS='-Xms1g -Xmx4g'

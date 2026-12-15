@@ -89,7 +89,7 @@ For more information about how to use MultiQC reports, see <http://multiqc.info>
 Depending on what is supplied as input by the user, and if `--save_reference` is supplied, this directory will contain various reference index files based on the reference FASTA file(s) given to `--fasta`.
 
 It is highly recommend to move these files to a central location or cache directory on your machine to facilitate resume of the indices across different pipeline runs.
-In many cases indexing the reference genome for alignment can be the longest step of a pipeline run, therefore re-using indices in future runs (supplied to the pipeline with flags such as `--fasta_fai`, `--fasta_dict`, etc. or added to the reference sheet provided to `--fasta`) can greatly speed up analyses on other samples.
+In many cases indexing the reference genome for alignment can be the longest step of a pipeline run, therefore re-using indices in future runs (supplied to the pipeline with flags such as `--fasta_fai`, `--fasta_dict`, etc. or added to the reference sheet provided to `--fasta_sheet`) can greatly speed up analyses on other samples.
 
 #### Reference Masking
 
@@ -126,7 +126,7 @@ CircularGenerator elongates the `--fasta_circular_target` of a supplied referenc
 Depending on what is supplied by the user, and if `--save_reference` is supplied, this directory will contain the elongated reference fasta, as well as its corresponding bwa reference index files.
 
 It is highly recommend to move these files to a central location or cache directory on your machine to facilitate resume of the indices across different pipeline runs.
-In many cases indexing the reference genome for alignment can be the longest step of a pipeline run, therefore re-using indices in future runs (supplied to the pipeline with flags such as `--fasta_circularmapper_elongatedfasta`, `--fasta_circularmapper_elongatedindex`, etc. or added to the reference sheet provided to `--fasta`) can greatly speed up analyses on other samples.
+In many cases indexing the reference genome for alignment can be the longest step of a pipeline run, therefore re-using indices in future runs (supplied to the pipeline with flags such as `--fasta_circularmapper_elongatedfasta`, `--fasta_circularmapper_elongatedindex`, etc. or added to the reference sheet provided to `--fasta_sheet`) can greatly speed up analyses on other samples.
 
 ### Preprocessing
 
