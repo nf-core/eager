@@ -58,6 +58,8 @@ Be careful of biases that may come from re-processing: the BAM files may already
 You will still need to fill the `pairment` column of the samplesheet for BAM files, and it must always be `single`: rows with a BAM file and `pairment` set to `paired` are rejected.
 BAM files are therefore always treated as single-end data, also when they are converted back to FASTQ.
 
+A library can be supplied as FASTQ and as BAM at the same time: give the FASTQ and BAM rows the same `sample_id` and `library_id` (and the same `strandedness` and `damage_treatment`), and different `lane` values. If the BAM files are not converted back to FASTQ, they are merged with the mapped FASTQ lanes of that library for the reference given in `bam_reference_id`, in the same way as lanes are merged, and the library is filtered, deduplicated and reported once. The read groups of input BAM files are kept as they are. Picard MarkDuplicates only compares reads of the same read group library, so duplicates between the reads from the FASTQ files and the reads of a BAM file are only removed if the read group of the BAM file has `LB:<library_id>`, as the reads mapped by the pipeline have. If it does not, use `--convert_inputbam` to map the reads of the BAM files again with the FASTQ files.
+
 ### Full samplesheet
 
 The pipeline will detect whether a sample is single- or paired-end, sequenced using 2-colour or 4-colour chemistry, and/or damage-treated using the information provided in the samplesheet.

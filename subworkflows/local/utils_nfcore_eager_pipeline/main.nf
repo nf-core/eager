@@ -185,6 +185,21 @@ workflow PIPELINE_INITIALISATION {
             [ meta, r1, r2, bam, vcf ]
         }
 
+    // - Only one damage treatment per library of a sample: its FASTQ and BAM rows are merged into one BAM, which is processed with one treatment
+    ch_samplesheet_for_branch.fastq
+        .mix( ch_samplesheet_for_branch.bam )
+        .map {
+            meta, _r1, _r2, _bam, _vcf ->
+            [ meta.subMap('sample_id', 'library_id'), meta.damage_treatment ]
+        }
+        .groupTuple()
+        .map { meta, damage_treatments ->
+                if ( damage_treatments.toList().unique().size() > 1 ) {
+                    exit 1, "[nf-core] ERROR: Validation of 'input' file failed. Library '${meta.library_id}' of sample '${meta.sample_id}' has more than one damage treatment (${damage_treatments.toList().unique().join(', ')}). All FASTQ and BAM rows of a library must have the same damage treatment."
+                }
+            [ meta, damage_treatments ]
+        }
+
     // - No single- and double-stranded libraries with same sample ID
     ch_samplesheet_test = ch_samplesheet
                             .map {

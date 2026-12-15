@@ -26,8 +26,9 @@ nextflow_pipeline {
             //
             // The input (tests/test_merging_samplesheet.csv) has two samples that use the same three library IDs:
             //   - JK2782: lib1 (FASTQ, PE on lane 1 + SE on lane 2), lib2 (FASTQ, SE), lib3 (BAM, lanes 1 + 2)
-            //   - JK2802: lib1 (FASTQ, PE),                          lib2 (FASTQ, SE), lib3 (BAM)
+            //   - JK2802: lib1 (FASTQ, PE),                          lib2 (FASTQ, SE + BAM on lane 4), lib3 (BAM)
             //   Within a sample every library has another damage treatment.
+            //   JK2802 lib2 is given as FASTQ and as BAM: both have to end up in one lane-merged BAM (https://github.com/nf-core/eager/issues/1246).
             // Merges: pairment and lane (-> one BAM per library), then library and damage treatment (-> one BAM per sample).
             //
             // A file name collision does not fail the pipeline: the second task silently overwrites the file of the first.
@@ -82,6 +83,9 @@ nextflow_pipeline {
 
                 // No two tasks of the same process share a tag
                 { assert duplicated_task_names == [] },
+
+                // The input BAM of JK2802 lib2 is merged with the mapped FASTQ lane of that library (its only other lane)
+                { assert task_names.count { name -> name.endsWith(':MAP:SAMTOOLS_MERGE_LANES (Mammoth_MT_Krause|JK2802_lib2)') } == 1 },
 
                 // COLLISION CHECK: one BAM (and one index) per task and per expected library/sample, at every level
                 { levels.each { level, spec ->
