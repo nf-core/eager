@@ -232,7 +232,7 @@
                     },
                     "metaphlan/metaphlan": {
                         "branch": "master",
-                        "git_sha": "3f10df6804f18c40f80f9df5fd2b1bed0a8ab74d",
+                        "git_sha": "2bc12bba396ed0551ae6eabd5d7d510e4d721c17",
                         "installed_by": ["modules"]
                     },
                     "mtnucratio": {

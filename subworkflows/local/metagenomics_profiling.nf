@@ -127,10 +127,11 @@ workflow METAGENOMICS_PROFILING {
             .combine(ch_database)
             .multiMap{ meta, reads, db ->
                 reads: [meta, reads]
-                database: db
+                database: [[id: 'metaphlan_db'], db]
             }
 
-        METAPHLAN_METAPHLAN ( ch_metaphlan_input.reads , ch_metaphlan_input.database, false )
+        // No markers to ignore, no SAM output
+        METAPHLAN_METAPHLAN ( ch_metaphlan_input.reads , ch_metaphlan_input.database, [[], []], false )
         ch_postprocessing_input = METAPHLAN_METAPHLAN.out.profile
 
     }
