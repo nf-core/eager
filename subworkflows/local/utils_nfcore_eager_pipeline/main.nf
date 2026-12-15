@@ -150,6 +150,7 @@ workflow PIPELINE_INITIALISATION {
     // Extra validation
     // - Only paired end specified when R2 provided
     // - No single-ended data allowed when using dedup
+    // - No paired-end data with MALT when pairs are not merged (--skip_preprocessing)
     ch_samplesheet_for_branch.fastq
         .map {
             meta, r1, r2, bam, vcf ->
@@ -161,6 +162,9 @@ workflow PIPELINE_INITIALISATION {
                 }
                 if ( meta.pairment == "single" && params.deduplication_tool == "dedup" ) {
                     exit 1, "[nf-core] ERROR: Invalid input/parameter combination. '--deduplication_tool' cannot be 'dedup' on runs that include SE data. Use 'markduplicates' for runs with both SE and PE data or separate SE and PE data into separate runs."
+                }
+                if ( meta.pairment == "paired" && params.skip_preprocessing && params.run_metagenomics && params.metagenomics_profiling_tool == "malt" ) {
+                    exit 1, "[nf-core] ERROR: Invalid input/parameter combination. MALT cannot accept separated read pair information, so paired-end FASTQs cannot be screened with '--skip_preprocessing'. Merge the read pairs (remove '--skip_preprocessing') or use another '--metagenomics_profiling_tool'."
                 }
             [ meta, r1, r2, bam, vcf ]
         }
