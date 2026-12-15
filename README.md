@@ -27,9 +27,6 @@
 
 ## Pipeline summary
 
-<!-- TODO nf-core: Include a figure that guides the user through the major workflow steps. Many nf-core
-     workflows use the "tube map" design for that. See https://nf-co.re/docs/community/brand/workflow-schematics#examples for examples.   -->
-
 - (Optionally) create reference genome indices for mapping (`bwa`, `bowtie2`, `mapAD`, `BreWeRY`, `samtools`, and `picard`)
 - Sequencing quality control (`FastQC`, `Falco`)
 - Sequencing adapter removal, paired-end data merging (`fastp` or `AdapterRemoval`)
@@ -94,7 +91,7 @@ Additional functionality contained by the pipeline currently includes:
 A graphical overview of suggested routes through the pipeline depending on context can be seen below.
 
 <p align="center">
-    <img src="docs/images/eager2_metromap_complex.png" alt="nf-core/eager metro map" width="70%"
+    <img src="docs/images/eager2_metromap_complex.png" alt="nf-core/eager metro map" width="70%">
 </p>
 
 ## Usage
@@ -107,7 +104,7 @@ First, prepare a samplesheet with your input data that looks as follows:
 `samplesheet.tsv`:
 
 ```csv
-ample_id	library_id	lane	colour_chemistry	pairment	strandedness	damage_treatment	r1	r2	bam	bam_reference_id
+sample_id	library_id	lane	colour_chemistry	pairment	strandedness	damage_treatment	r1	r2	bam	bam_reference_id
 sample1	sample1_a	1	4	paired	double	none	/<path>/<to>/sample1_a_l1_r1.fq.gz /<path>/<to>/sample1_a_l1_r2.fq.gz	NA	NA
 sample2	sample2_a	2	2	single	double	full	/<path>/<to>/sample2_a_l1_r1.fq.gz	NA	NA	NA
 sample3	sample3_a	8	4	single	double	half	NA	NA	/<path>/<to>/sample31_a.bam	Mammoth_MT_Krause

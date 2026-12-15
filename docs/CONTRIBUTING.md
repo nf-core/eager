@@ -182,4 +182,9 @@ If you update images or graphics, follow the nf-core [style guidelines](https://
 
 ## Pipeline specific contribution guidelines
 
-<!-- TODO nf-core: Add any pipeline specific contribution guidelines here, such as coding styles, procedures, checklists etc. -->
+- Open pull requests against the `dev` branch and add a line to `CHANGELOG.md` under the unreleased version, linking the issue or pull request.
+- Use modules from [nf-core/modules](https://github.com/nf-core/modules) where possible, and install or update them with `nf-core modules install` and `nf-core modules update`, so that `modules.json` stays in sync. If a module needs a change, contribute it upstream first rather than patching it in this repository.
+- Put tool options in `conf/modules.config` (`ext.args`, `ext.prefix`, `publishDir`), not in the module itself.
+- Test data lives on the `eager` branch of [nf-core/test-datasets](https://github.com/nf-core/test-datasets/tree/eager). Add new files there and refer to them with `params.pipelines_testdata_base_path` instead of adding them to this repository.
+- Each `conf/test_*.config` profile has a matching `tests/test_*.nf.test` file. If your change alters pipeline output, update the snapshots with `nf-test test tests/<file>.nf.test --profile +docker --update-snapshot` and explain in the pull request why they changed.
+- Ancient DNA specific steps often have several tool options (for example the mapper, deduplication or damage calculation tool). When you add a tool option, describe when to choose it in `docs/usage.md`, and its outputs in `docs/output.md`.
