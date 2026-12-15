@@ -1,0 +1,104 @@
+nextflow_process {
+
+    name "Test Process HOST_REMOVAL"
+    script "../../../modules/local/host_removal.nf"
+    process "HOST_REMOVAL"
+
+    tag "host_removal"
+
+    // Regression test for #1272: read names in the FASTQ end in /1 or /2, the names in the BAM do not.
+    // read1 and read2 are mapped, read3 is unmapped and read4 is not in the BAM: read3 and read4 must be kept.
+    // The inputs are written by the test, so no test data is needed.
+    def writeInputs = '''
+        def dir = java.nio.file.Files.createTempDirectory("host_removal_test")
+        def sam = dir.resolve("test.sam").toFile()
+        sam.text = [
+            "@HD\\tVN:1.6\\tSO:coordinate",
+            "@SQ\\tSN:chr1\\tLN:1000",
+            "read1\\t0\\tchr1\\t100\\t37\\t10M\\t*\\t0\\t0\\tACGTACGTAC\\tIIIIIIIIII",
+            "read2\\t16\\tchr1\\t200\\t37\\t10M\\t*\\t0\\t0\\tACGTACGTAC\\tIIIIIIIIII",
+            "read3\\t4\\t*\\t0\\t0\\t*\\t*\\t0\\t0\\tACGTACGTAC\\tIIIIIIIIII",
+        ].join("\\n") + "\\n"
+        def fastq_1 = dir.resolve("test_R1.fastq").toFile()
+        fastq_1.text = (1..4).collect { n -> "@read" + n + "/1\\nACGTACGTAC\\n+\\nIIIIIIIIII\\n" }.join('')
+        def fastq_2 = dir.resolve("test_R2.fastq").toFile()
+        fastq_2.text = (1..4).collect { n -> "@read" + n + "/2\\nACGTACGTAC\\n+\\nIIIIIIIIII\\n" }.join('')
+        '''
+
+    test("single-end, remove") {
+
+        when {
+            process {
+                writeInputs + '''
+                input[0] = [
+                    [ id:'test', reference:'chr1' ], file(sam.path), [],
+                    [ id:'test', sample_id:'test', library_id:'lib', lane:1, single_end:true ], [ file(fastq_1.path) ]
+                ]
+                '''
+            }
+        }
+
+        then {
+            def reads = path(process.out.fastqs[0][1]).linesGzip
+            assertAll(
+                { assert process.success },
+                { assert reads.findAll { it.startsWith('@read') } == [ '@read3/1', '@read4/1' ] },
+            )
+        }
+    }
+
+    test("paired-end, remove") {
+
+        when {
+            process {
+                writeInputs + '''
+                input[0] = [
+                    [ id:'test', reference:'chr1' ], file(sam.path), [],
+                    [ id:'test', sample_id:'test', library_id:'lib', lane:1, single_end:false ], [ file(fastq_1.path), file(fastq_2.path) ]
+                ]
+                '''
+            }
+        }
+
+        then {
+            def files = process.out.fastqs[0][1].sort()
+            def r1 = path(files[0]).linesGzip
+            def r2 = path(files[1]).linesGzip
+            assertAll(
+                { assert process.success },
+                { assert r1.findAll { it.startsWith('@read') } == [ '@read3/1', '@read4/1' ] },
+                { assert r2.findAll { it.startsWith('@read') } == [ '@read3/2', '@read4/2' ] },
+            )
+        }
+    }
+
+    test("paired-end, replace") {
+
+        when {
+            params {
+                hostremoval_mode = 'replace'
+            }
+            process {
+                writeInputs + '''
+                input[0] = [
+                    [ id:'test', reference:'chr1' ], file(sam.path), [],
+                    [ id:'test', sample_id:'test', library_id:'lib', lane:1, single_end:false ], [ file(fastq_1.path), file(fastq_2.path) ]
+                ]
+                '''
+            }
+        }
+
+        then {
+            def files = process.out.fastqs[0][1].sort()
+            def r1 = path(files[0]).linesGzip
+            def r2 = path(files[1]).linesGzip
+            assertAll(
+                { assert process.success },
+                // All reads are kept, the sequences of the mapped ones are masked
+                { assert r1.findAll { it.startsWith('@read') } == [ '@read1/1', '@read2/1', '@read3/1', '@read4/1' ] },
+                { assert r1[1] == 'NNNNNNNNNN' && r1[5] == 'NNNNNNNNNN' && r1[9] == 'ACGTACGTAC' && r1[13] == 'ACGTACGTAC' },
+                { assert r2[1] == 'NNNNNNNNNN' && r2[5] == 'NNNNNNNNNN' && r2[9] == 'ACGTACGTAC' && r2[13] == 'ACGTACGTAC' },
+            )
+        }
+    }
+}

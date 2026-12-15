@@ -52,6 +52,22 @@ def _get_args():
     return (bam, in_fwd, merged, in_rev, out_fwd, out_rev, mode, threads)
 
 
+def strip_mate_suffix(name):
+    """Remove a trailing /1 or /2 mate suffix from a read name.
+
+    Mappers drop this suffix when writing the read name to the BAM file, while
+    pysam reports the FASTQ read name (up to the first whitespace) with it.
+    It is removed from both sides so that the names match.
+    Args:
+        name(str): read name
+    Returns:
+        str: read name without a trailing /1 or /2
+    """
+    if name.endswith(("/1", "/2")):
+        return name[:-2]
+    return name
+
+
 def extract_mapped(bamfile, merged):
     """Get mapped reads in parallel
     Args:
@@ -69,15 +85,13 @@ def extract_mapped(bamfile, merged):
     bamfile = pysam.AlignmentFile(bamfile, mode=read_mode)
     for read in bamfile.fetch():
         if read.flag != 4:
+            name = read.query_name
             if merged:
-                if read.query_name.startswith("M_"):
-                    mapped_reads.add(read.query_name[2:])
-                elif read.query_name.startswith("MT_"):
-                    mapped_reads.add(read.query_name[3:])
-                else:
-                    mapped_reads.add(read.query_name)
-            else:
-                mapped_reads.add(read.query_name)
+                if name.startswith("M_"):
+                    name = name[2:]
+                elif name.startswith("MT_"):
+                    name = name[3:]
+            mapped_reads.add(strip_mate_suffix(name))
     return mapped_reads
 
 
@@ -101,7 +115,7 @@ def read_write_fq(fq_in, fq_out, mapped_reads, mode, write_mode, proc):
         with cm as fh_out:
             for read in fh:
                 try:
-                    if read.name in mapped_reads:
+                    if strip_mate_suffix(read.name) in mapped_reads:
                         if mode == "replace":
                             read.sequence = "N" * len(read.sequence)
                             read = str(read) + "\n"
