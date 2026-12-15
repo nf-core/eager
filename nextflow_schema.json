@@ -151,9 +151,9 @@
                 },
                 "fasta_circularmapper_elongatedindex": {
                     "type": "string",
-                    "description": "Specify a samtools index for the elongated FASTA file.",
+                    "description": "Specify a bwa index directory for the elongated FASTA file.",
                     "help_text": "Specify the index for an already elongated FASTA file to avoid regeneration.",
-                    "fa_icon": "fas fa-address-book"
+                    "fa_icon": "fas fa-folder-open"
                 }
             }
         },
@@ -653,14 +653,14 @@
                 },
                 "mapping_mapad_gapreadenddistance": {
                     "type": "number",
-                    "default": 5,
+                    "default": 5.0,
                     "description": "Specify the --gap_dist_ends parameter for mapAD, which defines the distance from the read ends in which no gaps are permitted.",
                     "help_text": "Configures mapAD's `--gap_dist_ends` parameter which defines the distance from the read ends in which no gaps are permitted. Default is set to mapAD's default (5).\n\n> Modifies mapAD map parameter: `--gap_dist_ends`",
                     "fa_icon": "fas fa-step-forward"
                 },
                 "mapping_mapad_maxnumopengaps": {
                     "type": "number",
-                    "default": 2,
+                    "default": 2.0,
                     "description": "Specify the number of gaps allowed for alignment with mapAD.",
                     "help_text": "Specify the number of gaps allowed for mapping with mapAD. Default is set to mapAD's default (2).\n\n> Modifies mapAD map parameter: `--max_num_gaps_open`",
                     "fa_icon": "fas fa-people-arrows"
@@ -827,7 +827,7 @@
                     "type": "boolean",
                     "fa_icon": "fas fa-save",
                     "description": "Turn on saving reads assigned by KrakenUniq or Kraken2",
-                    "help_text": "Save reads that do and do not have a taxonomic classification in your output results directory in FASTQ format.\n\n> Modifies tool parameter(s):\n> - krakenuniq: `--classified-out` and `--unclassified-out`"
+                    "help_text": "Save reads that do and do not have a taxonomic classification in your output results directory in FASTQ format.\n\n> Modifies tool parameter(s):\n> - kraken2 and krakenuniq: `--classified-out` and `--unclassified-out`"
                 },
                 "metagenomics_kraken2_savereadclassifications": {
                     "type": "boolean",
@@ -891,14 +891,14 @@
                     "default": 0.01,
                     "description": "Specify the minimum percentage of reads a taxon of sample total is required to have to be retained for MALT.",
                     "fa_icon": "fas fa-percentage",
-                    "help_text": "Specify the minimum number of reads (as a percentage of all assigned reads) a given taxon is required to have to be retained as a positive 'hit' in the RMA6 file. This only applies when `--malt_min_support_mode` is set to 'percent'.\n\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MALT: `-supp`"
+                    "help_text": "Specify the minimum number of reads (as a percentage of all assigned reads) a given taxon is required to have to be retained as a positive 'hit' in the RMA6 file. This only applies when `--metagenomics_malt_minsupportmode` is set to 'percent'.\n\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MALT: `-supp`"
                 },
                 "metagenomics_malt_minsupportreads": {
                     "type": "integer",
                     "default": 1,
-                    "description": "Specify a minimum number of reads a taxon of sample total is required to have to be retained in malt or kraken. Not compatible with --malt_min_support_mode 'percent'.",
+                    "description": "Specify a minimum number of reads a taxon of sample total is required to have to be retained in malt or kraken. Not compatible with --metagenomics_malt_minsupportmode 'percent'.",
                     "fa_icon": "fas fa-sort-numeric-up-alt",
-                    "help_text": "For usage in malt: Specify the minimum number of reads a given taxon is required to have to be retained as a positive 'hit'.\nFor malt, this only applies when `--malt_min_support_mode` is set to 'reads'. \n\n> Modifies tool parameter(s):\n> - MALT: `-sup` \n"
+                    "help_text": "For usage in malt: Specify the minimum number of reads a given taxon is required to have to be retained as a positive 'hit'.\nFor malt, this only applies when `--metagenomics_malt_minsupportmode` is set to 'reads'. \n\n> Modifies tool parameter(s):\n> - MALT: `-sup` \n"
                 },
                 "metagenomics_malt_maxqueries": {
                     "type": "integer",
@@ -958,7 +958,7 @@
                     "type": "number",
                     "default": 0.01,
                     "description": "Specify percent of top alignments to use.",
-                    "help_text": "Specify frequency of top alignments for each read to be considered for each node.\\n Note, value should be given in the format of a proportion (where 1 would correspond to 100%, and 0.1 would correspond to 10%).\\n\\n> :warning: this parameter follows the same concept as `--malt_top_percent` but uses a different notation i.e. integer (MALT) versus float (MALTExtract)\\n\\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MaltExtract: `-a`",
+                    "help_text": "Specify frequency of top alignments for each read to be considered for each node.\\n Note, value should be given in the format of a proportion (where 1 would correspond to 100%, and 0.1 would correspond to 10%).\\n\\n> :warning: this parameter follows the same concept as `--metagenomics_malt_toppercent` but uses a different notation i.e. integer (MALT) versus float (MALTExtract)\\n\\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MaltExtract: `-a`",
                     "fa_icon": "fas fa-percent"
                 },
                 "metagenomics_maltextract_destackingoff": {
@@ -992,7 +992,7 @@
                 },
                 "metagenomics_maltextract_minpercentidentity": {
                     "type": "number",
-                    "default": 85,
+                    "default": 85.0,
                     "description": "Minimum percent identity alignments are required to have to be reported as candidate reads. Recommended to set same as MALT parameter.",
                     "help_text": "Minimum percent identity alignments are required to have to be reported. Higher values allows fewer mismatches between read and reference sequence, but therefore will provide greater confidence in the hit. Lower values allow more mismatches, which can account for damage and divergence of a related strain/species to the reference. Recommended to set same as MALT parameter or higher.\\n\\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MaltExtract: `--minPI`"
                 },
@@ -1057,14 +1057,14 @@
                     "type": "integer",
                     "default": 0,
                     "description": "Specify the length of read for mapDamage2 to rescale from 5 prime end.",
-                    "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--rescale_seqlength`.\n\n> Modifies mapDamage2 parameter: `--rescale-length-5p`",
+                    "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--damagemanipulation_rescale_seqlength`.\n\n> Modifies mapDamage2 parameter: `--rescale-length-5p`",
                     "fa_icon": "fas fa-balance-scale-right"
                 },
                 "damagemanipulation_rescale_length_3p": {
                     "type": "integer",
                     "default": 0,
                     "description": "Specify the length of read for mapDamage2 to rescale from 3 prime end.",
-                    "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--rescale_seqlength`.\n\n> Modifies mapDamage2 parameter `--rescale-length-3p`",
+                    "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--damagemanipulation_rescale_seqlength`.\n\n> Modifies mapDamage2 parameter `--rescale-length-3p`",
                     "fa_icon": "fas fa-balance-scale-left"
                 },
                 "run_damagemanipulation_pmdfilter": {
