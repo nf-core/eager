@@ -357,7 +357,7 @@
                     },
                     "sequencetools/pileupcaller": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "3a83d9c2d86ecad6d0bc9143e78a97f3850395f9",
                         "installed_by": ["modules"]
                     },
                     "sexdeterrmine": {
