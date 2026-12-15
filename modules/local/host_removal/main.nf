@@ -2,10 +2,10 @@ process HOST_REMOVAL {
     tag "$meta.id"
     label 'process_medium'
 
-    conda "bioconda::xopen=1.1.0 bioconda::pysam=0.16.0"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/mulled-v2-adbddd275b72bafc166f5c77e6b1a8c3d200cfe7:2c601eb41a331051f5d90b147919a69ac4e17e19-0' :
-        'quay.io/biocontainers/mulled-v2-adbddd275b72bafc166f5c77e6b1a8c3d200cfe7:2c601eb41a331051f5d90b147919a69ac4e17e19-0' }"
+    conda "${moduleDir}/environment.yml"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/47/47c5e51ab114f31d2d8a1b1fe864c2d60bcf127288ba4e3ef054d941f134519b/data'
+        : 'community.wave.seqera.io/library/pysam_python_xopen:74e0a8cd39828c65'}"
 
     input:
     tuple val(meta), path(bam), path(bai), val(meta_fastqs), path(fastqs) // [ meta_bam, bam, bai,  meta_fastqs, fastqs ]

@@ -2,10 +2,10 @@ process SAMTOOLS_VIEW_GENOME {
     tag "$meta.id"
     label 'process_low'
 
-    conda "bioconda::samtools=1.17"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/samtools:1.17--h00cdaf9_0' :
-        'biocontainers/samtools:1.17--h00cdaf9_0' }"
+    conda "${moduleDir}/environment.yml"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c6/c64937e8a7560f7f2ac245c4919b5c8434788ec35ab296d7bdd0dfe76acbfdea/data'
+        : 'community.wave.seqera.io/library/samtools:1.17--8162cdfe9657e51f'}"
 
     input:
     tuple val(meta), path(input), path(index)

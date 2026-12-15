@@ -5,7 +5,7 @@
 include { SAMTOOLS_MPILEUP as SAMTOOLS_MPILEUP_PILEUPCALLER } from '../../modules/nf-core/samtools/mpileup/main'
 include { EIGENSTRATDATABASETOOLS_EIGENSTRATSNPCOVERAGE     } from '../../modules/nf-core/eigenstratdatabasetools/eigenstratsnpcoverage/main'
 include { SEQUENCETOOLS_PILEUPCALLER                        } from '../../modules/nf-core/sequencetools/pileupcaller/main'
-include { COLLECT_GENOTYPES                                 } from '../../modules/local/collect_genotypes'
+include { COLLECT_GENOTYPES                                 } from '../../modules/local/collect_genotypes/main'
 include { GATK_REALIGNERTARGETCREATOR                       } from '../../modules/nf-core/gatk/realignertargetcreator/main'
 include { GATK_INDELREALIGNER                               } from '../../modules/nf-core/gatk/indelrealigner/main'
 include { GATK_UNIFIEDGENOTYPER                             } from '../../modules/nf-core/gatk/unifiedgenotyper/main'

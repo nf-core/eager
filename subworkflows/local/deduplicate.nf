@@ -4,7 +4,7 @@
 
 include { addNewMetaFromAttributes                        } from '../../subworkflows/local/utils_nfcore_eager_pipeline/main'
 
-include { BUILD_INTERVALS                                 } from '../../modules/local/build_intervals'
+include { BUILD_INTERVALS                                 } from '../../modules/local/build_intervals/main'
 include { BAM_SPLIT_BY_REGION                             } from '../../subworkflows/nf-core/bam_split_by_region/main'
 include { PICARD_MARKDUPLICATES                           } from '../../modules/nf-core/picard/markduplicates/main'
 include { DEDUPRS                                         } from '../../modules/nf-core/deduprs/main'

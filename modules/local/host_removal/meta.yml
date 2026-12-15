@@ -1,0 +1,142 @@
+name: host_removal
+description: Remove reads mapped to the host reference from the input FASTQ files
+keywords:
+  - host removal
+  - fastq
+  - bam
+tools:
+  - python:
+      description: The Python programming language, used to run a pipeline-bundled script from bin/.
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3/
+      licence:
+        - "PSF-2.0"
+      identifier: ""
+  - pysam:
+      description: Python module for reading and manipulating SAM/BAM/CRAM files.
+      homepage: https://github.com/pysam-developers/pysam
+      documentation: https://pysam.readthedocs.io/
+      licence:
+        - "MIT"
+      identifier: ""
+  - xopen:
+      description: Python module to open compressed files transparently.
+      homepage: https://github.com/pycompression/xopen
+      documentation: https://github.com/pycompression/xopen
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - bam:
+        type: file
+        description: BAM file of reads mapped to the reference
+        pattern: "*.bam"
+        ontologies: []
+    - bai:
+        type: file
+        description: BAM index file
+        pattern: "*.bai"
+        ontologies: []
+    - meta_fastqs:
+        type: map
+        description: |
+          Groovy Map containing FASTQ sample information
+    - fastqs:
+        type: file
+        description: Input FASTQ file(s)
+        pattern: "*.{fq,fastq}.gz"
+        ontologies: []
+output:
+  fastqs:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "*.fq.gz":
+          type: file
+          description: FASTQ file(s) with host-mapped reads removed
+          pattern: "*.fq.gz"
+          ontologies: []
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - "python --version | sed 's/Python //g'":
+          type: eval
+          description: The expression to obtain the version of the tool
+  versions_pysam:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pysam:
+          type: string
+          description: The name of the tool
+      - "python -c 'import pysam; print(pysam.__version__)'":
+          type: eval
+          description: The expression to obtain the version of the tool
+  versions_xopen:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - xopen:
+          type: string
+          description: The name of the tool
+      - "python -c 'import xopen; print(xopen.__version__)'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - "python --version | sed 's/Python //g'":
+          type: eval
+          description: The expression to obtain the version of the tool
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pysam:
+          type: string
+          description: The name of the tool
+      - "python -c 'import pysam; print(pysam.__version__)'":
+          type: eval
+          description: The expression to obtain the version of the tool
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - xopen:
+          type: string
+          description: The name of the tool
+      - "python -c 'import xopen; print(xopen.__version__)'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@aidaanva"
+maintainers:
+  - "@aidaanva"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/pysam_python_xopen:74e0a8cd39828c65
+      build_id: bd-74e0a8cd39828c65_1
+      scan_id: sc-e57b16fc9aad1d1c_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pysam_python_xopen:ea4914121d81f126
+      build_id: bd-ea4914121d81f126_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/47/47c5e51ab114f31d2d8a1b1fe864c2d60bcf127288ba4e3ef054d941f134519b/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/host_removal/.conda-lock/linux_amd64-bd-74e0a8cd39828c65_1.txt

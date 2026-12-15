@@ -2,10 +2,10 @@ process COLLECT_GENOTYPES {
     tag "$meta.id"
     label 'process_single'
 
-    conda "conda-forge::python=3.8.3"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/python:3.8.3' :
-        'biocontainers/python:3.8.3' }"
+    conda "${moduleDir}/environment.yml"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cc/cc4c80ef7e01b0f9b10fc0e1eedcdaa0f1b7afad37fe21330dc71f474fc5959e/data'
+        : 'community.wave.seqera.io/library/python:3.8.3--b7387422bfbf7dac'}"
 
     input:
     tuple val(meta), path(geno), path(snp), path(ind)

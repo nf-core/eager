@@ -40,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | `utils_nextflow_pipeline`, `utils_nfcore_pipeline`, `utils_nfschema_plugin` | -               | latest; the `utils_nfcore_pipeline` patch is kept |
 | nf-schema plugin (needed by the new `utils_nfschema_plugin`)                | 2.7.3           | 3.1.0                                             |
 
+- The local modules now use Seqera (Wave) containers built with `nf-core modules containers create` instead of BioContainers images, with unchanged tool versions. They were moved to the nf-core module layout (`modules/local/<name>/main.nf` with `environment.yml` and `meta.yml`).
+
 ### `Deprecated`
 
 - The parameter `--dedup_all_merged` has been deprecated. DeDup should NOT be ran unless the data going into it is ONLY merged reads.

@@ -2,10 +2,10 @@ process FILTER_BAM_FRAGMENT_LENGTH {
     tag "$meta.id"
     label 'process_single'
 
-    conda "bioconda::pysam=0.20.0"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/pysam:0.20.0--py39h9abd093_0' :
-        'quay.io/biocontainers/pysam:0.20.0--py39h9abd093_0' }"
+    conda "${moduleDir}/environment.yml"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0b/0b8b63c83b0ef6fcd3248a54aebdd8cf4e65f604859f0101ffde660da4ebfe8a/data'
+        : 'community.wave.seqera.io/library/pysam_python:b77a00b51f3817a6'}"
 
     input:
     tuple val(meta), path(bam), path(bai)

@@ -1,0 +1,82 @@
+name: samtools_view_genome
+description: Write sequence names and lengths from a BAM header to a genome file
+keywords:
+  - bam
+  - header
+  - genome
+tools:
+  - samtools:
+      description: Tools for manipulating next-generation sequencing data in SAM/BAM/CRAM format.
+      homepage: http://www.htslib.org/
+      documentation: http://www.htslib.org/doc/samtools.html
+      doi: 10.1093/gigascience/giab008
+      licence:
+        - "MIT"
+      identifier: biotools:samtools
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - input:
+        type: file
+        description: BAM/CRAM file
+        pattern: "*.{bam,cram}"
+        ontologies: []
+    - index:
+        type: file
+        description: BAM/CRAM index file
+        pattern: "*.{bai,crai,csi}"
+        ontologies: []
+output:
+  genome:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "genome.txt":
+          type: file
+          description: Tab-separated sequence names and lengths
+          pattern: "genome.txt"
+          ontologies: []
+  versions_samtools:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - samtools:
+          type: string
+          description: The name of the tool
+      - "samtools version | sed '1!d;s/.* //'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - samtools:
+          type: string
+          description: The name of the tool
+      - "samtools version | sed '1!d;s/.* //'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@shyama-mama"
+maintainers:
+  - "@shyama-mama"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/samtools:1.17--8162cdfe9657e51f
+      build_id: bd-8162cdfe9657e51f_1
+      scan_id: sc-ae2f431fff10860d_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/samtools:1.17--d5d03ecf4dddb4c7
+      build_id: bd-d5d03ecf4dddb4c7_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c6/c64937e8a7560f7f2ac245c4919b5c8434788ec35ab296d7bdd0dfe76acbfdea/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/samtools_view_genome/.conda-lock/linux_amd64-bd-8162cdfe9657e51f_1.txt
