@@ -36,9 +36,9 @@ Below is an example for the same sample sequenced across 3 lanes:
 
 ```csv title="samplesheet.csv"
 sample_id,library_id,lane,colour_chemistry,pairment,strandedness,damage_treatment,r1,r2,bam,bam_reference_id
-CONTROL_REP1,CONTROL_REP1_LIB1,1,4,paired,double,none,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP1,CONTROL_REP1_LIB1,2,4,paired,double,none,AEG588A1_S1_L003_R1_001.fastq.gz,AEG588A1_S1_L003_R2_001.fastq.gz
-CONTROL_REP1,CONTROL_REP1_LIB1,3,4,paired,double,none,AEG588A1_S1_L004_R1_001.fastq.gz,AEG588A1_S1_L004_R2_001.fastq.gz
+CONTROL_REP1,CONTROL_REP1_LIB1,1,4,paired,double,none,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz,,
+CONTROL_REP1,CONTROL_REP1_LIB1,2,4,paired,double,none,AEG588A1_S1_L003_R1_001.fastq.gz,AEG588A1_S1_L003_R2_001.fastq.gz,,
+CONTROL_REP1,CONTROL_REP1_LIB1,3,4,paired,double,none,AEG588A1_S1_L004_R1_001.fastq.gz,AEG588A1_S1_L004_R2_001.fastq.gz,,
 ```
 
 ### Supplying BAM input
@@ -163,7 +163,7 @@ reference_name,fasta,fai,dict,mapper_index,circular_target,mitochondrion_header
 tannerella_forsythia,/home/james/data/reference/tannerella_forstythia.fasta,/home/james/data/reference/tannerella_forstythia.fasta.fai,,/home/james/data/reference/,,
 ```
 
-> ⚠️ The names of the files in the `mapper_index` directory must have the same basename as the FASTA itself! e.g. if FASTA is Mammoth_MT_Krause.fasta, then each BWA index file should be Mammoth_MT_Krause.fasta.\<suffix\>
+> ⚠️ The `mapper_index` directory must only contain the index files of the one reference: the mappers find the index by its file extension (e.g. `.amb` for BWA, `.rev.1.bt2` for Bowtie 2), not by its name. It is good practice to name the index files after the FASTA, as the pipeline itself does (e.g. `Mammoth_MT_Krause.amb` for `Mammoth_MT_Krause.fasta`).
 
 ## Preprocessing
 
@@ -215,7 +215,7 @@ nextflow run nf-core/eager -profile docker --input samplesheet.tsv --fasta refer
 The typical command for running the pipeline is as follows:
 
 ```bash
-nextflow run nf-core/eager --input ./samplesheet.csv --outdir ./results --genome GRCh37 -profile docker
+nextflow run nf-core/eager --input ./samplesheet.csv --outdir ./results --fasta ./reference.fasta -profile docker
 ```
 
 This will launch the pipeline with the `docker` configuration profile.
@@ -269,7 +269,7 @@ with:
 ```yaml title="params.yaml"
 input: './samplesheet.csv'
 outdir: './results/'
-genome: 'GRCh37'
+fasta: './reference.fasta'
 <...>
 ```
 
