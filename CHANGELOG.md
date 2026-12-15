@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) The warning about reference parameters being ignored when a reference sheet is supplied now checks the correct parameters.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Replaced outdated parameter names in the parameter help texts.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Merged AdapterRemoval reads saved with `--preprocessing_savepreprocessedreads` are no longer named `<sample>_<library>_L<lane>_null.merged.fastq.gz`.
+- [#1272](https://github.com/nf-core/eager/issues/1272) Host removal now also removes (or replaces with `N`) mapped reads whose FASTQ read names end in `/1` or `/2`. Previously these reads were kept in the host-removed FASTQ files without a warning.
 
 ### `Dependencies`
 
