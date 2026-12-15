@@ -303,6 +303,131 @@ To further assist in reproducibility, you can use share and reuse [parameter fil
 > [!TIP]
 > If you wish to share such parameter files (such as upload as supplementary material for academic publications), make sure to NOT include cluster specific paths to files, nor institutional specific profiles.
 
+## Example analyses
+
+The commands below are starting points for common types of analyses.
+They only show the parameters that matter for each analysis; adjust the values to your data, and see the [parameters page](https://nf-co.re/eager/parameters) for all options.
+Replace `<version>` with the [release](https://github.com/nf-core/eager/releases) you want to use, and `docker` with the profile for your system.
+
+### Human population genetics on SNP capture data
+
+Typical for ancient human DNA enriched for the 1240K SNP panel, with half-UDG treated libraries, mapped against the hs37d5 human reference:
+
+```bash
+nextflow run nf-core/eager -r <version> -profile docker \
+    --input samplesheet.tsv \
+    --outdir ./results \
+    --fasta hs37d5.fa.gz \
+    --snpcapture_bed 1240K.pos.list_hs37d5.0based.bed \
+    --mapping_tool bwaaln \
+    --run_bamfiltering \
+    --bamfiltering_minreadlength 30 \
+    --bamfiltering_mappingquality 25 \
+    --run_damagemanipulation_bamutils \
+    --damagemanipulation_bamutils_trim_double_stranded_half_udg_left 2 \
+    --damagemanipulation_bamutils_trim_double_stranded_half_udg_right 2 \
+    --run_genotyping \
+    --genotyping_tool pileupcaller \
+    --genotyping_source trimmed \
+    --genotyping_pileupcaller_bedfile 1240K.pos.list_hs37d5.0based.bed \
+    --genotyping_pileupcaller_snpfile 1240K.snp \
+    --run_sexdeterrmine \
+    --sexdeterrmine_bedfile 1240K.pos.list_hs37d5.0based.bed \
+    --run_contaminationestimation_angsd \
+    --run_mtnucratio
+```
+
+- `--snpcapture_bed` adds on-target coverage statistics of the SNP panel to the QualiMap results.
+- The ends of the reads are trimmed with bamUtil to remove most damage-induced C to T changes, and these trimmed BAM files are genotyped (`--genotyping_source trimmed`).
+  Set the number of bases to trim with the `--damagemanipulation_bamutils_trim_*` parameters of each library type in your samplesheet (e.g. `..._none_udg_...` for non-UDG libraries).
+  For non-UDG libraries, you may prefer `--genotyping_pileupcaller_transitions_mode SkipTransitions` over trimming.
+- The sex determination, nuclear contamination estimation (on the X chromosome, for males) and mitochondrial-to-nuclear ratio expect the chromosome names of hs37d5 (`X`, `Y`, `MT`); see `--contaminationestimation_angsd_chrom_name` and `--mitochondrion_header` for other references.
+
+To also classify the mitochondrial haplogroups, genotype with a tool that produces VCF files instead, e.g. `--genotyping_tool ug --genotyping_source trimmed --run_mtdnahaplogroup`.
+
+### Pathogen genome reconstruction
+
+Mapping to one or more bacterial reference genomes, genotyping with GATK UnifiedGenotyper and building SNP alignments for phylogenetics with MultiVCFAnalyzer.
+The references are supplied in a [reference sheet](#reference-input), which can also hold a BED or GFF file of genes of interest in the `bedtools_feature_file` column (e.g. virulence factors), for which coverage statistics are computed:
+
+```bash
+nextflow run nf-core/eager -r <version> -profile docker \
+    --input samplesheet.tsv \
+    --outdir ./results \
+    --fasta_sheet reference_sheet.csv \
+    --mapping_tool bwaaln \
+    --mapping_bwaaln_n 0.1 \
+    --run_bamfiltering \
+    --bamfiltering_mappingquality 37 \
+    --run_mapstats_bedtools \
+    --run_genotyping \
+    --genotyping_tool ug \
+    --genotyping_source raw \
+    --genotyping_gatk_ug_out_mode EMIT_ALL_SITES \
+    --run_consensus \
+    --consensus_tool multivcfanalyzer
+```
+
+- A stricter `--mapping_bwaaln_n` (here 0.1, default 0.01) and a high mapping quality threshold reduce the number of reads from related environmental bacteria that map to the reference.
+- MultiVCFAnalyzer needs a call for every position of the reference to tell reference calls apart from positions without coverage, hence `EMIT_ALL_SITES`. It only supports VCF files of GATK UnifiedGenotyper with the default (diploid) ploidy, and uses the allele frequencies to call homozygous and heterozygous positions (see the `--consensus_multivcfanalyzer_*` parameters).
+- VCF files of previously published genomes can be added to the SNP alignment with the `vcf` column of the samplesheet.
+
+### Metagenomic screening
+
+Screening the reads that did not map to the reference (e.g. the human genome) for pathogens with MALT, and authenticating the hits with HOPS (MaltExtract and its postprocessing):
+
+```bash
+nextflow run nf-core/eager -r <version> -profile docker \
+    --input samplesheet.tsv \
+    --outdir ./results \
+    --fasta hs37d5.fa.gz \
+    --run_metagenomics \
+    --metagenomics_input unmapped \
+    --run_metagenomics_complexityfilter \
+    --metagenomics_complexityfilter_tool bbduk \
+    --metagenomics_profiling_tool malt \
+    --metagenomics_profiling_database /path/to/malt_database/ \
+    --run_metagenomics_postprocessing \
+    --metagenomics_maltextract_taxonlist taxa_of_interest.txt \
+    --metagenomics_maltextract_ncbidir /path/to/HOPS/Resources/
+```
+
+- The complexity filter removes low-complexity reads, which often give false-positive hits.
+- The database must have been built for the profiler you use: a MALT database cannot be used with Kraken2, and vice versa. Databases can be given as a directory or as a `.tar.gz` archive of a directory.
+- For a quick overview of the taxonomic composition of the samples, use `--metagenomics_profiling_tool kraken2` (or `krakenuniq` or `metaphlan`) with a database for that tool; MaltExtract and its taxon list and NCBI files are then not needed.
+- MALT cannot be combined with `--preprocessing_skippairmerging`.
+
+### Re-processing published BAM files
+
+To reprocess BAM files of previously published data with the same settings as your own data, list them in the `bam` column of the samplesheet, with `pairment` set to `single` and the name of the reference in `bam_reference_id`:
+
+```csv title="samplesheet.csv"
+sample_id,library_id,lane,colour_chemistry,pairment,strandedness,damage_treatment,r1,r2,bam,bam_reference_id
+PUBLISHED1,PUBLISHED1_LIB1,1,4,single,double,half,,,/path/to/PUBLISHED1.bam,hs37d5
+```
+
+and add `--convert_inputbam`, so that the reads are converted back to FASTQ and go through preprocessing and mapping again.
+Without `--convert_inputbam`, the BAM files enter the pipeline after mapping (and are only filtered, deduplicated, etc.).
+The `bam_reference_id` must match the reference name (here, the FASTA `hs37d5.fa.gz` given with `--fasta`).
+
+### Modern DNA
+
+For modern (or very well preserved) DNA, ancient DNA specific steps can be turned off and settings for longer reads used:
+
+```bash
+nextflow run nf-core/eager -r <version> -profile docker \
+    --input samplesheet.tsv \
+    --outdir ./results \
+    --fasta reference.fasta \
+    --mapping_tool bwamem \
+    --skip_damagecalculation \
+    --run_genotyping \
+    --genotyping_tool hc \
+    --genotyping_source raw
+```
+
+GATK HaplotypeCaller (`hc`) performs local re-assembly and is the preferred genotyper for higher-coverage modern data, while BWA mem is better suited to longer reads than BWA aln.
+
 ## Core Nextflow arguments
 
 > [!NOTE]

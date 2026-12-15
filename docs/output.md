@@ -783,7 +783,7 @@ In contrast to MarkDuplicates, which only considers the 5' position of a read, D
 </details>
 
 After deduplication, the BAM files of all libraries of a sample are merged into a single BAM file per reference.
-These are the BAM files that are used for downstream per-sample analyses, such as Qualimap, bedtools coverage, sex determination and, when `--genotyping_source raw` (the default) is used, genotyping.
+These are the BAM files that are used for downstream per-sample analyses, such as Qualimap, bedtools coverage, sex determination and, when `--genotyping_source raw` is used, genotyping.
 If deduplication is skipped, the BAM files after BAM filtering (or after mapping, if BAM filtering is also off) are merged instead.
 
 When genotyping is turned on and `--genotyping_source` is set to `rescaled`, `pmd` or `trimmed`, the damage-manipulated BAM files of all libraries of a sample are merged in the same way, and saved in a directory named after the genotyping source.
@@ -915,7 +915,7 @@ Damage estimation is run on the deduplicated BAM file of each library, with the 
 
 </details>
 
-Nuclear contamination estimation is turned on with `--run_contaminationestimation_angsd`, and requires a file of HapMap allele frequencies (`--contaminationestimation_angsd_hapmap`, or the `hapmap_file` column of the reference sheet).
+Nuclear contamination estimation is turned on with `--run_contaminationestimation_angsd`, and uses HapMap allele frequencies of the X chromosome. By default, the HapMap file shipped with the pipeline (`assets/angsd_resources/HapMapChrX.gz`, human X chromosome) is used; another file can be supplied with `--contaminationestimation_angsd_hapmap` or the `hapmap_file` column of the reference sheet. The name of the X chromosome in the reference is set with `--contaminationestimation_angsd_chrom_name` (default: `X`).
 
 [ANGSD](http://www.popgen.dk/angsd/index.php/ANGSD) is a software for analyzing next generation sequencing data. Among other functions, ANGSD can estimate contamination for chromosomes for which one copy exists, i.e. X-chromosome for humans with karyotype XY. To do this, we first generate a binary count file for the X-chromosome (`angsd`) and then perform a Fisher's exact test for finding a p-value and jackknife to get an estimate of contamination (`contamination`). Contamination is estimated with Method of Moments (MOM) and Maximum Likelihood (ML) for both Method1 and Method2. Method1 compares the total number of minor and major reads at SNP sites with the number of minor and major reads at adjacent sites, assuming independent errors between reads and sites, while Method2 only samples one read at each site to remove the previous assumption. The results of all methods for each library, as well as respective standard errors are summarised in `nuclear_contamination.txt` and `nuclear_contamination_mqc.json`.
 
