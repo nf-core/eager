@@ -1,0 +1,48 @@
+nextflow_pipeline {
+
+    name "Test pipeline: NFCORE_EAGER"
+    script "main.nf"
+    tag "pipeline"
+    tag "nfcore_eager"
+    tag "test_unmergedpairs"
+    profile "test_minimal" // Paired-end library with --skip_preprocessing, so its read pairs are not merged
+
+    // FASTQ extraction from the filtered BAM of a library with unmerged read pairs (#945, #1265):
+    // samtools fastq only recognises a pair when its reads are adjacent, so the BAM must be sorted by name first.
+    test("Unmerged read pairs: FASTQ extraction from the filtered BAM") {
+
+        when {
+            params {
+                outdir                                = "$outputDir"
+                run_bamfiltering                      = true
+                bamfiltering_generatefastq            = true
+                bamfiltering_retainunmappedgenomicbam = true
+            }
+        }
+
+        then {
+            // Read names of a gzipped FASTQ, in file order
+            def fastqNames = { String fastq ->
+                def lines = path(fastq).linesGzip
+                (0..<lines.size()).step(4).collect { lines[it].tokenize(' ')[0].substring(1) }
+            }
+
+            def prefix     = "$outputDir/read_filtering/fastq/data/JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause_bamfiltering_fastq"
+            def names_1    = fastqNames("${prefix}_1.fastq.gz")
+            def names_2    = fastqNames("${prefix}_2.fastq.gz")
+            def singletons = fastqNames("${prefix}_singleton.fastq.gz")
+
+            assertAll(
+                { assert workflow.success },
+                // Both files hold the same pairs, in the same order
+                { assert names_1.size() > 0 },
+                { assert names_1 == names_2 },
+                // Without the name sort, reads of pairs that are not adjacent in the coordinate-sorted BAM end up here
+                { assert snapshot(
+                    [ pairs: names_1.size(), singletons: singletons.size() ],
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_eager_software_mqc_versions.yml"),
+                ).match() },
+            )
+        }
+    }
+}
