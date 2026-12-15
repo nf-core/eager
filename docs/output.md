@@ -64,9 +64,9 @@ For more information about how to use MultiQC reports, see <http://multiqc.info>
 
 [Nextflow](https://docs.seqera.io/platform-cloud/reports/overview) provides excellent functionality for generating various reports relevant to the running and execution of the pipeline. This will allow you to troubleshoot errors with the running of the pipeline, and also provide you with other information such as launch commands, run times and resource usage.
 
-### Reference Genome Outputs
+### Reference genome outputs
 
-#### Reference Indexing
+#### Reference indexing
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -91,7 +91,7 @@ Depending on what is supplied as input by the user, and if `--save_reference` is
 It is highly recommend to move these files to a central location or cache directory on your machine to facilitate resume of the indices across different pipeline runs.
 In many cases indexing the reference genome for alignment can be the longest step of a pipeline run, therefore re-using indices in future runs (supplied to the pipeline with flags such as `--fasta_fai`, `--fasta_dict`, etc. or added to the reference sheet provided to `--fasta_sheet`) can greatly speed up analyses on other samples.
 
-#### Reference Masking
+#### Reference masking
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -106,7 +106,7 @@ In many cases indexing the reference genome for alignment can be the longest ste
 When PMD filtering is turned on (`--run_damagemanipulation_pmdfilter`) and a BED file is supplied with `--damagemanipulation_pmdfilter_reference_mask`, the reference FASTA is masked with `bedtools maskfasta` before it is given to PMDtools.
 This file is always saved, independent of `--save_reference`, so that it can be re-used in later runs with `--damagemanipulation_pmdfilter_masked_reference`.
 
-#### Reference Elongation
+#### Reference elongation
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -463,9 +463,9 @@ Bedtools coverage is only run if `--run_mapstats_bedtools` is supplied together 
 
 The output from this module can be useful for things such as checking for the presence/absence of virulence factors in ancient pathogen genomes, or getting coverage statistics on SNP capture positions.
 
-### Read Filtering
+### Read filtering
 
-#### Host Removal
+#### Host removal
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -484,7 +484,7 @@ The resulting FASTQ files can be used for data sharing purposes where the host D
 
 Alternatively you could use the resulting files for manual metagenomic screen outside of nf-core/eager (e.g. when your preferred taxonomic classifier isn't supported by nf-core/eager).
 
-#### BAM Filtering
+#### BAM filtering
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -516,7 +516,7 @@ Please be aware, that intermediate length and mapping quality filtered genomic B
 
 BAM filtering output may also be generated if metagenomic screening is turned on, as that implicitly activates the BAM filtering step to generate the FastQs used for metagenomic classification.
 
-### Metagenomics Complexity Filtering
+### Metagenomics complexity filtering
 
 #### BBDuk
 
@@ -571,7 +571,7 @@ The logs contain information about the amount of reads filtered.
 **Note:** To save output FastQ files, set the `--metagenomics_complexityfilter_savefastq` flag.
 Otherwise, only the log file will be saved.
 
-### Metagenomics Profiling
+### Metagenomics profiling
 
 #### MALT
 
@@ -669,7 +669,7 @@ KrakenUniq uses the same parameters as Kraken2 to control which files are saved:
 The output system of KrakenUniq can result in other `stdout` or `stderr` logging information being saved in the report file, therefore you must check your report files before downstream use!
 :::
 
-### Metagenomics Postprocessing
+### Metagenomics postprocessing
 
 #### taxpasta
 
@@ -788,11 +788,11 @@ If deduplication is skipped, the BAM files after BAM filtering (or after mapping
 
 When genotyping is turned on and `--genotyping_source` is set to `rescaled`, `pmd` or `trimmed`, the damage-manipulated BAM files of all libraries of a sample are merged in the same way, and saved in a directory named after the genotyping source.
 
-### Damage Manipulation
+### Damage manipulation
 
 There are three different options for manipulation of ancient DNA damage.
 
-#### Damage Rescaling
+#### Damage rescaling
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -817,7 +817,7 @@ Be advised that this process introduces reference bias in the resulting rescaled
 
 > ⚠️ Libraries with full UDG treatment (`damage_treatment` column of the samplesheet set to `full`) are not rescaled, as they are not expected to carry damage.
 
-#### Post-Mortem-Damage (PMD) Filtering
+#### Post-mortem damage (PMD) filtering
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -839,7 +839,7 @@ By filtering a BAM file for damaged reads in this way, it is possible to amelior
 By default, all positions are assessed for damage, but it is possible to provide a FASTA file masked for specific references (`--damagemanipulation_pmdfilter_masked_reference`) or a BED file to mask the reference FASTA within nf-core/eager (`--damagemanipulation_pmdfilter_reference_mask`).
 This can alleviate reference bias when running PMD filtering on capture data, where you might not want the allele of a SNP to be counted as damage when it is a transition.
 
-### Base Trimming
+### Base trimming
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -860,7 +860,7 @@ The number of bases trimmed can be set separately for the 5' and 3' ends, and fo
 
 > ⚠️ Within nf-core/eager, when BAM trimming is activated alongside PMD-filtering, trimming is performed _only_ on the PMD-filtered reads.
 
-### Damage Estimation
+### Damage estimation
 
 Damage estimation is run on the deduplicated BAM file of each library, with the tool selected with `--damagecalculation_tool` (`damageprofiler`, the default, or `mapdamage`). It can be skipped with `--skip_damagecalculation`.
 
@@ -877,8 +877,7 @@ Damage estimation is run on the deduplicated BAM file of each library, with the 
 
 </details>
 
-[DamageProfiler](https://github.com/Integrative-Transcriptomics/DamageProfiler)
-is a tool which calculates a variety of standard 'aDNA' metrics from a BAM file. The primary plots here are the misincorporation and length distribution plots. Ancient DNA undergoes depurination and hydrolysis, causing fragmentation of molecules into gradually shorter fragments, and cytosine to thymine deamination damage, that occur on the subsequent single-stranded overhangs at the ends of molecules.
+[DamageProfiler](https://github.com/Integrative-Transcriptomics/DamageProfiler) is a tool which calculates a variety of standard 'aDNA' metrics from a BAM file. The primary plots here are the misincorporation and length distribution plots. Ancient DNA undergoes depurination and hydrolysis, causing fragmentation of molecules into gradually shorter fragments, and cytosine to thymine deamination damage, that occur on the subsequent single-stranded overhangs at the ends of molecules.
 
 #### mapDamage2
 
@@ -901,7 +900,7 @@ is a tool which calculates a variety of standard 'aDNA' metrics from a BAM file.
 
 [mapDamage2](https://ginolhac.github.io/mapDamage/) is a computational framework written in Python and R, which tracks and quantifies DNA damage patterns among ancient DNA sequencing reads generated by Next-Generation Sequencing platforms. Based on a sample bam file and a fasta reference file, the software calculates the frequency of 5' C to T and 3' G to A misincorporations, as well as the read length distribution per strand.
 
-### Contamination estimation for Nuclear DNA
+### Contamination estimation for nuclear DNA
 
 #### ANGSD nuclear contamination
 
@@ -920,7 +919,7 @@ Nuclear contamination estimation is turned on with `--run_contaminationestimatio
 
 [ANGSD](http://www.popgen.dk/angsd/index.php/ANGSD) is a software for analyzing next generation sequencing data. Among other functions, ANGSD can estimate contamination for chromosomes for which one copy exists, i.e. X-chromosome for humans with karyotype XY. To do this, we first generate a binary count file for the X-chromosome (`angsd`) and then perform a Fisher's exact test for finding a p-value and jackknife to get an estimate of contamination (`contamination`). Contamination is estimated with Method of Moments (MOM) and Maximum Likelihood (ML) for both Method1 and Method2. Method1 compares the total number of minor and major reads at SNP sites with the number of minor and major reads at adjacent sites, assuming independent errors between reads and sites, while Method2 only samples one read at each site to remove the previous assumption. The results of all methods for each library, as well as respective standard errors are summarised in `nuclear_contamination.txt` and `nuclear_contamination_mqc.json`.
 
-### Sex Determination
+### Sex determination
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -1059,7 +1058,7 @@ Consensus calling is turned on with `--run_consensus`, and requires genotyping w
 
 [MultiVCFAnalyzer](https://github.com/alexherbig/MultiVCFAnalyzer) is a SNP filtering and SNP alignment generation tool, designed around (but not limited to) low coverage ancient DNA data. MultiVCFanalyzer reads multiple VCF files as produced by GATK UnifiedGenotyper, performs filtering based on a number of criteria, and provides the combined genotype calls in a number of formats that are suitable for follow-up analyses such as phylogenetic reconstruction, SNP effect analyses, population genetic analyses etc. Furthermore, the results are provided in the form of various tables for manual inspection and presentation/publication purposes.
 
-### mtDNA Haplogroup Classification
+### mtDNA haplogroup classification
 
 #### Haplogrep3
 
