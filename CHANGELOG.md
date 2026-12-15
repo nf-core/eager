@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v3.0.0dev - [unreleased<!-- TODO nf-core: replace with date on release -->]
+## v3.0.0dev - [unreleased]
 
 ### `Added`
 
@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MetaPhlAn 4.3 (nf-core module update) no longer writes a BIOM file next to the profile: the `*.biom` file is not published any more, and the Bowtie2 output is published as `*.mapout.bz2` instead of `*.bowtie2out.txt`. The `*_profile.txt` file and the taxpasta output are unchanged in format.
 - The BBDuk module (nf-core update) names its filtered reads `*.trimmed.fastq.gz`. The published BBDuk FASTQ files keep their names (`*_complexity.fastq.gz`), but the metagenomics outputs made from them with `--metagenomics_complexityfilter_tool bbduk` now carry `.trimmed` in their names (e.g. MALT `*_complexity.trimmed.rma6`, MEGAN and MaltExtract files).
 - The MALT logs are concatenated with the nf-core `find/concatenate` module (process `FIND_CONCATENATE_MALT`) instead of the deprecated `cat/cat` module. The file name is unchanged; the logs are now concatenated in the order of their file names.
+- [#1157](https://github.com/nf-core/eager/issues/1157) The default branch of the pipeline will be `main` instead of `master` from this release on: `manifest.defaultBranch`, the schema `$id`s and links to the repository now point to `main`.
 
 ### `Dependencies`
 
