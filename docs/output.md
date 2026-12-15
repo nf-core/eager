@@ -12,9 +12,23 @@ All paths are relative to the top-level results directory.
 
 The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
 
-- [FastQC](#fastqc) - Raw read QC
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
+- [Reference genome outputs](#reference-genome-outputs) - Reference indices, elongated and masked references
+- [Preprocessing](#preprocessing) - Sequencing QC (FastQC or Falco), adapter removal, trimming and read merging (fastp or AdapterRemoval)
+- [Mapping](#mapping) - Alignment of reads to the reference(s) (BWA aln, BWA mem, Bowtie 2, CircularMapper or MapAD)
+- [Mapping statistics](#mapping-statistics) - Percent on target, library complexity, coverage and mitochondrial-to-nuclear ratio
+- [Read filtering](#read-filtering) - Host removal, and length, quality and mapped/unmapped filtering of BAM files
+- [Metagenomics](#metagenomics-complexity-filtering) - Complexity filtering, taxonomic profiling and postprocessing of (un)mapped reads
+- [Deduplication](#deduplication) - Removal of PCR duplicates
+- [Final BAM files](#final-bam-files) - Per-sample BAM files with all libraries merged
+- [Damage manipulation](#damage-manipulation) - Damage rescaling, PMD filtering and base trimming
+- [Damage estimation](#damage-estimation) - Calculation of ancient DNA damage patterns
+- [Contamination estimation](#contamination-estimation-for-nuclear-dna) - Nuclear contamination estimation for males
+- [Sex determination](#sex-determination) - Genetic sex assignment of human individuals
+- [Genotyping](#genotyping) - Variant calling and genotyping
+- [Consensus calling](#consensus-calling) - SNP alignments and tables across samples
+- [mtDNA haplogroup classification](#mtdna-haplogroup-classification) - Classification of human mitochondrial haplogroups
 
 ### MultiQC
 
@@ -60,7 +74,7 @@ For more information about how to use MultiQC reports, see <http://multiqc.info>
 - `reference/`
   - `<reference_id>/`
     - `fasta/`: _Only present if fasta index and sequence dict files are generated, or provided fasta was gzipped._
-      - `*.{fasta,fna,fa,fa}`: Uncompressed input FASTA file (if supplied to pipeline gzipped).
+      - `*.{fasta,fna,fas,fa}`: Uncompressed input FASTA file (if supplied to pipeline gzipped).
       - `*.fasta.fai`: SAMtools index file.
       - `*.dict`: `picard CreateSequenceDictionary` index file.
     - `bwa/`: _Only present if BWA aligner selected, and no mapper index directory was provided._
@@ -76,6 +90,21 @@ Depending on what is supplied as input by the user, and if `--save_reference` is
 
 It is highly recommend to move these files to a central location or cache directory on your machine to facilitate resume of the indices across different pipeline runs.
 In many cases indexing the reference genome for alignment can be the longest step of a pipeline run, therefore re-using indices in future runs (supplied to the pipeline with flags such as `--fasta_fai`, `--fasta_dict`, etc. or added to the reference sheet provided to `--fasta`) can greatly speed up analyses on other samples.
+
+#### Reference Masking
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `reference/`
+  - `<reference_id>/`
+    - `masked_reference/`
+      - `<reference_id>.masked.fa`: Reference FASTA file in which the regions of the BED file given to `--damagemanipulation_pmdfilter_reference_mask` are replaced with `N`.
+
+</details>
+
+When PMD filtering is turned on (`--run_damagemanipulation_pmdfilter`) and a BED file is supplied with `--damagemanipulation_pmdfilter_reference_mask`, the reference FASTA is masked with `bedtools maskfasta` before it is given to PMDtools.
+This file is always saved, independent of `--save_reference`, so that it can be re-used in later runs with `--damagemanipulation_pmdfilter_masked_reference`.
 
 #### Reference Elongation
 
@@ -108,11 +137,13 @@ In many cases indexing the reference genome for alignment can be the longest ste
 
 - `preprocessing/`
   - `fastqc_raw/`
-    - `*_fastqc.html`: FastQC report containing quality metrics of input FASTQs.
-    - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
+    - `stats/`
+      - `*_fastqc.html`: FastQC report containing quality metrics of input FASTQs.
+      - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
   - `fastqc_processed/`
-    - `*_fastqc.html`: FastQC report containing quality metrics of pipeline preprocessed FASTQs.
-    - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
+    - `stats/`
+      - `*_fastqc.html`: FastQC report containing quality metrics of pipeline preprocessed FASTQs.
+      - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
 
 </details>
 
@@ -120,6 +151,7 @@ In many cases indexing the reference genome for alignment can be the longest ste
 It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences.
 For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
 
+FastQC is the default sequencing QC tool (`--sequencing_qc_tool fastqc`).
 FastQC results in the `fastqc_raw/` directory contain the results of running FastQC on the 'raw' input files (with no processing by the pipeline).
 The `fastqc_processed/` directory is for reads run through either fastp or AdapterRemoval preprocessing, and therefore will only be present if preprocessing is executed.
 
@@ -130,9 +162,11 @@ The `fastqc_processed/` directory is for reads run through either fastp or Adapt
 
 - `preprocessing/`
   - `falco_raw/`
-    - `*_falco.{html,txt}`: Falco report containing quality metrics of input FASTQs.
+    - `stats/`
+      - `*_falco.{html,txt}`: Falco report containing quality metrics of input FASTQs.
   - `falco_processed/`
-    - `*_falco.{html,txt}`: Falco report containing quality metrics of pipeline preprocessed FASTQs.
+    - `stats/`
+      - `*_falco.{html,txt}`: Falco report containing quality metrics of pipeline preprocessed FASTQs.
 
 </details>
 
@@ -142,6 +176,7 @@ For further reading and documentation see the [Falco GitHub repository](https://
 
 Falco results in the `falco_raw/` directory contain the results of running Falco on the 'raw' input files (with no processing by the pipeline).
 The `falco_processed/` directory is for reads run through either fastp or AdapterRemoval preprocessing, and therefore will only be present if preprocessing is executed.
+Falco is only run if `--sequencing_qc_tool falco` is supplied, in place of FastQC.
 These Falco results occur in both .html (the report) and .txt format (raw data), and should provide the same information as with FastQC.
 
 #### AdapterRemoval
@@ -149,7 +184,7 @@ These Falco results occur in both .html (the report) and .txt format (raw data),
 <details markdown="1">
 <summary>Output files</summary>
 
-- `preprocessing/`
+- `preprocessing/adapterremoval/`
   - `stats/`
     - `*.settings`: Log file of the AdapterRemoval execution containing trimming, merging, and other read summary statistics.
   - `data/`
@@ -165,6 +200,8 @@ These Falco results occur in both .html (the report) and .txt format (raw data),
 
 [AdapterRemoval](https://adapterremoval.readthedocs.io/) removes residual adapter sequences from single-end (SE) or paired-end (PE) FASTQ reads, optionally trimming Ns and low qualities bases and/or collapsing overlapping paired-end mates into one read.
 
+AdapterRemoval is only run if `--preprocessing_tool adapterremoval` is supplied.
+
 The resulting FASTQ files will only be present in your results directory if you run with `--preprocessing_savepreprocessedreads`.
 The `.settings` log files should always be present if AdapterRemoval has been run.
 
@@ -173,9 +210,9 @@ The `.settings` log files should always be present if AdapterRemoval has been ru
 <details markdown="1">
 <summary>Output files</summary>
 
-- `preprocessing/`
+- `preprocessing/fastp/`
   - `stats/`
-    - `*.{log,html,json}`: Log files of the AdapterRemoval execution containing trimming, merging, and other read summary statistics. The three files contain the same information stored in different formats.
+    - `*.{log,html,json}`: Log files of the fastp execution containing trimming, merging, and other read summary statistics. The three files contain the same information stored in different formats.
   - `data/`
     - `*.merged.fastq.gz`: Final FASTQ file of paired-end data that have undergone quality trimming, and merging. May, or may not include unmerged reads (singletons), depending on your parameters. These are the final reads used downstream for paired-end data.
     - `*.fastp.fastq.gz`: Final FASTQ file of single-end data that have undergone quality trimming. These are the final reads used downstream for single-end data.
@@ -184,6 +221,7 @@ The `.settings` log files should always be present if AdapterRemoval has been ru
 </details>
 
 [fastp](https://github.com/OpenGene/fastp) is an all-in-one FASTQ preprocessor (QC/adapters/trimming/filtering/splitting/merging etc.)
+It is the default preprocessing tool of nf-core/eager (`--preprocessing_tool fastp`).
 
 The resulting FASTQ files will only be present in your results directory if you run with `--preprocessing_savepreprocessedreads`.
 The various log files should always be present if fastp has been run.
@@ -251,6 +289,30 @@ The resulting BAM file is then realigned using CircularMapper RealignSAMFile.
 The reference coordinates of this BAM file have been adjusted to those of the original reference genome (prior to elongation).
 
 If a BAM input is provided, the sorted input BAM file, its index, and flagstat statistics will be provided in the mapping output directory, alongside the other output files.
+
+#### MapAD
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `mapping/mapad/`
+  - `data/`
+    - `*.bam`: Sorted reads aligned against a reference genome in BAM format with no additional filtering.
+    - `*.{bai,csi}`: Index file corresponding to a BAM file which is for faster downstream steps (e.g. SAMtools).
+  - `stats/`
+    - `*.flagstat`: Statistics of aligned reads from `samtools flagstat`.
+
+</details>
+
+[MapAD](https://github.com/mpieva/mapAD) is an ancient DNA-aware short-read mapper.
+It uses an aDNA damage model during alignment, so that C to T (and G to A) substitutions caused by deamination are penalised less than other mismatches.
+The damage model is set with the `--mapping_mapad_*` parameters.
+
+If a BAM input is provided, the sorted input BAM file, its index, and flagstat statistics will be provided in the mapping output directory, alongside the other output files.
+
+#### Mapping output file names
+
+For all mappers, the BAM files of all sequencing lanes of a library are merged, so you will receive one BAM file per library and reference, named `<sample_id>_<library_id>_<reference_id>_sorted.bam`.
 
 ### Mapping statistics
 
@@ -326,8 +388,9 @@ The combination of reported statistics will vary depending on the steps of the p
 <details markdown="1">
 <summary>Output files</summary>
 
-- `mapping/`
-  - `*.{c_curve,lc_extrap}.txt`: A two column text file with the first column representing sequencing depth and the second an estimate of unique reads.
+- `authentication/preseq/`
+  - `stats/`
+    - `*.{c_curve,lc_extrap}.txt`: A two column text file with the first column representing sequencing depth and the second an estimate of unique reads.
 
 </details>
 
@@ -338,6 +401,9 @@ The latter algorithm performs library complexity extrapolation, using the data g
 
 The resulting histogram file contains estimated unique read counts at different sequencing depths, and can be used to plot the complexity curve for a library.
 These curves are displayed in the MultiQC report of your run, but you can also use the output histogram file for further exploration e.g. in R to find your sequencing target depth.
+
+Only one of the two algorithms is run, as selected with `--mapstats_preseq_mode` (default: `c_curve`).
+Preseq is run per library on the BAM files before deduplication, and can be turned off with `--skip_mapstats_preseq`.
 
 #### QualiMap
 
@@ -381,10 +447,10 @@ The ratio will typically be high, but varies depending on the tissue type the DN
 <details markdown="1">
 <summary>Output file</summary>
 
-- `mapstats/bedtools/`
+- `authentication/bedtools/`
   - `stats/`
-    - `*.breadth.gz`: This file will have the contents of your annotation file (e.g. BED/GFF), and the following subsequent columns: no. reads on feature, # bases at depth, length of feature, and % of feature.
-    - `*.depth.gz`: This file will have the the contents of your annotation file (e.g. BED/GFF), and an additional column which is mean depth coverage (i.e. average number of reads covering each position).
+    - `<sample_id>_<reference_id>_breadth.bed`: This file will have the contents of your annotation file (e.g. BED/GFF), and the following subsequent columns: no. reads on feature, # bases at depth, length of feature, and % of feature.
+    - `<sample_id>_<reference_id>_depth.bed`: This file will have the the contents of your annotation file (e.g. BED/GFF), and an additional column which is mean depth coverage (i.e. average number of reads covering each position).
 
 </details>
 
@@ -393,7 +459,7 @@ Bedtools allows one to intersect, merge, count, complement, and shuffle genomic 
 
 The `bedtools coverage` tool computes both the depth and breadth of coverage of features.
 Depth of coverage is the number of reads that overlap each reference position, while breadth of coverage is the fraction of reference positions that are covered at a given coverage.
-By default, the calculated values are based on the entire genome, unless a feature file was provided with `--mapstats_bedtools_featurefile`, in which case, additional coverage statistics will be computed for the specified regions.
+Bedtools coverage is only run if `--run_mapstats_bedtools` is supplied together with a feature file (BED or GFF) with `--mapstats_bedtools_featurefile`, or with the `bedtools_feature_file` column of the reference sheet. The statistics are computed for each feature in this file, on the deduplicated BAM file of each sample (all libraries merged).
 
 The output from this module can be useful for things such as checking for the presence/absence of virulence factors in ancient pathogen genomes, or getting coverage statistics on SNP capture positions.
 
@@ -426,15 +492,17 @@ Alternatively you could use the resulting files for manual metagenomic screen ou
 - `read_filtering/`
   - `filtered_bams/`
     - `data`
-      - `*_lengthonly.filtered.bam`: BAM file containing length-filtered mapped and unmapped reads.
-      - `*.filtered.bam`: BAM file containing mapped quality filtered reads (and optionally length filtering and unmapped reads, if specified by the user with the corresponding parameters).
+      - `*_filtered.bam`: BAM file containing mapping quality filtered reads (and optionally length filtered and/or unmapped reads, depending on the parameters supplied). Only present if `--bamfiltering_savefilteredbams` is supplied.
+      - `*.filtered.bam`: BAM file containing only the length-filtered reads (mapped and unmapped), produced before mapping quality filtering when `--bamfiltering_minreadlength` is above 0. Only present if `--bamfiltering_savefilteredbams` is supplied.
       - `*.{bai,csi}`: Corresponding index files of any generated BAM files.
-      - `*.unmapped_other_{1,2,other,singleton}.fastq.gz`: FASTQ file containing only unmapped reads, if specified for generation, without length filtering.
-        - If you do read merging or have single-end data you will only get one file containing (`*_other*`) containing all reads (the others will be empty).
-        - If you skip merging for _paired-end data_ you'll get reads separately (`_1`, `_2`, `_singleton`), with `other` being empty.
-      - `*mapped_{1,2,other,singleton}.fastq.gz`: FASTQ file containing only mapped reads, if specified for generation, without length or quality filtering. If you do read merging you will only get one file containing (`*_other*`) containing all reads. If you skip merging you'll get them separately (`_1`, `_2` etc.).
-    - `stats`
-      - `*filtered.flagstat`: Statistics of aligned reads from `samtools flagstat`.
+    - `stats/`
+      - `*_filtered.flagstat`: Statistics of aligned reads from `samtools flagstat`, after filtering.
+  - `fastq/`
+    - `data/`
+      - `*_bamfiltering_fastq_{1,2,other,singleton}.fastq.gz`: FASTQ files of the reads of the filtered BAM file. Only present if `--bamfiltering_generatefastq` is supplied.
+      - `*_metagenomics_fastq_{unmapped,mapped,all}_{1,2,other,singleton}.fastq.gz`: FASTQ files of the reads that are sent to metagenomic screening, as selected with `--metagenomics_input`. Only present if `--metagenomics_input_savefastq` is supplied.
+        - If you do read merging or have single-end data, all reads are in the `*_other*` file.
+        - If you skip merging for _paired-end data_ you'll get reads separately (`_1`, `_2`, `_singleton`).
 
 </details>
 
@@ -446,7 +514,7 @@ If bam filtering is turned on, by default only mapped reads are retained for dow
 
 Please be aware, that intermediate length and mapping quality filtered genomic BAM files are _not_ saved in the results directory automatically, with the assumption that downstream deduplicated BAM files are preferred for further analyses - see the [parameters](https://nf-co.re/eager/parameters) page for more information if you wish to save these.
 
-BAM Fitlering output may also be generated if metagenomic screening is turned on, as that implicitly activates the BAM filtering step to generate the FastQs used for metagenomic classification.
+BAM filtering output may also be generated if metagenomic screening is turned on, as that implicitly activates the BAM filtering step to generate the FastQs used for metagenomic classification.
 
 ### Metagenomics Complexity Filtering
 
@@ -455,7 +523,7 @@ BAM Fitlering output may also be generated if metagenomic screening is turned on
 <details markdown="1">
 <summary>Output files</summary>
 
-- `metagenomics/bbduk/bbduk`
+- `metagenomics/bbduk/`
   - `data/`
     - `*_complexity.fastq.gz`: FASTQ file containing the complexity filtered reads
   - `stats/`
@@ -481,7 +549,7 @@ Otherwise, only the log file will be saved.
 <details markdown="1">
 <summary>Output files</summary>
 
-- `metagenomics/prinseq`
+- `metagenomics/prinseq/`
   - `data/`
     - `*_complexity_good_out.fastq.gz`: FASTQ file containing the complexity filtered reads
   - `stats/`
@@ -515,7 +583,7 @@ Otherwise, only the log file will be saved.
 - `metagenomics/malt/`
   - `data/`
     - `*.rma6`: binary file containing all alignments and taxonomic information of hits that can be loaded into the [MEGAN6](https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/algorithms-in-bioinformatics/software/megan6/) interactive viewer.
-    - `*.blastn.sam`: sparse SAM file containing alignments of each hit (if `--metagenomics_malt_savereads`)
+    - `*.sam.gz`: sparse SAM file containing alignments of each hit (if `--metagenomics_malt_savereads`)
   - `stats/`
     - `*.log`: LOG files containing the log of the MALT execution. NOTE: If you are running parallel malt runs with `--metagenomics_malt_group_size` set above 0, you will obtain a log file named `<database>_<strandedness>_<group_id>-run-malt-run.log` for each group of the parallel executions. The `<database>_runtime_log_concatenated.log` file contains the concatenated logs of all the groups.
 
@@ -530,7 +598,7 @@ The rma-file is further processed by the taxpasta module to provide a standardis
 
 The `.sam` files will only be generated if you supply the `--metagenomics_malt_savereads` parameter to the pipeline.
 
-### MetaPhlAn
+#### MetaPhlAn
 
 [MetaPhlAn](https://github.com/biobakery/metaphlan) is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level resolution via marker genes.
 
@@ -559,23 +627,21 @@ The alignments are listed in tab-separated columns, including Read ID and Marker
 
 - `metagenomics/kraken2/`
   - `data/`
-    - `*.classified.fastq.gz`: FASTQ file containing all reads that had a hit against a reference in the database for a given sample
-    - `*.unclassified.fastq.gz`: FASTQ file containing all reads that did not have a hit in the database for a given sample
+    - `*.classified{,_1,_2}.fastq.gz`: FASTQ file containing all reads that had a hit against a reference in the database for a given sample
+    - `*.unclassified{,_1,_2}.fastq.gz`: FASTQ file containing all reads that did not have a hit in the database for a given sample
   - `stats/`
-    - `*.report.txt`: A Kraken2 report that summarises the fraction abundance, taxonomic ID, number of Kmers, taxonomic path of all the hits in the Kraken2 run for a given sample. Will contain 8 columns rather than 6 if `--metagenomics_kraken2_saveminimizers` specified.
-    - `*.classifiedreads.txt`: A list of read IDs and the hits each read had against each database for a given sample
+    - `*.kraken2.report.txt`: A Kraken2 report that summarises the fraction abundance, taxonomic ID, number of Kmers, taxonomic path of all the hits in the Kraken2 run for a given sample. Will contain 8 columns rather than 6 if `--metagenomics_kraken2_saveminimizers` specified.
+    - `*.kraken2.classifiedreads.txt`: A list of read IDs and the hits each read had against each database for a given sample
 
 </details>
 
 [Kraken2](https://ccb.jhu.edu/software/kraken2/) is a taxonomic sequence classifier that assigns taxonomic labels to DNA sequences. Kraken examines the k-mers within a query sequence and uses the information within those k-mers to query a database.
 That database maps k-mers to the lowest common ancestor (LCA) of all genomes known to contain a given k-mer.
 
-The main taxonomic classification file from Kraken2 is the `*_combined_reports.txt` or `*.report.txt` file
-The former provides you the broadest over view of the taxonomic classification results across all samples against a single database, where you get two columns for each sample (e.g. `2_all` and `2_lvl`), as well as a summarised column summing up across all samples (`tot_all` and `tot_lvl`).
-The latter gives you the most information for a single sample.
-The report file is also used as input for taxpasta.
+The main taxonomic classification file from Kraken2 is the `*.kraken2.report.txt` file, which gives you the most information for a single sample.
+The report files of all samples are combined into a single table by [taxpasta](#taxpasta).
 
-The `.fastq` and `*classifiedreads.txt` files will only be generated if you supply the paramteres `--metagenomics_kraken2_savereads` and `--metagenomics_kraken2_savereadclassifications` to the pipeline respectively.
+The `.fastq` and `*classifiedreads.txt` files will only be generated if you supply the parameters `--metagenomics_kraken2_savereads` and `--metagenomics_kraken2_savereadclassifications` to the pipeline respectively.
 
 #### KrakenUniq
 
@@ -587,17 +653,17 @@ The `.fastq` and `*classifiedreads.txt` files will only be generated if you supp
     - `*.classified.fastq.gz`: FASTQ file containing all reads that had a hit against a reference in the database for a given sample
     - `*.unclassified.fastq.gz`: FASTQ file containing all reads that did not have a hit in the database for a given sample
   - `stats/`
-    - `*.report.txt`: A Kraken2-style report that summarises the fraction abundance, taxonomic ID, number of Kmers, taxonomic path of all the hits, with an additional column for k-mer coverage, that allows for more accurate distinguishing between false-positive/true-postitive hits
-    - `*.classifiedreads.txt`: A list of read IDs and the hits each read had against each database for a given sample
+    - `*.krakenuniq.report.txt`: A Kraken2-style report that summarises the fraction abundance, taxonomic ID, number of Kmers, taxonomic path of all the hits, with an additional column for k-mer coverage, that allows for more accurate distinguishing between false-positive/true-postitive hits
+    - `*.krakenuniq.classified.txt`: A list of read IDs and the hits each read had against each database for a given sample
 
 </details>
 
 [KrakenUniq](https://github.com/fbreitwieser/krakenuniq) (formerly KrakenHLL) is an extenson to the fast k-mer-based classification in [Kraken](https://github.com/DerrickWood/kraken), with an efficient algorithm for additionally assessing the coverage of unique k-mers found in each species in a dataset.
 
-The main taxonomic classification file from KrakenUniq is the `*report.txt` file.
+The main taxonomic classification file from KrakenUniq is the `*.krakenuniq.report.txt` file.
 This is an extension of the Kraken2 report with the additional k-mer coverage information that provides more information about the accuracy of hits.
 
-The `.fastq` and `*classifiedreads.txt` files will only be generated if you supply the paramteres `--metagenomics_kraken2_savereads` and `--metagenomics_kraken_save_readclassifications` to the pipeline respectively.
+KrakenUniq uses the same parameters as Kraken2 to control which files are saved: the `.fastq.gz` and `*.krakenuniq.classified.txt` files will only be generated if you supply the parameters `--metagenomics_kraken2_savereads` and `--metagenomics_kraken2_savereadclassifications` to the pipeline respectively.
 
 :::info
 The output system of KrakenUniq can result in other `stdout` or `stderr` logging information being saved in the report file, therefore you must check your report files before downstream use!
@@ -620,11 +686,29 @@ The file provides an overview of the classification results for all analysed sam
 
 </details>
 
+If only a single sample was profiled, `taxpasta standardise` is used in place of `taxpasta merge`, and the table then only contains the results of that sample.
+
+#### MEGAN summaries
+
+<details markdown=1>
+<summary>Output files</summary>
+
+- `metagenomics/megan_summaries/`
+  - `stats/`
+    - `*.txt.gz`: Table of the number of reads assigned to each taxon in a MALT `.rma6` file, as produced by MEGAN's `rma2info` (classification to count, `-c2c Taxonomy`).
+    - `*.megan`: MEGAN summary file, that can be loaded into MEGAN6 in place of the much larger `.rma6` file.
+
+</details>
+
+When MALT is used for metagenomic profiling, the `.rma6` files are converted to a tabular format with MEGAN's `rma2info` tool.
+These tables are the input of taxpasta for MALT results.
+
 #### maltExtract
 
 The output directory for maltExtract, as implemented under [HOPS](https://github.com/rhuebler/HOPS).
 maltExtract applies various heuristics of ancient authenticity and presence to MEGAN read assignments, across a given set of candidate taxon.
-<!-- TODO: The MaltEXract section still needs updating-->
+It is only run when MALT is the metagenomic profiling tool and `--run_metagenomics_postprocessing` is supplied, together with a list of candidate taxa (`--metagenomics_maltextract_taxonlist`) and the NCBI taxonomy directory (`--metagenomics_maltextract_ncbidir`).
+
 <details markdown="1">
 <summary>Output files</summary>
 
@@ -655,24 +739,23 @@ Results are highly dependent upon the taxon being analyzed, as different microbi
 
 ### Deduplication
 
-Deduplication is carried by two possible tools, as described below.
-The expected output files are the same in both cases.
-
-#### picard MarkDuplicates
-
 <details markdown="1">
 <summary>Output files</summary>
 
-- `deduplication/`
+- `deduplication/<deduplication_tool>/`
   - `data/`
-    - `*.dedupped.bam`: Unique reads aligned to a reference genome in BAM format.
-    - `*.dedupped.bam.{bai,csi}`: Index file corresponding to the BAM file.
+    - `*_dedupped.bam`: Unique reads aligned to a reference genome in BAM format, one file per library and reference.
+    - `*_dedupped.bam.{bai,csi}`: Index file corresponding to the BAM file.
   - `stats/`
-    - `*.dedupped.flagstat`: Statistics of aligned reads from SAMtools `flagstat`, after removal of PCR duplicates.
+    - `*_dedupped.flagstat`: Statistics of aligned reads from SAMtools `flagstat`, after removal of PCR duplicates.
 
 </details>
 
-Deduplication is carried by two possible tools, as described below. However the expected output files are the same for both.
+Deduplication is carried out by one of two possible tools, as described below, selected with `--deduplication_tool` (`markduplicates`, the default, or `dedup`).
+The expected output files are the same for both, but are stored in a directory named after the tool.
+Deduplication can be skipped with `--skip_deduplication`.
+
+To speed up deduplication of large references, each BAM file is split by contig (or groups of contigs) before deduplication, and the deduplicated parts are merged back together afterwards.
 
 #### picard MarkDuplicates
 
@@ -681,6 +764,29 @@ Deduplication is carried by two possible tools, as described below. However the 
 #### DeDup
 
 [DeDup](https://github.com/apeltzer/DeDup) is a merged-read deduplication tool capable of performing merged-read deduplication on paired-end sequencing data in BAM files.
+In contrast to MarkDuplicates, which only considers the 5' position of a read, DeDup considers both ends of merged reads. It is therefore only recommended for libraries in which (almost) all reads were merged.
+
+### Final BAM files
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `final_bams/`
+  - `raw/`
+    - `data/`
+      - `<sample_id>_<reference_id>.bam`: Deduplicated reads of all libraries of a sample merged into a single BAM file, per reference.
+      - `<sample_id>_<reference_id>.bam.{bai,csi}`: Index file corresponding to the BAM file.
+    - `stats/`
+      - `<sample_id>_<reference_id>.flagstat`: Statistics of aligned reads from SAMtools `flagstat`.
+  - `{rescaled,pmd,trimmed}/`: Same structure as `raw/`, for the damage-manipulated BAM files selected with `--genotyping_source`. Only present if genotyping is turned on and `--genotyping_source` is not `raw`.
+
+</details>
+
+After deduplication, the BAM files of all libraries of a sample are merged into a single BAM file per reference.
+These are the BAM files that are used for downstream per-sample analyses, such as Qualimap, bedtools coverage, sex determination and, when `--genotyping_source raw` (the default) is used, genotyping.
+If deduplication is skipped, the BAM files after BAM filtering (or after mapping, if BAM filtering is also off) are merged instead.
+
+When genotyping is turned on and `--genotyping_source` is set to `rescaled`, `pmd` or `trimmed`, the damage-manipulated BAM files of all libraries of a sample are merged in the same way, and saved in a directory named after the genotyping source.
 
 ### Damage Manipulation
 
@@ -691,12 +797,16 @@ There are three different options for manipulation of ancient DNA damage.
 <details markdown="1">
 <summary>Output files</summary>
 
-- `damage_manipulation/`
-  - `*_rescaled.bam`: Reads with their base qualities rescaled according to the bayesian aDNA damage model, in BAM format.
-  - `*_rescaled.bam.{bai,csi}`: Index file corresponding to the BAM file.
-  - `results_*/Stats_out_MCMC_*{.pdf,.csv}`: CSV and PDF files containing information about the damage model used in rescaling.
+- `damage_manipulation/mapdamage2/`
+  - `data/`
+    - `*_rescaled.bam`: Reads with their base qualities rescaled according to the bayesian aDNA damage model, in BAM format.
+    - `*_rescaled.bam.bai`: Index file corresponding to the BAM file.
+  - `stats/`
+    - `results_*/Stats_out_MCMC_*{.pdf,.csv}`: CSV and PDF files containing information about the damage model used in rescaling.
 
 </details>
+
+Damage rescaling is turned on with `--run_damagemanipulation_rescale`.
 
 [mapDamage2](https://ginolhac.github.io/mapDamage/) can apply a probabilistic bayesian model to rescale quality scores of likely-damaged positions in the reads. A new BAM file is constructed by downscaling quality values for misincorporations likely due to ancient DNA damage according to their initial qualities, position in reads, and damage patterns. These BAM files have damage probabilistically removed via a bayesian model.
 Rescaling a BAM file in this way can help reduce/remove the effects of DNA damage from downstream analysis.
@@ -705,7 +815,7 @@ Be advised that this process introduces reference bias in the resulting rescaled
 
 **This functionality does not produce any MultiQC output.**
 
-> ⚠️ Warning: rescaled libraries will not be merged with non-scaled libraries of the same sample for downstream genotyping, as the underlying damage model may be different for each library. If you wish to merge these, please do this manually and re-run nf-core/eager using the merged BAMs as input.
+> ⚠️ Libraries with full UDG treatment (`damage_treatment` column of the samplesheet set to `full`) are not rescaled, as they are not expected to carry damage.
 
 #### Post-Mortem-Damage (PMD) Filtering
 
@@ -720,6 +830,8 @@ Be advised that this process introduces reference bias in the resulting rescaled
     - `*_pmdfiltered.flagstat`: Statistics of aligned reads after from SAMtools `flagstat`, after filtering for post-mortem damage.
 
 </details>
+
+PMD filtering is turned on with `--run_damagemanipulation_pmdfilter`.
 
 [pmdtools](https://github.com/pontussk/PMDtools) implements a likelihood framework incorporating a postmortem damage (PMD) score, base quality scores and biological polymorphism to identify degraded DNA sequences that are unlikely to originate from modern contamination.
 Using the model, each sequence is assigned a PMD score, for which positive values indicate support for the sequence being genuinely ancient.
@@ -739,21 +851,29 @@ This can alleviate reference bias when running PMD filtering on capture data, wh
 
 </details>
 
-[bamUtil trimBam](https://genome.sph.umich.edu/wiki/BamUtil) trims the end of reads in a SAM/BAM file, changing read ends to `N` and quality to `!`, or by soft clipping (if the nf-core/eager option`--damage_manipulation_bamutils_softclip` is specified).
+Base trimming is turned on with `--run_damagemanipulation_bamutils`.
+
+[bamUtil trimBam](https://genome.sph.umich.edu/wiki/BamUtil) trims the end of reads in a SAM/BAM file, changing read ends to `N` and quality to `!`, or by soft clipping (if the nf-core/eager option `--damagemanipulation_bamutils_softclip` is specified).
 By default reverse strands are reversed and then the left & right are trimmed.
-This means that `--left` actually trims from the right of the read in the SAM/BAM for reverse reads.
+This means that trimming the 5' end of a read always trims the end of the original molecule that carries the C to T damage, whichever strand the read maps to.
+The number of bases trimmed can be set separately for the 5' and 3' ends, and for libraries of different UDG treatment, with the `--damagemanipulation_bamutils_trim*` parameters.
 
 > ⚠️ Within nf-core/eager, when BAM trimming is activated alongside PMD-filtering, trimming is performed _only_ on the PMD-filtered reads.
 
 ### Damage Estimation
+
+Damage estimation is run on the deduplicated BAM file of each library, with the tool selected with `--damagecalculation_tool` (`damageprofiler`, the default, or `mapdamage`). It can be skipped with `--skip_damagecalculation`.
 
 #### DamageProfiler
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `damage_estimation/damageprofiler/`: this contains sample specific directories containing raw statistics and damage plots from DamageProfiler.
-  - `*.pdf`: can be used to visualise C to T miscoding lesions or read length distributions of your mapped reads. All raw statistics used for the PDF plots are contained in the `.txt` files.
+- `authentication/damageprofiler/`
+  - `stats/`
+    - `<sample_id>_<library_id>_<reference_id>/`: one directory per library and reference, containing raw statistics and damage plots from DamageProfiler.
+      - `*.pdf`: can be used to visualise C to T miscoding lesions or read length distributions of your mapped reads. All raw statistics used for the PDF plots are contained in the `.txt` files.
+      - `dmgprof.json`: summary statistics used for the MultiQC report.
 
 </details>
 
@@ -765,15 +885,17 @@ is a tool which calculates a variety of standard 'aDNA' metrics from a BAM file.
 <details markdown="1">
 <summary>Output files</summary>
 
-- `damage_estimation/mapDamage2/`: this contains sample specific directories containing raw statistics and damage plots from mapDamage2.
-  - `Fragmisincorporation_plot.pdf`: a pdf file that displays both fragmentation and misincorporation patterns.
-  - `Length_plot.pdf`: a pdf file that displays length distribution of singleton reads per strand and cumulative frequencies of C->T at 5'-end and G->A at 3'-end are also displayed per strand.
-  - `misincorporation.txt`: contains a table with occurrences for each type of mutations and relative positions from the reads ends.
-  - `5pCtoT_freq.txt`: contains frequencies of Cytosine to Thymine mutations per position from the 5'-ends.
-  - `3pGtoA_freq.txt`: contains frequencies of Guanine to Adenine mutations per position from the 3'-ends.
-  - `dnacomp.txt`: contains a table of the reference genome base composition per position, inside reads and adjacent regions.
-  - `lgdistribution.txt`: contains a table with read length distributions per strand.
-  - `Runtime_log.txt`: log file with a summary of command lines used and timestamps.
+- `authentication/mapdamage2/`
+  - `stats/`
+    - `results_*/`: one directory per library and reference, containing raw statistics and damage plots from mapDamage2.
+      - `Fragmisincorporation_plot.pdf`: a pdf file that displays both fragmentation and misincorporation patterns.
+      - `Length_plot.pdf`: a pdf file that displays length distribution of singleton reads per strand and cumulative frequencies of C->T at 5'-end and G->A at 3'-end are also displayed per strand.
+      - `misincorporation.txt`: contains a table with occurrences for each type of mutations and relative positions from the reads ends.
+      - `5pCtoT_freq.txt`: contains frequencies of Cytosine to Thymine mutations per position from the 5'-ends.
+      - `3pGtoA_freq.txt`: contains frequencies of Guanine to Adenine mutations per position from the 3'-ends.
+      - `dnacomp.txt`: contains a table of the reference genome base composition per position, inside reads and adjacent regions.
+      - `lgdistribution.txt`: contains a table with read length distributions per strand.
+      - `Runtime_log.txt`: log file with a summary of command lines used and timestamps.
 
 </details>
 
@@ -786,12 +908,15 @@ is a tool which calculates a variety of standard 'aDNA' metrics from a BAM file.
 <details markdown="1">
 <summary>Output files</summary>
 
-- `contamination_estimation/angsd/`
-  - `*.txt`: Text file containing the results of nuclear contamination estimation with ANGSD for each library.
-  - `nuclear_contamination.txt`: Text file containing a summary table of contamination estimates for all libraries.
-  - `nuclear_contamination_mqc.json`: JSON file containing a summary table of contamination estimates for all libraries.
+- `authentication/angsd_nuclear_contamination/`
+  - `stats/`
+    - `*.txt`: Text file containing the results of nuclear contamination estimation with ANGSD for each library.
+    - `nuclear_contamination.txt`: Text file containing a summary table of contamination estimates for all libraries.
+    - `nuclear_contamination_mqc.json`: JSON file containing a summary table of contamination estimates for all libraries.
 
 </details>
+
+Nuclear contamination estimation is turned on with `--run_contaminationestimation_angsd`, and requires a file of HapMap allele frequencies (`--contaminationestimation_angsd_hapmap`, or the `hapmap_file` column of the reference sheet).
 
 [ANGSD](http://www.popgen.dk/angsd/index.php/ANGSD) is a software for analyzing next generation sequencing data. Among other functions, ANGSD can estimate contamination for chromosomes for which one copy exists, i.e. X-chromosome for humans with karyotype XY. To do this, we first generate a binary count file for the X-chromosome (`angsd`) and then perform a Fisher's exact test for finding a p-value and jackknife to get an estimate of contamination (`contamination`). Contamination is estimated with Method of Moments (MOM) and Maximum Likelihood (ML) for both Method1 and Method2. Method1 compares the total number of minor and major reads at SNP sites with the number of minor and major reads at adjacent sites, assuming independent errors between reads and sites, while Method2 only samples one read at each site to remove the previous assumption. The results of all methods for each library, as well as respective standard errors are summarised in `nuclear_contamination.txt` and `nuclear_contamination_mqc.json`.
 
@@ -800,8 +925,14 @@ is a tool which calculates a variety of standard 'aDNA' metrics from a BAM file.
 <details markdown="1">
 <summary>Output files</summary>
 
-- `sex_determination/`: this contains the output for the sex determination run. This is a single `.tsv` file that includes a table with the sample name, the number of autosomal SNPs, number of SNPs on the X/Y chromosome, the number of reads mapping to the autosomes, the number of reads mapping to the X/Y chromosome, the relative coverage on the X/Y chromosomes, and the standard error associated with the relative coverages. These measures are provided for each bam file, one row per file. If the `sexdeterrmine_bedfile` option has not been provided, the error bars cannot be trusted!
-- </details>
+- `authentication/sexdeterrmine/`
+  - `stats/`
+    - `<reference_id>_sexdeterrmine.tsv`: a table with the sample name, the number of autosomal SNPs, number of SNPs on the X/Y chromosome, the number of reads mapping to the autosomes, the number of reads mapping to the X/Y chromosome, the relative coverage on the X/Y chromosomes, and the standard error associated with the relative coverages. These measures are provided for each BAM file, one row per file. If no BED file of SNP positions was provided (`--sexdeterrmine_bedfile`), the error bars cannot be trusted!
+    - `<reference_id>_sexdeterrmine.json`: the same information in JSON format, used for the MultiQC report.
+
+</details>
+
+Sex determination is turned on with `--run_sexdeterrmine`. One table is produced per reference, containing all samples.
 
 #### Sex.DetERRmine
 
@@ -809,50 +940,63 @@ Sex.DetERRmine calculates the coverage of your mapped reads on the X and Y chrom
 
 When a bedfile of specific sites is provided, Sex.DetERRmine runs much faster and additionally calculates error bars around each relative coverage estimate. For this estimate to be trustworthy, the sites included in the bedfile should be spaced apart enough that a single sequencing read cannot overlap multiple sites. Hence, when a bedfile has not been provided, this error should be ignored. When a suitable bedfile is provided, each observation of a covered site is independent, and the error around the coverage is equal to the binomial error estimate. This error is then propagated during the calculation of relative coverage for the X and Y chromosomes.
 
-> Note that in nf-core/eager this will be run on single- and double-stranded variants of the same library separately. This can also help assess for differential contamination between libraries.
+> Note that in nf-core/eager Sex.DetERRmine is run on the merged BAM file of each sample (see [Final BAM files](#final-bam-files)), i.e. on all libraries of a sample combined.
 
 ### Genotyping
+
+Genotyping is turned on with `--run_genotyping`, and the tool is selected with `--genotyping_tool`.
+Genotyping is performed on the per-sample merged BAM files selected with `--genotyping_source` (see [Final BAM files](#final-bam-files)).
 
 #### pileupCaller
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `genotyping/`
-  - `*.geno`: Eigenstrat-formatted file containing the table of genotype calls.
-  - `*.snp`: Eigenstrat-formatted file containing the SNP annotation of the genotype table.
-  - `*.ind`: Eigenstrat-formatted file containing the individual annotation of the genotype table.
-  - `*_coverage.tsv`: Tab-separated file containing the number of covered SNPs and total number of SNPs for each individual in the eigenstrat dataset.
+- `genotyping/pileupcaller/`
+  - `data/`
+    - `pileupcaller_genotypes_<reference_id>.geno`: Eigenstrat-formatted file containing the table of genotype calls.
+    - `pileupcaller_genotypes_<reference_id>.snp`: Eigenstrat-formatted file containing the SNP annotation of the genotype table.
+    - `pileupcaller_genotypes_<reference_id>.ind`: Eigenstrat-formatted file containing the individual annotation of the genotype table.
+  - `stats/`
+    - `pileupcaller_genotypes_<reference_id>_coverage.tsv`: Tab-separated file containing the number of covered SNPs and total number of SNPs for each individual in the eigenstrat dataset.
 
 </details>
 
 [sequencetools pileupCaller](https://github.com/stschiff/sequenceTools) is a tool to create genotype calls from bam files using read-sampling methods. It can call genotypes from `samtools mpileup` output, and is often used for ancient DNA. The output files are in Eigenstrat format, in which the gentype dataset is split across 3 different files (similar to PLINK). The `.geno` file contains the genotype table. Each number represents the genotype call of an individual at a specific position, with each column represents an individual, while each row represents a SNP. The `.snp` file contains the SNP annotation of the genotype table, and the `.ind` file contains the individual annotation of the genotype table. We provide an additional file named `*_coverage.tsv` which contains the number of covered SNPs and total number of SNPs for each individual in the eigenstrat dataset. One dataset is generated per reference genome, which includes genotypes from both single- and double-stranded libraries.
 
-When using pileupCaller for genotyping, single-stranded and double-stranded libraries are genotyped separately. Single-stranded libraries are genotyped with the additional option `--singeStrandMode`, which ensure that deamination damage artefactts cannot affect the genotype calls, by only using the forward- or reverse-mapping reads when genotyping on transitions (depending on the alleles of the transition).
+When using pileupCaller for genotyping, single-stranded and double-stranded libraries are genotyped separately. Single-stranded libraries are genotyped with the additional pileupCaller option `--singleStrandMode`, which ensures that deamination damage artefacts cannot affect the genotype calls, by only using the forward- or reverse-mapping reads when genotyping on transitions (depending on the alleles of the transition).
 
 #### GATK UnifiedGenotyper
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `genotyping/`
-  - `*.vcf.gz`: VCF file containing the genotype calls for each sample.
-  - `*.vcf.gz.tbi`: Tabix index file for the VCF file.
-  - `*.stats.txt`: Statistics of the VCF file from bcftools stats.
+- `genotyping/gatk_ug/`
+  - `data/`
+    - `<sample_id>_<reference_id>.vcf.gz`: VCF file containing the genotype calls for each sample.
+    - `<sample_id>_<reference_id>.vcf.gz.tbi`: Tabix index file for the VCF file.
+    - `<sample_id>_<reference_id>_realigned.{bam,bai}`: BAM file after indel realignment with GATK IndelRealigner, and its index. Only present if `--genotyping_gatk_ug_keeprealignbam` is supplied.
+- `genotyping/bcftools/`
+  - `stats/`
+    - `<sample_id>_<reference_id>.bcftools_stats.txt`: Statistics of the VCF file from `bcftools stats`.
 
 </details>
 
-[GATK's UnifiedGenotyper](https://github.com/broadinstitute/gatk-docs/blob/master/gatk3-tooldocs/3.5-0/org_broadinstitute_gatk_tools_walkers_genotyper_UnifiedGenotyper.html) uses a Bayesian genotype likelihood model to estimate simultaneously the most likely genotypes and allele frequency in a population of N samples, emitting a genotype for each sample. The system can either emit just the variant sites or complete genotypes (which includes homozygous reference calls) satisfying some phred-scaled confidence value. This tool has been deprecated by the GATK developers in favour of HaplotypeCaller, but is still cosidered a preferable genotyper for ancient DNA, given its ability to handle low coverage data. The output provided is a bgzipped VCF file for containing the genotype calls of each sample, it's index file, as well as the statistics of the VCF file generated by `bcftools stats`.
+[GATK's UnifiedGenotyper](https://github.com/broadinstitute/gatk-docs/blob/master/gatk3-tooldocs/3.5-0/org_broadinstitute_gatk_tools_walkers_genotyper_UnifiedGenotyper.html) uses a Bayesian genotype likelihood model to estimate simultaneously the most likely genotypes and allele frequency in a population of N samples, emitting a genotype for each sample. The system can either emit just the variant sites or complete genotypes (which includes homozygous reference calls) satisfying some phred-scaled confidence value. This tool has been deprecated by the GATK developers in favour of HaplotypeCaller, but is still considered a preferable genotyper for ancient DNA, given its ability to handle low coverage data. The output provided is a bgzipped VCF file for containing the genotype calls of each sample, it's index file, as well as the statistics of the VCF file generated by `bcftools stats`.
+Before genotyping, the BAM files are realigned around indels with GATK RealignerTargetCreator and IndelRealigner, as UnifiedGenotyper does not do local realignment itself.
 
 #### GATK HaplotypeCaller
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `genotyping/`
-  - `*.vcf.gz`: VCF file containing the genotype calls for each sample.
-  - `*.vcf.gz.tbi`: Tabix index file for the VCF file.
-  - `*.stats.txt`: Statistics of the VCF file from bcftools stats.
+- `genotyping/gatk_hc/`
+  - `data/`
+    - `<sample_id>_<reference_id>.vcf.gz`: VCF file containing the genotype calls for each sample.
+    - `<sample_id>_<reference_id>.vcf.gz.tbi`: Tabix index file for the VCF file.
+- `genotyping/bcftools/`
+  - `stats/`
+    - `<sample_id>_<reference_id>.bcftools_stats.txt`: Statistics of the VCF file from `bcftools stats`.
 
 </details>
 
@@ -863,10 +1007,13 @@ When using pileupCaller for genotyping, single-stranded and double-stranded libr
 <details markdown="1">
 <summary>Output files</summary>
 
-- `genotyping/`
-  - `*.vcf.gz`: VCF file containing the genotype calls for each sample.
-  - `*.vcf.gz.tbi`: Tabix index file for the VCF file.
-  - `*.stats.txt`: Statistics of the VCF file from bcftools stats.
+- `genotyping/freebayes/`
+  - `data/`
+    - `<sample_id>_<reference_id>.vcf.gz`: VCF file containing the genotype calls for each sample.
+    - `<sample_id>_<reference_id>.vcf.gz.tbi`: Tabix index file for the VCF file.
+- `genotyping/bcftools/`
+  - `stats/`
+    - `<sample_id>_<reference_id>.bcftools_stats.txt`: Statistics of the VCF file from `bcftools stats`.
 
 </details>
 
@@ -877,8 +1024,9 @@ When using pileupCaller for genotyping, single-stranded and double-stranded libr
 <details markdown="1">
 <summary>Output files</summary>
 
-- `genotyping/`
-  - `*.{glf,beagle}.gz`: Genotype likelihood file, containing likelihoods across all samples per reference.
+- `genotyping/angsd/`
+  - `data/`
+    - `angsd_<reference_id>.{glf,beagle}.gz`: Genotype likelihood file, containing likelihoods across all samples per reference.
 
 </details>
 
@@ -906,6 +1054,8 @@ When using pileupCaller for genotyping, single-stranded and double-stranded libr
     - `*structureGenotypes.tsv`: Input file for STRUCTURE.
 
 </details>
+
+Consensus calling is turned on with `--run_consensus`, and requires genotyping with GATK UnifiedGenotyper (`--run_genotyping --genotyping_tool ug`). All output files are prefixed with `multivcfanalyzer_<reference_id>`.
 
 [MultiVCFAnalyzer](https://github.com/alexherbig/MultiVCFAnalyzer) is a SNP filtering and SNP alignment generation tool, designed around (but not limited to) low coverage ancient DNA data. MultiVCFanalyzer reads multiple VCF files as produced by GATK UnifiedGenotyper, performs filtering based on a number of criteria, and provides the combined genotype calls in a number of formats that are suitable for follow-up analyses such as phylogenetic reconstruction, SNP effect analyses, population genetic analyses etc. Furthermore, the results are provided in the form of various tables for manual inspection and presentation/publication purposes.
 
