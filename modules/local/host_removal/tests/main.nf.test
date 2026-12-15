@@ -1,7 +1,7 @@
 nextflow_process {
 
     name "Test Process HOST_REMOVAL"
-    script "../../../modules/local/host_removal.nf"
+    script "../main.nf"
     process "HOST_REMOVAL"
 
     tag "host_removal"
