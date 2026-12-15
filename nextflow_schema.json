@@ -670,11 +670,13 @@
                     "fa_icon": "fas fa-tachometer-alt"
                 },
                 "mapping_brewery_damage": {
-                    "type": "string",
+                    "type": ["string", "number"],
                     "default": "auto",
                     "pattern": "^(auto|auto-const|0(\\.[0-9]+)?)$",
+                    "minimum": 0,
+                    "exclusiveMaximum": 1,
                     "description": "Specify the damage model of BreWeRY: estimated from the reads ('auto' or 'auto-const'), or a fixed C to T / G to A rate at the molecule ends.",
-                    "help_text": "By default (`auto`) BreWeRY estimates its positional damage model (the C to T and G to A rate at the molecule ends, its decay towards the inside of the molecule, and the rate inside) from the reads of each mapping job (one per lane, or per shard with `--run_fastqsharding`), and writes the model into the `@PG` header line of the BAM. `auto-const` estimates one constant rate instead. A number from 0 to below 1 gives a fixed model with that rate at the molecule ends; `0.3` is BreWeRY's fixed default model. A mapping job with fewer than 10,000 informative reads is mapped with the fixed default model.\n\nLibraries with `single` in the `strandedness` column of the input sheet are mapped with BreWeRY's single-stranded library model (`--ss-library`).\n\n> Modifies BreWeRY aln parameter: `--damage`",
+                    "help_text": "By default (`auto`) BreWeRY estimates its positional damage model (the C to T and G to A rate at the molecule ends, its decay towards the inside of the molecule, and the rate inside) from the reads of each mapping job (one per lane, or per shard with `--run_fastqsharding`), and writes the model into the `@PG` header line of the BAM. `auto-const` estimates one constant rate instead. A number from 0 to below 1 gives a fixed model with that rate at the molecule ends; `0.3` is BreWeRY's fixed default model. In a params file (`-params-file`), a fixed rate must be quoted (`mapping_brewery_damage: \"0.3\"`). A mapping job with fewer than 10,000 informative reads is mapped with the fixed default model.\n\nLibraries with `single` in the `strandedness` column of the input sheet are mapped with BreWeRY's single-stranded library model (`--ss-library`).\n\n> Modifies BreWeRY aln parameter: `--damage`",
                     "fa_icon": "fas fa-chart-line"
                 }
             },
