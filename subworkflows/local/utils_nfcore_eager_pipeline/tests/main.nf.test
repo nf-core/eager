@@ -1,0 +1,118 @@
+nextflow_workflow {
+
+    name "Test Subworkflow PIPELINE_INITIALISATION"
+    script "../main.nf"
+    workflow "PIPELINE_INITIALISATION"
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "pipeline_initialisation"
+
+    // Warning about damage in the pileupCaller genotypes of single-stranded libraries with unmerged read pairs (#1054).
+    // The samplesheet has three libraries, of which only the single-stranded, paired-end one is affected.
+    // The inputs are written by the test, so no test data is needed.
+    def writeInputs = '''
+        def dir = java.nio.file.Files.createTempDirectory("pipeline_initialisation_test")
+        def fastq = { name ->
+            def fq = dir.resolve(name + ".fastq.gz").toFile()
+            fq.text = ""
+            fq.path
+        }
+        def samplesheet = dir.resolve("samplesheet.tsv").toFile()
+        samplesheet.text = [
+            [ "sample_id", "library_id", "lane", "colour_chemistry", "pairment", "strandedness", "damage_treatment", "r1", "r2" ],
+            [ "ss_pe", "ss_pe_lib", 1, 4, "paired", "single", "none", fastq.call("ss_pe_R1"), fastq.call("ss_pe_R2") ],
+            [ "ss_se", "ss_se_lib", 1, 4, "single", "single", "none", fastq.call("ss_se_R1"), "" ],
+            [ "ds_pe", "ds_pe_lib", 1, 4, "paired", "double", "none", fastq.call("ds_pe_R1"), fastq.call("ds_pe_R2") ],
+        ].collect { row -> row.join("\\t") }.join("\\n") + "\\n"
+
+        input[0] = false // version
+        input[1] = false // validate_params
+        input[2] = true  // monochrome_logs
+        input[3] = []    // nextflow_cli_args
+        input[4] = params.outdir
+        input[5] = samplesheet.path
+        input[6] = false // help
+        input[7] = false // help_full
+        input[8] = false // show_hidden
+        '''
+    // Read from the log: nf-test runs Nextflow with -quiet (unless --verbose is set), so warnings are not in workflow.stdout.
+    def warning = "pileupCaller cannot remove ancient DNA damage from unmerged reads"
+
+    test("pileupCaller, unmerged reads kept: warn about the single-stranded, paired-end library") {
+
+        when {
+            params {
+                outdir                          = "$outputDir"
+                run_genotyping                  = true
+                run_consensus                   = false // set by the test profile, needs --genotyping_tool ug
+                genotyping_tool                 = 'pileupcaller'
+                genotyping_pileupcaller_bedfile = 'snps.bed'
+                genotyping_pileupcaller_snpfile = 'snps.snp'
+            }
+            workflow {
+                writeInputs
+            }
+        }
+
+        then {
+            def warnings = path("$metaDir/nextflow.log").readLines().findAll { line -> line.contains(warning) }
+            assertAll(
+                { assert workflow.success },
+                { assert warnings.size() == 1 },
+                { assert warnings[0].contains("This affects: ss_pe_lib.") },
+            )
+        }
+    }
+
+    test("pileupCaller, only merged reads: no warning") {
+
+        when {
+            params {
+                outdir                          = "$outputDir"
+                run_genotyping                  = true
+                run_consensus                   = false // set by the test profile, needs --genotyping_tool ug
+                genotyping_tool                 = 'pileupcaller'
+                genotyping_pileupcaller_bedfile = 'snps.bed'
+                genotyping_pileupcaller_snpfile = 'snps.snp'
+                preprocessing_excludeunmerged   = true
+            }
+            workflow {
+                writeInputs
+            }
+        }
+
+        then {
+            def warnings = path("$metaDir/nextflow.log").readLines().findAll { line -> line.contains(warning) }
+            assertAll(
+                { assert workflow.success },
+                { assert warnings.isEmpty() },
+            )
+        }
+    }
+
+    test("pileupCaller, transitions skipped: no warning") {
+
+        when {
+            params {
+                outdir                                   = "$outputDir"
+                run_genotyping                           = true
+                run_consensus                            = false // set by the test profile, needs --genotyping_tool ug
+                genotyping_tool                          = 'pileupcaller'
+                genotyping_pileupcaller_bedfile          = 'snps.bed'
+                genotyping_pileupcaller_snpfile          = 'snps.snp'
+                genotyping_pileupcaller_transitions_mode = 'SkipTransitions'
+            }
+            workflow {
+                writeInputs
+            }
+        }
+
+        then {
+            def warnings = path("$metaDir/nextflow.log").readLines().findAll { line -> line.contains(warning) }
+            assertAll(
+                { assert workflow.success },
+                { assert warnings.isEmpty() },
+            )
+        }
+    }
+}

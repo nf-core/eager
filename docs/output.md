@@ -1002,6 +1002,11 @@ For the tools that produce VCF files (GATK UnifiedGenotyper, GATK HaplotypeCalle
 
 When using pileupCaller for genotyping, single-stranded and double-stranded libraries are genotyped separately. Single-stranded libraries are genotyped with the additional pileupCaller option `--singleStrandMode`, which ensures that deamination damage artefacts cannot affect the genotype calls, by only using the forward- or reverse-mapping reads when genotyping on transitions (depending on the alleles of the transition).
 
+> [!WARNING]
+> `--singleStrandMode` does not remove damage from unmerged reads of paired-end libraries (see [sequenceTools](https://github.com/stschiff/sequenceTools#singlestrandmode)), and nf-core/eager keeps unmerged reads by default.
+> For single-stranded, paired-end libraries, use only merged reads with `--preprocessing_excludeunmerged`, or leave out transitions with `--genotyping_pileupcaller_transitions_mode 'SkipTransitions'`.
+> The pipeline prints a warning if neither is set.
+
 #### GATK UnifiedGenotyper
 
 <details markdown="1">

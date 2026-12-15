@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Bedtools breadth of coverage (`BEDTOOLS_COVERAGE_BREADTH`) is now run alongside depth of coverage.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Updated the usage and output documentation to the DSL2 version of the pipeline.
 - [#1234](https://github.com/nf-core/eager/issues/1234) Added BreWeRY as an alternative mapper for ancient DNA (`--mapping_tool brewery`), with its damage model estimated from the reads by default.
+- [#1054](https://github.com/nf-core/eager/issues/1054) Added a warning when genotyping with pileupCaller would include unmerged reads of single-stranded, paired-end libraries, as their damage is not removed by `--singleStrandMode`.
 
 ### `Fixed`
 
