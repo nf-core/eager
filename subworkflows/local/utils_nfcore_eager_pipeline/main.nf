@@ -185,6 +185,21 @@ workflow PIPELINE_INITIALISATION {
             [ meta, r1, r2, bam, vcf ]
         }
 
+    // - Only one damage treatment per library of a sample: its FASTQ and BAM rows are merged into one BAM, which is processed with one treatment
+    ch_samplesheet_for_branch.fastq
+        .mix( ch_samplesheet_for_branch.bam )
+        .map {
+            meta, _r1, _r2, _bam, _vcf ->
+            [ meta.subMap('sample_id', 'library_id'), meta.damage_treatment ]
+        }
+        .groupTuple()
+        .map { meta, damage_treatments ->
+                if ( damage_treatments.toList().unique().size() > 1 ) {
+                    exit 1, "[nf-core] ERROR: Validation of 'input' file failed. Library '${meta.library_id}' of sample '${meta.sample_id}' has more than one damage treatment (${damage_treatments.toList().unique().join(', ')}). All FASTQ and BAM rows of a library must have the same damage treatment."
+                }
+            [ meta, damage_treatments ]
+        }
+
     // - No single- and double-stranded libraries with same sample ID
     ch_samplesheet_test = ch_samplesheet
                             .map {
@@ -286,7 +301,7 @@ def validateInputParameters() {
             !params.metagenomics_maltextract_ncbidir
         )
     ){ exit 1, ("[nf-core/eager] ERROR: Metagenomics: You picked MALT with postprocessing but didnt provided required input files. Please provide the --metagenomics_maltextract_taxonlist and --metagenomics_maltextract_ncbidir flags") }
-    if ( params.run_metagenomics                && params.preprocessing_skippairmerging ) { log.warn("[nf-core/eager] WARNING: --preprocessing_skippairmerging selected in combination for metagenomics! All singletons from paired end samples will be discarded prior to input for metagenomics screening! This may be inappropriate for metaphlan, which does not utilize paired-end information!") }
+    if ( params.run_metagenomics                && ( params.preprocessing_skippairmerging || params.skip_preprocessing ) ) { log.warn("[nf-core/eager] WARNING: --preprocessing_skippairmerging or --skip_preprocessing selected in combination for metagenomics! Paired end samples will be screened as read pairs, and all their singletons will be discarded prior to input for metagenomics screening! This may be inappropriate for metaphlan, which does not utilize paired-end information!") }
     if ( params.run_metagenomics                && params.preprocessing_skippairmerging        && params.metagenomics_profiling_tool == 'malt' ) { exit 1, ("[nf-core/eager] ERROR: --preprocessing_skippairmerging selected in combination with MALT for metagenomics! MALT cannot accept separated read pair information, please remove --preprocessing_skippairmerging parameter.") }
     if ( params.run_genotyping                  && ! params.genotyping_tool             ) { exit 1, ("[nf-core/eager] ERROR: --run_genotyping was specified, but no --genotyping_tool was specified.") }
     if ( params.run_genotyping                  && ! params.genotyping_source           ) { exit 1, ("[nf-core/eager] ERROR: --run_genotyping was specified, but no --genotyping_source was specified.") }
@@ -297,20 +312,6 @@ def validateInputParameters() {
     if ( params.run_mtdnahaplogroup             && ( ! params.run_genotyping || ! ( params.genotyping_tool in ['ug', 'hc', 'freebayes'] ) ) ) { exit 1, ("[nf-core/eager] ERROR: mtDNA haplogroup classification (--run_mtdnahaplogroup) requires genotyping to be turned on with `--run_genotyping` and --genotyping_tool to be one that produces VCF files: 'ug', 'hc' or 'freebayes'.") }
 }
 
-//
-// Validate channels from input samplesheet
-//
-def validateInputSamplesheet(input) {
-    def (metas, fastqs) = input[1..2]
-
-    // Check that multiple runs of the same sample are of the same datatype i.e. single-end / paired-end
-    def endedness_ok = metas.collect{ meta -> meta.single_end }.unique().size == 1
-    if (!endedness_ok) {
-        error("Please check input samplesheet -> Multiple runs of a sample must be of the same datatype i.e. single-end or paired-end: ${metas[0].id}")
-    }
-
-    return [ metas[0], fastqs ]
-}
 //
 // Get attribute from genome config file e.g. fasta
 //

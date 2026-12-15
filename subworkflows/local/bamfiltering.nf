@@ -10,6 +10,8 @@ include { SAMTOOLS_FLAGSTAT as SAMTOOLS_FLAGSTAT_FILTERED        } from '../../m
 include { SAMTOOLS_FASTQ as SAMTOOLS_FASTQ_METAGENOMICS          } from '../../modules/nf-core/samtools/fastq/main'
 include { CAT_FASTQ as CAT_FASTQ_METAGENOMICS                    } from '../../modules/nf-core/cat/fastq'
 include { SAMTOOLS_FASTQ as SAMTOOLS_FASTQ_SAVEBAMFILTERINGREADS } from '../../modules/nf-core/samtools/fastq/main'
+include { SAMTOOLS_SORT as SAMTOOLS_SORT_NAME_METAGENOMICS          } from '../../modules/nf-core/samtools/sort/main'
+include { SAMTOOLS_SORT as SAMTOOLS_SORT_NAME_SAVEBAMFILTERINGREADS } from '../../modules/nf-core/samtools/sort/main'
 
 
 workflow FILTER_BAM {
@@ -61,10 +63,16 @@ workflow FILTER_BAM {
 
     // FASTQ generation for saving reads (INDEPENDENT of metagenomics)
     // Output of reads is determined parameters are set by parameters for bamfiltering above (see SAMTOOLS_VIEW_BAM_FILTERING module config)
-    // Extension based on #945 possible here duirng hackathon
     // Only possible with run_bamfiltering parameter set
     if ( params.bamfiltering_generatefastq ) {
-        SAMTOOLS_FASTQ_SAVEBAMFILTERINGREADS ( SAMTOOLS_VIEW_BAM_FILTERING.out.bam, false )
+        // samtools fastq only recognises the two reads of a pair when they follow each other in the BAM,
+        // so the BAMs of libraries with unmerged read pairs are sorted by read name first (#945)
+        ch_filtered_bam_for_fastq = SAMTOOLS_VIEW_BAM_FILTERING.out.bam.branch { meta, _bam ->
+            paired: !meta.single_end
+            single: true
+        }
+        SAMTOOLS_SORT_NAME_SAVEBAMFILTERINGREADS ( ch_filtered_bam_for_fastq.paired, [[], [], []], '' )
+        SAMTOOLS_FASTQ_SAVEBAMFILTERINGREADS ( ch_filtered_bam_for_fastq.single.mix( SAMTOOLS_SORT_NAME_SAVEBAMFILTERINGREADS.out.bam ), false )
     }
 
     // FASTQ generation for metagenomics (OR just generation for saving mapped/unmapped reads)
@@ -74,11 +82,20 @@ workflow FILTER_BAM {
 
     if ( params.run_metagenomics )  {
         // Execute fastq generation on original bam mapping (independent of above bamfiltering)
-        SAMTOOLS_FASTQ_METAGENOMICS ( bam.map{[ it[0], it[1] ]}, false )
+        // As above, the BAMs of libraries with unmerged read pairs are sorted by read name first
+        ch_bam_for_metagenomics_fastq = bam.map { meta, bam_, _bai -> [ meta, bam_ ] }.branch { meta, _bam ->
+            paired: !meta.single_end
+            single: true
+        }
+        SAMTOOLS_SORT_NAME_METAGENOMICS ( ch_bam_for_metagenomics_fastq.paired, [[], [], []], '' )
+        SAMTOOLS_FASTQ_METAGENOMICS ( ch_bam_for_metagenomics_fastq.single.mix( SAMTOOLS_SORT_NAME_METAGENOMICS.out.bam ), false )
+
+        // Libraries with unmerged read pairs are screened as pairs (read 1 and read 2 files),
+        // their singletons and reads without pair information are not screened
+        ch_paired_fastq_for_cat_metagenomics = SAMTOOLS_FASTQ_METAGENOMICS.out.fastq.filter { meta, _fastq -> !meta.single_end }
 
         if ( params.preprocessing_skippairmerging ) {
             // Splitting of paired vs single end data
-            ch_paired_fastq_for_cat_metagenomics = SAMTOOLS_FASTQ_METAGENOMICS.out.fastq.filter { !it[0].single_end }
             ch_single_fastq_for_cat_metagenomics = SAMTOOLS_FASTQ_METAGENOMICS.out.fastq
                                         .mix(SAMTOOLS_FASTQ_METAGENOMICS.out.singleton)
                                         .mix(SAMTOOLS_FASTQ_METAGENOMICS.out.other)
@@ -89,6 +106,8 @@ workflow FILTER_BAM {
         }
         else {
             ch_fastq_for_metagenomics = SAMTOOLS_FASTQ_METAGENOMICS.out.other
+                                        .filter { meta, _fastq -> meta.single_end }
+                                        .mix( ch_paired_fastq_for_cat_metagenomics )
         }
     } else {
         ch_fastq_for_metagenomics = Channel.empty()

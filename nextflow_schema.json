@@ -151,9 +151,9 @@
                 },
                 "fasta_circularmapper_elongatedindex": {
                     "type": "string",
-                    "description": "Specify a samtools index for the elongated FASTA file.",
+                    "description": "Specify a bwa index directory for the elongated FASTA file.",
                     "help_text": "Specify the index for an already elongated FASTA file to avoid regeneration.",
-                    "fa_icon": "fas fa-address-book"
+                    "fa_icon": "fas fa-folder-open"
                 }
             }
         },
@@ -339,7 +339,7 @@
                     "type": "boolean",
                     "description": "Specify to skip read-pair merging.",
                     "fa_icon": "fas fa-forward",
-                    "help_text": "Turns off the paired-end read merging, and will result in paired-end mapping modes being used during reference of reads again alignment.\n\nThis can be useful in cases where you have long ancient DNA reads, modern DNA or when you want to utilise mate-pair 'spatial' information.\n\n ⚠️ If you run this with --preprocessing_minlength set to a value (as is by default!), you may end up removing single reads from either the pair1 or pair2 file. These reads will be NOT be mapped when aligning with either BWA or bowtie, as both can only accept one (forward) or two (forward and reverse) FASTQs as input in paired-end mode.\n\n> ⚠️ If you run metagenomic screening as well as skipping merging, all reads will be screened as independent reads - not as pairs! - as all FASTQ files from BAM filtering are merged into one. This merged file is _not_ saved in results directory.\n\n> Modifies AdapterRemoval parameter: `--collapse`\n> Modifies fastp parameter: `--merge`"
+                    "help_text": "Turns off the paired-end read merging, and will result in paired-end mapping modes being used during reference of reads again alignment.\n\nThis can be useful in cases where you have long ancient DNA reads, modern DNA or when you want to utilise mate-pair 'spatial' information.\n\n ⚠️ If you run this with --preprocessing_minlength set to a value (as is by default!), you may end up removing single reads from either the pair1 or pair2 file. These reads will be NOT be mapped when aligning with either BWA or bowtie, as both can only accept one (forward) or two (forward and reverse) FASTQs as input in paired-end mode.\n\n> ⚠️ If you run metagenomic screening as well as skipping merging, the unmerged read pairs will be screened as pairs. Singletons (reads of which the mate is not among the reads selected with `--metagenomics_input`) are _not_ screened.\n\n> Modifies AdapterRemoval parameter: `--collapse`\n> Modifies fastp parameter: `--merge`"
                 },
                 "preprocessing_excludeunmerged": {
                     "type": "boolean",
@@ -401,15 +401,38 @@
                 "preprocessing_fastp_complexityfilter": {
                     "type": "boolean",
                     "description": "Specify to turn on sequence complexity filtering of reads.",
-                    "help_text": "Performs a poly-G tail removal step in the beginning of the pipeline using fastp.\n\nThis can be useful for trimming ploy-G tails from short-fragments sequenced on two-colour Illumina chemistry such as NextSeqs or NovaSeqs (where no-fluorescence is read as a G on two-colour chemistry), which can inflate reported GC content values.\n\n> Modifies fastp parameter: `--trim_poly_g`",
+                    "help_text": "Performs a read complexity filtering step using fastp.\n\nThis can be useful for removing highly repetitive and low-complexity reads from downstream analysis.\n\n> Modifies fastp parameter: `--low_complexity_filter`",
                     "fa_icon": "fas fa-power-off"
                 },
                 "preprocessing_fastp_complexityfilter_threshold": {
                     "type": "integer",
                     "default": 10,
                     "description": "Specify the complexity threshold that must be reached or exceeded to retain reads.",
-                    "help_text": "This option can be used to define the minimum length of a poly-G tail to begin low complexity trimming.\n\n> Modifies fastp parameter: `--poly_g_min_len`",
+                    "help_text": "This option can be used to define the complexity of a read to be retained for downstream analysis.\n\n> Modifies fastp parameter: `--complexity_threshold`",
                     "fa_icon": "fas fa-filter"
+                },
+                "preprocessing_fastp_polygtrimmode": {
+                    "type": "string",
+                    "default": "2colour",
+                    "description": "Specify which libraries get poly-G tails trimmed from their reads.",
+                    "enum": ["none", "2colour", "all"],
+                    "fa_icon": "fas fa-power-off",
+                    "help_text": "Set which colour chemistries to run poly-G trimming with fastp on: `2colour` (default) trims only the libraries with `2` in the `colour_chemistry` column of the samplesheet, `all` trims every library regardless of its colour chemistry, and `none` turns poly-G trimming off for every library.\n\nGenerally only applicable for 2 colour chemistry sequencing data. In short-fragments sequenced on two-colour Illumina chemistry such as NextSeqs or NovaSeqs, where no-fluorescence is read as a G on two-colour chemistry, poly-G tails can inflate reported GC content values and cause mapability issues downstream.\n\nThe colour chemistry is taken from the samplesheet. fastp's own detection of two-colour data is not used, as it only recognises some instrument names in the read headers.\n\n> Modifies fastp parameters: `--trim_poly_g` and `--disable_trim_poly_g`"
+                },
+                "preprocessing_fastp_polygfilter_minlength": {
+                    "type": "integer",
+                    "default": 10,
+                    "description": "Specify the minimum length of a poly-G tail for it to be trimmed.",
+                    "help_text": "This option can be used to define the minimum length of a poly-G tail to begin low complexity trimming for the libraries selected with `--preprocessing_fastp_polygtrimmode`. In short-fragments sequenced on two-colour Illumina chemistry such as NextSeqs or NovaSeqs, where no-fluorescence is read as a G on two-colour chemistry, poly-G tails can inflate reported GC content values and cause mapability issues downstream.\n\n> Modifies fastp parameter: `--poly_g_min_len`",
+                    "fa_icon": "fas fa-ruler-horizontal"
+                },
+                "preprocessing_fastp_polyxfilter_minlength": {
+                    "type": "integer",
+                    "default": 0,
+                    "minimum": 0,
+                    "description": "Specify the minimum length of a poly-X tail for it to be trimmed. 0 turns poly-X trimming off.",
+                    "help_text": "This option can be used to define the minimum length of a poly-X tail (a run of one and the same base, e.g. poly-A) to begin low complexity trimming following poly-G trimming (if performed). A value of 0 means that no poly-X filtering is performed. This would be carried out on all sequencing data, regardless of the colour chemistry.\n\nNote that poly-G tails are poly-X tails too: with poly-X trimming turned on they are also removed from libraries that are excluded from poly-G trimming by `--preprocessing_fastp_polygtrimmode`.\n\n> Modifies fastp parameters: `--trim_poly_x` and `--poly_x_min_len`",
+                    "fa_icon": "fas fa-ruler-horizontal"
                 },
                 "preprocessing_adapterremoval_preserve5p": {
                     "type": "boolean",
@@ -630,14 +653,14 @@
                 },
                 "mapping_mapad_gapreadenddistance": {
                     "type": "number",
-                    "default": 5,
+                    "default": 5.0,
                     "description": "Specify the --gap_dist_ends parameter for mapAD, which defines the distance from the read ends in which no gaps are permitted.",
                     "help_text": "Configures mapAD's `--gap_dist_ends` parameter which defines the distance from the read ends in which no gaps are permitted. Default is set to mapAD's default (5).\n\n> Modifies mapAD map parameter: `--gap_dist_ends`",
                     "fa_icon": "fas fa-step-forward"
                 },
                 "mapping_mapad_maxnumopengaps": {
                     "type": "number",
-                    "default": 2,
+                    "default": 2.0,
                     "description": "Specify the number of gaps allowed for alignment with mapAD.",
                     "help_text": "Specify the number of gaps allowed for mapping with mapAD. Default is set to mapAD's default (2).\n\n> Modifies mapAD map parameter: `--max_num_gaps_open`",
                     "fa_icon": "fas fa-people-arrows"
@@ -724,7 +747,7 @@
                 "bamfiltering_generatefastq": {
                     "type": "boolean",
                     "description": "Specify to generate FASTQ files from the filtered BAM files.",
-                    "help_text": "Specify to turn on the generation and saving of FASTQs from the mapping step (after optional filtering) in the results directory.\n\nThis can be useful if you wish to do other analysis of the reads independently of the pipeline, such as remapping with different parameters (whereby only including mapped reads will speed up computation time during the re-mapping due to reduced input data).\n\nNote the reads in these FASTQ files __may have__ undergone length of quality filtering based on the following parameters `bamfiltering_retainunmappedgenomicbam`, `bamfiltering_genomicbamfilterflag`, `bamfiltering_mappingquality`, `bamfiltering_minreadlength`./n/nOnly allowed with option `run_bamfiltering` turned on!",
+                    "help_text": "Specify to turn on the generation and saving of FASTQs from the mapping step (after optional filtering) in the results directory.\n\nThis can be useful if you wish to do other analysis of the reads independently of the pipeline, such as remapping with different parameters (whereby only including mapped reads will speed up computation time during the re-mapping due to reduced input data).\n\nNote the reads in these FASTQ files __may have__ undergone length of quality filtering based on the following parameters `bamfiltering_retainunmappedgenomicbam`, `bamfiltering_genomicbamfilterflag`, `bamfiltering_mappingquality`, `bamfiltering_minreadlength`.\n\nFor paired-end libraries of which the read pairs were not merged, the reads are saved in separate FASTQ files: read 1 and read 2 of the pairs of which both reads are in the filtered BAM file (`_1`, `_2`), and singletons, i.e. reads of which the mate is not in the filtered BAM file (`_singleton`).\n\nOnly allowed with option `run_bamfiltering` turned on!",
                     "fa_icon": "far fa-file-alt"
                 },
                 "bamfiltering_savefilteredbams": {
@@ -754,7 +777,7 @@
                     "description": "Specify which type of reads to use for metagenomic screening.",
                     "enum": ["unmapped", "mapped", "all"],
                     "fa_icon": "fas fa-hand-pointer",
-                    "help_text": "Specify to select which mapped reads will be sent for metagenomic analysis OR saved in combination with `bamfiltering_generatedfastq`.\n\nThis influences which reads are sent to this step, whether you want unmapped reads (used in most cases, as 'host reads' can often be contaminants in microbial genomes), mapped reads (e.g, when doing competitive against a genomic reference of multiple genomes and which to apply LCA correction) or all reads.\n\n> ⚠️ If you skip paired-end merging, all reads will be screened as independent reads - not as pairs! - as all FASTQ files from BAM filtering are merged into one. This merged file is _not_ saved in results directory.\n\n> Modifies samtools fastq parameters: `-f 4` / `-F 4`"
+                    "help_text": "Specify to select which mapped reads will be sent for metagenomic analysis OR saved in combination with `bamfiltering_generatedfastq`.\n\nThis influences which reads are sent to this step, whether you want unmapped reads (used in most cases, as 'host reads' can often be contaminants in microbial genomes), mapped reads (e.g, when doing competitive against a genomic reference of multiple genomes and which to apply LCA correction) or all reads.\n\n> ⚠️ If you skip paired-end merging, reads are selected one by one, and the read pairs of which both reads are selected are screened as pairs. Singletons (e.g. an unmapped read of which the mate did map) are saved in a separate FASTQ file with `--metagenomics_input_savefastq`, but are _not_ screened.\n\n> Modifies samtools fastq parameters: `-f 4` / `-F 4`"
                 },
                 "metagenomics_input_savefastq": {
                     "type": "boolean",
@@ -822,7 +845,7 @@
                     "type": "boolean",
                     "fa_icon": "fas fa-save",
                     "description": "Turn on saving reads assigned by KrakenUniq or Kraken2",
-                    "help_text": "Save reads that do and do not have a taxonomic classification in your output results directory in FASTQ format.\n\n> Modifies tool parameter(s):\n> - krakenuniq: `--classified-out` and `--unclassified-out`"
+                    "help_text": "Save reads that do and do not have a taxonomic classification in your output results directory in FASTQ format.\n\n> Modifies tool parameter(s):\n> - kraken2 and krakenuniq: `--classified-out` and `--unclassified-out`"
                 },
                 "metagenomics_kraken2_savereadclassifications": {
                     "type": "boolean",
@@ -886,14 +909,14 @@
                     "default": 0.01,
                     "description": "Specify the minimum percentage of reads a taxon of sample total is required to have to be retained for MALT.",
                     "fa_icon": "fas fa-percentage",
-                    "help_text": "Specify the minimum number of reads (as a percentage of all assigned reads) a given taxon is required to have to be retained as a positive 'hit' in the RMA6 file. This only applies when `--malt_min_support_mode` is set to 'percent'.\n\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MALT: `-supp`"
+                    "help_text": "Specify the minimum number of reads (as a percentage of all assigned reads) a given taxon is required to have to be retained as a positive 'hit' in the RMA6 file. This only applies when `--metagenomics_malt_minsupportmode` is set to 'percent'.\n\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MALT: `-supp`"
                 },
                 "metagenomics_malt_minsupportreads": {
                     "type": "integer",
                     "default": 1,
-                    "description": "Specify a minimum number of reads a taxon of sample total is required to have to be retained in malt or kraken. Not compatible with --malt_min_support_mode 'percent'.",
+                    "description": "Specify a minimum number of reads a taxon of sample total is required to have to be retained in malt or kraken. Not compatible with --metagenomics_malt_minsupportmode 'percent'.",
                     "fa_icon": "fas fa-sort-numeric-up-alt",
-                    "help_text": "For usage in malt: Specify the minimum number of reads a given taxon is required to have to be retained as a positive 'hit'.\nFor malt, this only applies when `--malt_min_support_mode` is set to 'reads'. \n\n> Modifies tool parameter(s):\n> - MALT: `-sup` \n"
+                    "help_text": "For usage in malt: Specify the minimum number of reads a given taxon is required to have to be retained as a positive 'hit'.\nFor malt, this only applies when `--metagenomics_malt_minsupportmode` is set to 'reads'. \n\n> Modifies tool parameter(s):\n> - MALT: `-sup` \n"
                 },
                 "metagenomics_malt_maxqueries": {
                     "type": "integer",
@@ -953,7 +976,7 @@
                     "type": "number",
                     "default": 0.01,
                     "description": "Specify percent of top alignments to use.",
-                    "help_text": "Specify frequency of top alignments for each read to be considered for each node.\\n Note, value should be given in the format of a proportion (where 1 would correspond to 100%, and 0.1 would correspond to 10%).\\n\\n> :warning: this parameter follows the same concept as `--malt_top_percent` but uses a different notation i.e. integer (MALT) versus float (MALTExtract)\\n\\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MaltExtract: `-a`",
+                    "help_text": "Specify frequency of top alignments for each read to be considered for each node.\\n Note, value should be given in the format of a proportion (where 1 would correspond to 100%, and 0.1 would correspond to 10%).\\n\\n> :warning: this parameter follows the same concept as `--metagenomics_malt_toppercent` but uses a different notation i.e. integer (MALT) versus float (MALTExtract)\\n\\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MaltExtract: `-a`",
                     "fa_icon": "fas fa-percent"
                 },
                 "metagenomics_maltextract_destackingoff": {
@@ -987,7 +1010,7 @@
                 },
                 "metagenomics_maltextract_minpercentidentity": {
                     "type": "number",
-                    "default": 85,
+                    "default": 85.0,
                     "description": "Minimum percent identity alignments are required to have to be reported as candidate reads. Recommended to set same as MALT parameter.",
                     "help_text": "Minimum percent identity alignments are required to have to be reported. Higher values allows fewer mismatches between read and reference sequence, but therefore will provide greater confidence in the hit. Lower values allow more mismatches, which can account for damage and divergence of a related strain/species to the reference. Recommended to set same as MALT parameter or higher.\\n\\nOnly when `--metagenomics_profiling_tool malt` is also supplied.\n\n> Modifies tool parameter(s):\n> - MaltExtract: `--minPI`"
                 },
@@ -1052,14 +1075,14 @@
                     "type": "integer",
                     "default": 0,
                     "description": "Specify the length of read for mapDamage2 to rescale from 5 prime end.",
-                    "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--rescale_seqlength`.\n\n> Modifies mapDamage2 parameter: `--rescale-length-5p`",
+                    "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--damagemanipulation_rescale_seqlength`.\n\n> Modifies mapDamage2 parameter: `--rescale-length-5p`",
                     "fa_icon": "fas fa-balance-scale-right"
                 },
                 "damagemanipulation_rescale_length_3p": {
                     "type": "integer",
                     "default": 0,
                     "description": "Specify the length of read for mapDamage2 to rescale from 3 prime end.",
-                    "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--rescale_seqlength`.\n\n> Modifies mapDamage2 parameter `--rescale-length-3p`",
+                    "help_text": "Specify the length in bp from the end of the read that mapDamage should rescale. This overrides `--damagemanipulation_rescale_seqlength`.\n\n> Modifies mapDamage2 parameter `--rescale-length-3p`",
                     "fa_icon": "fas fa-balance-scale-left"
                 },
                 "run_damagemanipulation_pmdfilter": {
@@ -1524,8 +1547,8 @@
             "properties": {
                 "run_hostremoval": {
                     "type": "boolean",
-                    "description": "Specify to turn on creation of pre-adapter-removal and/or read-pair-merging FASTQ files without reads that mapped to reference (e.g. for public upload of privacy sensitive non-host data).",
-                    "help_text": "Specify to recreate pre-adapter-removal and/or read-pair-merging FASTQ files but without reads that mapped to reference (e.g. for public upload of privacy-sensitive non-host data)",
+                    "description": "Specify to turn on creation of FASTQ files without reads that mapped to reference (e.g. for public upload of privacy sensitive non-host data).",
+                    "help_text": "Specify to recreate the FASTQ files but without reads that mapped to reference (e.g. for public upload of privacy-sensitive non-host data). Whether the adapter-clipped and merged reads or the FASTQ files as supplied are used is set with `--hostremoval_input`.",
                     "fa_icon": "fas fa-power-off"
                 },
                 "hostremoval_mode": {
@@ -1535,6 +1558,14 @@
                     "help_text": "Specify the host-mapped read removal mode.\n\n> Modifies extract_map_reads.py parameter: -m",
                     "fa_icon": "fas fa-toggle-on",
                     "enum": ["remove", "replace"]
+                },
+                "hostremoval_input": {
+                    "type": "string",
+                    "default": "preprocessed",
+                    "description": "Specify which FASTQ files the host-mapped reads are removed from.",
+                    "help_text": "Specify which FASTQ files the host-mapped reads are removed from.\n\n- `preprocessed`: the reads as they went into mapping, i.e. after adapter clipping, read-pair merging and trimming. These files are free of adapters, as sequencing archives such as the ENA ask for. If read pairs were merged, the output is a single file of merged reads per library and lane, not the original pairs.\n- `raw`: the FASTQ files as supplied in the samplesheet (or converted from the input BAM), i.e. before adapter clipping and read-pair merging. These files still contain adapters, and keep the original pairs.\n\nWith `--skip_preprocessing` both give the same files.\n\n> Modifies extract_map_reads.py parameter: -merged",
+                    "fa_icon": "fas fa-file-import",
+                    "enum": ["preprocessed", "raw"]
                 }
             },
             "fa_icon": "fas fa-user-slash"

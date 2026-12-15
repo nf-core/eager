@@ -184,7 +184,24 @@ workflow EAGER {
         [meta, index, fasta]
     }
 
-    MAP(ch_reads_for_mapping, ch_reference_for_mapping, REFERENCE_INDEXING.out.elongated_reference, REFERENCE_INDEXING.out.elongated_chr_list)
+    // Unconverted input BAMs of a library that is also supplied as FASTQ are lane-merged with the mapped FASTQs of that library (in MAP),
+    // so that the library goes on as a single BAM. All other unconverted input BAMs go through MERGE_LANES_INPUTBAM.
+    ch_fastq_libraries = ch_samplesheet_fastqs
+        .map { meta, _reads -> meta.subMap('sample_id', 'library_id') }
+        .unique()
+        .toList()
+        .map { libraries -> [libraries] }
+
+    ch_unconverted_bams = (params.convert_inputbam ? channel.empty() : ch_samplesheet_bams)
+        .combine(ch_fastq_libraries)
+        .branch { meta, bam, fastq_libraries ->
+            with_fastq: meta.subMap('sample_id', 'library_id') in fastq_libraries
+                return [meta, bam]
+            bam_only: true
+                return [meta, bam]
+        }
+
+    MAP(ch_reads_for_mapping, ch_unconverted_bams.with_fastq, ch_reference_for_mapping, REFERENCE_INDEXING.out.elongated_reference, REFERENCE_INDEXING.out.elongated_chr_list)
 
     ch_multiqc_files = ch_multiqc_files.mix(MAP.out.mqc.collect { it[1] }.ifEmpty([]))
 
@@ -193,7 +210,7 @@ workflow EAGER {
     //
 
     if (!params.convert_inputbam) {
-        MERGE_LANES_INPUTBAM(ch_samplesheet_bams)
+        MERGE_LANES_INPUTBAM(ch_unconverted_bams.bam_only)
         ch_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.bam.join(MERGE_LANES_INPUTBAM.out.bai)
         ch_flagstat_bams_from_input_lanemerged = MERGE_LANES_INPUTBAM.out.flagstat
 
@@ -305,9 +322,10 @@ workflow EAGER {
                 addNewMetaFromAttributes(it, meta_attributes, meta_attributes, false)
             } // [ new_meta, bam_meta, bam, bai]
         // Preparing fastq channel for host removal to be combined with the bam channel
+        // Either the reads that went into mapping (after adapter clipping / pair merging, before sharding) or the FASTQs as supplied.
         // The meta of the fastq channel contains additional fields when compared to the meta from the bam channel: lane, colour_chemistry,
         // and not necessarily matching single_end. Those fields are dropped of the meta in the map and stored in new_meta
-        ch_fastqs_for_host_removal = ch_fastqs_for_preprocessing
+        ch_fastqs_for_host_removal = (params.hostremoval_input == 'preprocessed' ? ch_reads_for_mapping : ch_fastqs_for_preprocessing)
             .map {
                     def meta_attributes=['sample_id','library_id','strandedness','damage_treatment','vcf_reference_id','id']
                     addNewMetaFromAttributes(it, meta_attributes, meta_attributes, false)
