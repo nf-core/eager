@@ -37,7 +37,7 @@
                     },
                     "bbmap/bbduk": {
                         "branch": "master",
-                        "git_sha": "b48d43c39d161e41f0f8e279306d02e1ffe6435d",
+                        "git_sha": "e0d2e129657305401fb0975d054c3dbc5d863e05",
                         "installed_by": ["modules"]
                     },
                     "bcftools/index": {
@@ -100,11 +100,6 @@
                         "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
                         "installed_by": ["fastq_align_bwaaln"]
                     },
-                    "cat/cat": {
-                        "branch": "master",
-                        "git_sha": "7ed72ef972290b93d0bdd7c60ff00a693250f77a",
-                        "installed_by": ["modules"]
-                    },
                     "cat/fastq": {
                         "branch": "master",
                         "git_sha": "00fdf569ffa4f4157e6a93317032d0acf1cbdd93",
@@ -153,6 +148,11 @@
                     "fastqc": {
                         "branch": "master",
                         "git_sha": "e53065dc88b45d4764d0149f32d76e6270e1c9d6",
+                        "installed_by": ["modules"]
+                    },
+                    "find/concatenate": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "freebayes": {
@@ -242,7 +242,7 @@
                     },
                     "multiqc": {
                         "branch": "master",
-                        "git_sha": "868791e991feaaeff234b79f7910b6b442627529",
+                        "git_sha": "772fed86c946e28a6cbf34c5c97967f01250a6d1",
                         "installed_by": ["modules"]
                     },
                     "multivcfanalyzer": {
@@ -355,11 +355,6 @@
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
-                    "tabix/bgzip": {
-                        "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
-                        "installed_by": ["modules"]
-                    },
                     "taxpasta/merge": {
                         "branch": "master",
                         "git_sha": "a815f01c46e5b703d8879086f673b79d88fc4b54",
@@ -396,18 +391,18 @@
                     },
                     "utils_nextflow_pipeline": {
                         "branch": "master",
-                        "git_sha": "c2b22d85f30a706a3073387f30380704fcae013b",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["subworkflows"]
                     },
                     "utils_nfcore_pipeline": {
                         "branch": "master",
-                        "git_sha": "6ef220fd9252b42fb3c50348bbdbcb6246730686",
+                        "git_sha": "59322e9676aba172018cfbd2d4d7c11d78fa435d",
                         "installed_by": ["subworkflows"],
                         "patch": "subworkflows/nf-core/utils_nfcore_pipeline/utils_nfcore_pipeline.diff"
                     },
                     "utils_nfschema_plugin": {
                         "branch": "master",
-                        "git_sha": "a7b27fd25bfa8dcc07d299e88bd790585901a436",
+                        "git_sha": "63ae4862970211aa03d0b296b0360db469565082",
                         "installed_by": ["subworkflows"]
                     }
                 }
