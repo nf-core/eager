@@ -141,4 +141,45 @@ nextflow_pipeline {
             )
         }
     }
+
+    test("Test `test_humanpopgen` profile with mtDNA haplogroup classification:") {
+
+        when {
+            params {
+                outdir                            = "$outputDir"
+                // Haplogrep3 classifies from VCFs, so genotype with GATK UnifiedGenotyper instead of pileupCaller
+                genotyping_tool                   = 'ug'
+                run_mtdnahaplogroup               = true
+                // Steps of the profile that are not needed for the classification
+                run_metagenomics                  = false
+                run_metagenomics_complexityfilter = false
+                run_metagenomics_postprocessing   = false
+                run_sexdeterrmine                 = false
+                run_contaminationestimation_angsd = false
+                run_mtnucratio                    = false
+            }
+        }
+
+        then {
+
+            // Generate with: nf-test test --profile +docker --tag test_humanpopgen --update-snapshot
+            // Test with:     nf-test test --profile +docker --tag test_humanpopgen
+
+            // One Haplogrep3 table per sample: <sample_id>_<reference>.txt
+            def stable_content_mtdna_haplogroup = getAllFilesFromDir("$outputDir/mtdna_haplogroup", includeDir: false, ignore: null, ignoreFile: null, include: ['**/*'])
+            // The sample ID and haplogroup columns of each table, so that the assigned haplogroups are readable in the snapshot
+            def haplogroups = stable_content_mtdna_haplogroup.collect { table ->
+                table.readLines().collect { line -> line.split('\t').take(2).collect { field -> field.replaceAll('"', '') } }
+            }
+
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot( stable_content_mtdna_haplogroup, haplogroups ).match("mtdna_haplogroup") },
+                { assert snapshot(
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_eager_software_mqc_versions.yml"),
+                ).match("mtdna_haplogroup_versions") },
+            )
+        }
+    }
 }
