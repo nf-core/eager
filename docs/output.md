@@ -479,7 +479,7 @@ The output from this module can be useful for things such as checking for the pr
 
 The nf-core/eager host removal step (`--run_hostremoval`) removes any reads that mapped to the provided reference from the FASTQ files of each library and lane.
 With `--hostremoval_mode replace` (instead of the default `remove`), the sequence of these reads is replaced with `N`s instead, so that the files keep the same reads, in the same order, as the FASTQ files used for host removal.
-This step is performed by a custom python script [extract_map_reads.py](https://github.com/nf-core/eager/blob/master/bin/extract_map_reads.py).
+This step is performed by a custom python script [extract_map_reads.py](https://github.com/nf-core/eager/blob/main/bin/extract_map_reads.py).
 
 Which FASTQ files the reads are removed from is set with `--hostremoval_input`:
 

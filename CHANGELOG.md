@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Replaced outdated parameter names in the parameter help texts.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Merged AdapterRemoval reads saved with `--preprocessing_savepreprocessedreads` are no longer named `<sample>_<library>_L<lane>_null.merged.fastq.gz`.
 
+### `Changed`
+
+- [#1157](https://github.com/nf-core/eager/issues/1157) The default branch of the pipeline will be `main` instead of `master` from this release on: `manifest.defaultBranch`, the schema `$id`s and links to the repository now point to `main`.
+
 ### `Dependencies`
 
 ### `Deprecated`
