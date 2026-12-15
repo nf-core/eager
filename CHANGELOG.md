@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) The taxpasta table of runs with a single metagenomics sample is now named `<profiler>_taxpasta_table.tsv`, like that of runs with several samples.
 - [#1200](https://github.com/nf-core/eager/pull/1200) The warning about reference parameters being ignored when a reference sheet is supplied now checks the correct parameters.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Replaced outdated parameter names in the parameter help texts.
+- [#1200](https://github.com/nf-core/eager/pull/1200) Merged AdapterRemoval reads saved with `--preprocessing_savepreprocessedreads` are no longer named `<sample>_<library>_L<lane>_null.merged.fastq.gz`.
 
 ### `Dependencies`
 
