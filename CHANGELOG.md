@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1272](https://github.com/nf-core/eager/issues/1272) Host removal now also removes (or replaces with `N`) mapped reads whose FASTQ read names end in `/1` or `/2`. Previously these reads were kept in the host-removed FASTQ files without a warning. A process test with read names ending in `/1` and `/2` covers this.
 - [#1274](https://github.com/nf-core/eager/pull/1274) MALT with paired-end FASTQs and `--skip_preprocessing` now stops at launch with a clear error. Previously the run aborted at `MALT_RUN` with an unexpected error. A pipeline test now checks the FASTQ extraction of unmerged read pairs (#1265).
 
+### `Changed`
+
+- [#1157](https://github.com/nf-core/eager/issues/1157) The default branch of the pipeline will be `main` instead of `master` from this release on: `manifest.defaultBranch`, the schema `$id`s and links to the repository now point to `main`.
+
 ### `Dependencies`
 
 ### `Deprecated`
