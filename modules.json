@@ -162,12 +162,12 @@
                     },
                     "gatk/indelrealigner": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "9fae1b2741b1b96a41ebee43a4e5bb4ef35765db",
                         "installed_by": ["modules"]
                     },
                     "gatk/realignertargetcreator": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "7d2b28d1033d0180fa7ffc164c96e52281565084",
                         "installed_by": ["modules"]
                     },
                     "gatk/unifiedgenotyper": {
