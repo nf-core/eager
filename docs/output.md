@@ -501,10 +501,13 @@ Alternatively you could use the resulting files for manual metagenomic screen ou
     - `data/`
       - `*_bamfiltering_fastq_{1,2,other,singleton}.fastq.gz`: FASTQ files of the reads of the filtered BAM file. Only present if `--bamfiltering_generatefastq` is supplied.
       - `*_metagenomics_fastq_{unmapped,mapped,all}_{1,2,other,singleton}.fastq.gz`: FASTQ files of the reads that are sent to metagenomic screening, as selected with `--metagenomics_input`. Only present if `--metagenomics_input_savefastq` is supplied.
-        - If you do read merging or have single-end data, all reads are in the `*_other*` file.
-        - If you skip merging for _paired-end data_ you'll get reads separately (`_1`, `_2`, `_singleton`).
+      - For both sets of FASTQ files:
+        - If you do read merging or have single-end data, all reads are in the `*_other*` file (the others will be empty).
+        - If you have _paired-end data_ and the read pairs were not merged (`--preprocessing_skippairmerging`, or `--skip_preprocessing`), you'll get the reads separately: `*_1*` and `*_2*` contain the read pairs of which both reads are present (the same number of reads in the same order in both files), and `*_singleton*` contains the reads of which the mate is absent (e.g. an unmapped read of which the mate did map, or a read of which the mate did not pass the mapping quality filter). `*_other*` contains reads without pair information (only for a library that has single-end lanes too, otherwise it is empty).
 
 </details>
+
+For paired-end libraries of which the read pairs were not merged, reads are selected one by one and not as pairs. For example, with `--metagenomics_input unmapped` a pair of which only one read did not map is not written to the `*_1*` and `*_2*` files: the unmapped read is in the `*_singleton*` file and the mapped read is not written at all. Metagenomic screening of such libraries is carried out on the read pairs (`*_1*` and `*_2*`) only, the reads in `*_singleton*` and `*_other*` are not screened.
 
 nf-core/eager can perform a range of different length, quality, and/or mapped-unmapped filtering of BAM files, and generate converted FASTQ files for manual analysis outside the pipeline.
 
