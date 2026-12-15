@@ -3,13 +3,14 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v3.0.0dev - [unreleased<!-- TODO nf-core: replace with date on release -->]
+## v3.0.0dev - [unreleased]
 
 ### `Added`
 
 - [#1006](https://github.com/nf-core/eager/issues/1006) Added feature to shard fastqs before mapping, allowing more flexibility in parallelisation of mapping.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Bedtools breadth of coverage (`BEDTOOLS_COVERAGE_BREADTH`) is now run alongside depth of coverage.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Updated the usage and output documentation to the DSL2 version of the pipeline.
+- [#1234](https://github.com/nf-core/eager/issues/1234) Added BreWeRY as an alternative mapper for ancient DNA (`--mapping_tool brewery`), with its damage model estimated from the reads by default.
 
 ### `Fixed`
 
@@ -17,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) The warning about reference parameters being ignored when a reference sheet is supplied now checks the correct parameters.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Replaced outdated parameter names in the parameter help texts.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Merged AdapterRemoval reads saved with `--preprocessing_savepreprocessedreads` are no longer named `<sample>_<library>_L<lane>_null.merged.fastq.gz`.
+- [#1272](https://github.com/nf-core/eager/issues/1272) Host removal now also removes (or replaces with `N`) mapped reads whose FASTQ read names end in `/1` or `/2`. Previously these reads were kept in the host-removed FASTQ files without a warning. A process test with read names ending in `/1` and `/2` covers this.
+- [#1274](https://github.com/nf-core/eager/pull/1274) MALT with paired-end FASTQs and `--skip_preprocessing` now stops at launch with a clear error. Previously the run aborted at `MALT_RUN` with an unexpected error. A pipeline test now checks the FASTQ extraction of unmerged read pairs (#1265).
 
 ### `Changed`
 

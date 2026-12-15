@@ -13,11 +13,6 @@ workflow METAGENOMICS {
     // Define channels
     ch_multiqc_files                = Channel.empty()
 
-    // Important Note:
-    // Due to the bamfilter submodule
-    // The single_end parameter in the meta is always true!
-    // keep in mind, in case this is changed in the future
-
     //
     // Run the complexity filter subworkflow
     //
