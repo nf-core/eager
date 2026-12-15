@@ -117,7 +117,7 @@
                     },
                     "damageprofiler": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "5098e2cbd2d64197239b65388ca218ec016eb11e",
                         "installed_by": ["modules"]
                     },
                     "deduprs": {
@@ -127,12 +127,12 @@
                     },
                     "eigenstratdatabasetools/eigenstratsnpcoverage": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "bbc2ca0fdaa4e20360fc2604a0883877f320f820",
                         "installed_by": ["modules"]
                     },
                     "endorspy": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "f92655c6a238613a27ea203dc7a55808eaf6a084",
                         "installed_by": ["modules"]
                     },
                     "falco": {
