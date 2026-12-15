@@ -364,6 +364,7 @@ def toolCitationText() {
         params.mapping_tool == "bowtie2" ? "Bowtie 2 (Langmead and Salzberg 2012)," : "",
         params.mapping_tool == "circularmapper" ? "BWA aln (Li and Durbin 2009) and CircularMapper (Peltzer et al. 2016)," : "",
         params.mapping_tool == "mapad" ? "mapAD (Heide and Kelso 2025)," : "",
+        params.mapping_tool == "brewery" ? "BreWeRY (Renaud 2026)," : "",
         "and alignments were processed with SAMtools (Li et al. 2009).",
     ].join(' ').trim()
 
@@ -472,6 +473,7 @@ def toolBibliographyText() {
         params.mapping_tool == "bwamem" ? "<li>Li, H. (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. arXiv, arXiv:1303.3997. doi: <a href='https://doi.org/10.48550/arXiv.1303.3997'>10.48550/arXiv.1303.3997</a></li>" : "",
         params.mapping_tool == "bowtie2" ? "<li>Langmead, B., & Salzberg, S. L. (2012). Fast gapped-read alignment with Bowtie 2. Nature Methods, 9(4), 357–359. doi: <a href='https://doi.org/10.1038/nmeth.1923'>10.1038/nmeth.1923</a></li>" : "",
         params.mapping_tool == "mapad" ? "<li>Heide, J. C., & Kelso, J. (2025). mpieva/mapAD [Computer software]. Zenodo. doi: <a href='https://doi.org/10.5281/zenodo.7836925'>10.5281/zenodo.7836925</a></li>" : "",
+        params.mapping_tool == "brewery" ? "<li>Renaud, G. (2026). BreWeRY: fast and accurate ancient DNA mapping using a Burrows-Wheeler encoding of RYmers. bioRxiv. doi: <a href='https://doi.org/10.64898/2026.11.28.769906'>10.64898/2026.11.28.769906</a></li>" : "",
         "<li>Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis, G., Durbin, R., & 1000 Genome Project Data Processing Subgroup. (2009). The Sequence Alignment/Map format and SAMtools. Bioinformatics, 25(16), 2078–2079. doi: <a href='https://doi.org/10.1093/bioinformatics/btp352'>10.1093/bioinformatics/btp352</a></li>",
         !params.fasta_fai || !params.fasta_dict || !params.fasta_mapperindexdir || (!params.skip_deduplication && params.deduplication_tool != "dedup") ? "<li>Broad Institute (2019). Picard Toolkit. URL: <a href='https://broadinstitute.github.io/picard/'>https://broadinstitute.github.io/picard/</a></li>" : "",
         !params.skip_deduplication && params.deduplication_tool == "dedup" ? "<li>Peltzer, A. (2026). dedup-rs: merged-read aware PCR duplicate removal for ancient DNA. URL: <a href='https://github.com/apeltzer/dedup-rs'>https://github.com/apeltzer/dedup-rs</a></li>" : "",

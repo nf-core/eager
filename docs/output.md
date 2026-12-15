@@ -16,7 +16,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 - [Reference genome outputs](#reference-genome-outputs) - Reference indices, elongated and masked references
 - [Preprocessing](#preprocessing) - Sequencing QC (FastQC or Falco), adapter removal, trimming and read merging (fastp or AdapterRemoval)
-- [Mapping](#mapping) - Alignment of reads to the reference(s) (BWA aln, BWA mem, Bowtie 2, CircularMapper or MapAD)
+- [Mapping](#mapping) - Alignment of reads to the reference(s) (BWA aln, BWA mem, Bowtie 2, CircularMapper, MapAD or BreWeRY)
 - [Mapping statistics](#mapping-statistics) - Percent on target, library complexity, coverage and mitochondrial-to-nuclear ratio
 - [Read filtering](#read-filtering) - Host removal, and length, quality and mapped/unmapped filtering of BAM files
 - [Metagenomics](#metagenomics-complexity-filtering) - Complexity filtering, taxonomic profiling and postprocessing of (un)mapped reads
@@ -83,6 +83,8 @@ For more information about how to use MultiQC reports, see <http://multiqc.info>
       - `*.bt2`: Bowtie2 aligner reference index files from `bowtie2 build`.
     - `mapad/`: _Only present if MapAD aligner selected, and no mapper index directory was provided._
       - `*.fasta.{tbw,tle,toc,tpi,trt,tsa}`: MapAD reference index files from `mapad index`.
+    - `brewery/`: _Only present if BreWeRY aligner selected, and no mapper index directory was provided._
+      - `<fasta_name>.{amb,ann,pac,rybwt,rysa,ryhi}`: BreWeRY reference index files from `brewery index`, named after the FASTA file without its extension.
 
 </details>
 
@@ -306,6 +308,27 @@ If a BAM input is provided (and not converted back to FASTQ with `--convert_inpu
 [MapAD](https://github.com/mpieva/mapAD) is an ancient DNA-aware short-read mapper.
 It uses an aDNA damage model during alignment, so that C to T (and G to A) substitutions caused by deamination are penalised less than other mismatches.
 The damage model is set with the `--mapping_mapad_*` parameters.
+
+#### BreWeRY
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `mapping/brewery/`
+  - `data/`
+    - `*.bam`: Sorted reads aligned against a reference genome in BAM format with no additional filtering.
+    - `*.{bai,csi}`: Index file corresponding to a BAM file which is for faster downstream steps (e.g. SAMtools).
+  - `stats/`
+    - `*.flagstat`: Statistics of aligned reads from `samtools flagstat`.
+  - `logs/`
+    - `*.log`: BreWeRY log of each lane (or shard), with the damage model used and a summary of the alignment.
+
+</details>
+
+[BreWeRY](https://github.com/grenaud/brewery) is a `bwa aln`-style mapper for ancient DNA.
+It searches the reference in a two-letter alphabet (A and G as one letter, C and T as the other), so C to T and G to A deamination costs no difference in the search, and then verifies each hit against the reference, scoring the substitutions that damage can explain by their distance from the molecule end.
+By default the damage model is estimated from the reads themselves (`--mapping_brewery_damage`); the model used is given in the log and in the `@PG` line of the BAM header.
+The `YD:i` tag of each read counts its substitutions explained by damage.
 
 If a BAM input is provided (and not converted back to FASTQ with `--convert_inputbam`), the sorted input BAM file, its index, and flagstat statistics will be provided in the mapping output directory, alongside the other output files.
 

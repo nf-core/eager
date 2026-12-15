@@ -30,10 +30,10 @@
 <!-- TODO nf-core: Include a figure that guides the user through the major workflow steps. Many nf-core
      workflows use the "tube map" design for that. See https://nf-co.re/docs/community/brand/workflow-schematics#examples for examples.   -->
 
-- (Optionally) create reference genome indices for mapping (`bwa`, `bowtie2`, `mapAD`, `samtools`, and `picard`)
+- (Optionally) create reference genome indices for mapping (`bwa`, `bowtie2`, `mapAD`, `BreWeRY`, `samtools`, and `picard`)
 - Sequencing quality control (`FastQC`, `Falco`)
 - Sequencing adapter removal, paired-end data merging (`fastp` or `AdapterRemoval`)
-- Read mapping to reference using (`bwa aln`, `bwa mem`, `CircularMapper`, `bowtie2`, or `mapAD`)
+- Read mapping to reference using (`bwa aln`, `bwa mem`, `CircularMapper`, `bowtie2`, `mapAD`, or `BreWeRY`)
 - Post-mapping processing, statistics and conversion to bam (`samtools`)
 - Endogenous DNA and clonality calculation (`endorS.py`)
 - Ancient DNA C-to-T damage pattern visualisation (`DamageProfiler` or `mapDamage2`)
