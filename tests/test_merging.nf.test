@@ -56,7 +56,7 @@ nextflow_pipeline {
                 'deduplication'               : [ 'deduplication/markduplicates/data'         , ['DEDUPLICATE:SAMTOOLS_SORT_DEDUPPED']                                                        , n_libraries     ],
                 'damage manipulation'         : [ 'damage_manipulation/bamutils_trimbam/data' , ['MANIPULATE_DAMAGE:BAMUTIL_TRIMBAM']                                                         , n_libraries     ],
                 'library merge'               : [ 'final_bams/raw/data'                       , ['MERGE_LIBRARIES:SAMTOOLS_SORT_MERGED_LIBRARIES']                                            , n_samples       ],
-                'library merge for genotyping': [ 'final_bams/trimmed/data'                   , ['MERGE_LIBRARIES_GENOTYPING:SAMTOOLS_SORT_MERGED_LIBRARIES']                                 , n_samples       ],
+                'library merge for genotyping': [ 'final_bams/trimmed/data'                   , ['MERGE_LIBRARIES_DAMAGE_MANIPULATION:SAMTOOLS_SORT_MERGED_LIBRARIES']                        , n_samples       ],
             ]
 
             // Task names are '<process> (<tag>)'
