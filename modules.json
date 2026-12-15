@@ -277,7 +277,7 @@
                     },
                     "preseq/ccurve": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "1218509e007ac301713e4772749beca33566603d",
                         "installed_by": ["modules"]
                     },
                     "preseq/lcextrap": {
