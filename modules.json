@@ -222,12 +222,12 @@
                     },
                     "mapad/index": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "853a5fb0cef14139f8e2cbd793c5eea8f739294e",
                         "installed_by": ["modules"]
                     },
                     "mapad/map": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "853a5fb0cef14139f8e2cbd793c5eea8f739294e",
                         "installed_by": ["modules"]
                     },
                     "mapdamage2": {
