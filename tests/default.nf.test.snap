@@ -241,10 +241,16 @@
                 "multiqc_data.json",
                 "multiqc_fastqc.txt",
                 "multiqc_general_stats.txt",
+                "multiqc_picard_dups.txt",
                 "multiqc_qualimap_bamqc_genome_results.txt",
                 "multiqc_samtools_flagstat.txt",
                 "multiqc_software_versions.txt",
                 "multiqc_sources.txt",
+                "picard_MarkIlluminaAdapters_histogram.txt",
+                "picard_MeanQualityByCycle_histogram.txt",
+                "picard_MeanQualityByCycle_histogram_1.txt",
+                "picard_QualityScoreDistribution_histogram.txt",
+                "picard_deduplication.txt",
                 "preseq.txt",
                 "preseq_complexity_plot_molecules.txt",
                 "qualimap_coverage_histogram.txt",
@@ -286,6 +292,8 @@
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
+                "picard_deduplication-cnt.pdf",
+                "picard_deduplication-pct.pdf",
                 "preseq_complexity_plot_molecules.pdf",
                 "qualimap_coverage_histogram.pdf",
                 "qualimap_gc_content.pdf",
@@ -326,6 +334,8 @@
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
+                "picard_deduplication-cnt.png",
+                "picard_deduplication-pct.png",
                 "preseq_complexity_plot_molecules.png",
                 "qualimap_coverage_histogram.png",
                 "qualimap_gc_content.png",
@@ -366,6 +376,8 @@
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
+                "picard_deduplication-cnt.svg",
+                "picard_deduplication-pct.svg",
                 "preseq_complexity_plot_molecules.svg",
                 "qualimap_coverage_histogram.svg",
                 "qualimap_gc_content.svg",
@@ -403,10 +415,10 @@
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.flagstat"
             ]
         ],
-        "timestamp": "2026-07-06T13:44:40.546565",
+        "timestamp": "2026-12-16T15:36:21.142069",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "26.04.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
         }
     },
     "genotyping_vcfs": {
@@ -802,10 +814,16 @@
                 "multiqc_data.json",
                 "multiqc_fastqc.txt",
                 "multiqc_general_stats.txt",
+                "multiqc_picard_dups.txt",
                 "multiqc_qualimap_bamqc_genome_results.txt",
                 "multiqc_samtools_flagstat.txt",
                 "multiqc_software_versions.txt",
                 "multiqc_sources.txt",
+                "picard_MarkIlluminaAdapters_histogram.txt",
+                "picard_MeanQualityByCycle_histogram.txt",
+                "picard_MeanQualityByCycle_histogram_1.txt",
+                "picard_QualityScoreDistribution_histogram.txt",
+                "picard_deduplication.txt",
                 "preseq.txt",
                 "preseq_complexity_plot_molecules.txt",
                 "qualimap_coverage_histogram.txt",
@@ -847,6 +865,8 @@
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
+                "picard_deduplication-cnt.pdf",
+                "picard_deduplication-pct.pdf",
                 "preseq_complexity_plot_molecules.pdf",
                 "qualimap_coverage_histogram.pdf",
                 "qualimap_gc_content.pdf",
@@ -887,6 +907,8 @@
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
+                "picard_deduplication-cnt.png",
+                "picard_deduplication-pct.png",
                 "preseq_complexity_plot_molecules.png",
                 "qualimap_coverage_histogram.png",
                 "qualimap_gc_content.png",
@@ -927,6 +949,8 @@
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
+                "picard_deduplication-cnt.svg",
+                "picard_deduplication-pct.svg",
                 "preseq_complexity_plot_molecules.svg",
                 "qualimap_coverage_histogram.svg",
                 "qualimap_gc_content.svg",
@@ -937,10 +961,10 @@
                 "multiqc_report.html"
             ]
         ],
-        "timestamp": "2026-07-06T13:44:41.372873",
+        "timestamp": "2026-12-16T15:36:21.223762",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "26.04.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
         }
     },
     "authentication": {
