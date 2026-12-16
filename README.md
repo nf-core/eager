@@ -91,7 +91,7 @@ Additional functionality contained by the pipeline currently includes:
 A graphical overview of suggested routes through the pipeline depending on context can be seen below.
 
 <p align="center">
-    <img src="docs/images/eager2_metromap_complex.png" alt="nf-core/eager metro map" width="70%">
+    <img src="docs/images/eager3_metromap_complex.png" alt="nf-core/eager metro map" width="70%">
 </p>
 
 ## Usage

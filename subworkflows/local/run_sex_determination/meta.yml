@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "run_sexdeterrmine"
+description: Determine the genetic sex of individuals with Sex.DetERRmine, from the read depth at given positions
+keywords:
+  - sex determination
+  - sexdeterrmine
+  - coverage
+  - ancient dna
+components:
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+  - samtools/depth
+  - sexdeterrmine
+input:
+  - sexdeterrmine_bam:
+      description: |
+        BAM files with their index.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - sexdeterrmine_bed:
+      description: |
+        BED file with the positions for each reference. BAM files of references without one are skipped.
+        Structure: [ val(meta), path(bed) ]
+output:
+  - coverages:
+      description: |
+        Sex.DetERRmine tables, one per reference.
+        Structure: [ val(meta), path(tsv) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the Sex.DetERRmine JSON files.
+        Structure: [ val(meta), path(json) ]
+authors:
+  - "@jbv2"

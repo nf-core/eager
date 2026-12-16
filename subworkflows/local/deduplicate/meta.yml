@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "deduplicate"
+description: Remove PCR duplicates with Picard MarkDuplicates or dedup-rs, by default separately for each region of the reference
+keywords:
+  - deduplication
+  - duplicates
+  - markduplicates
+  - dedup-rs
+  - bam
+components:
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+  - build/intervals # modules/local/build_intervals
+  - bam_split_by_region
+  - picard/markduplicates
+  - deduprs
+  - samtools/merge
+  - samtools/sort
+  - samtools/index
+  - samtools/flagstat
+input:
+  - ch_bam_bai:
+      description: |
+        BAM files with their index.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - fasta:
+      description: |
+        Reference FASTA files.
+        Structure: [ val(meta), path(fasta) ]
+  - fasta_fai:
+      description: |
+        FASTA indexes of the references.
+        Structure: [ val(meta), path(fai) ]
+output:
+  - bam:
+      description: |
+        Deduplicated and sorted BAM files.
+        Structure: [ val(meta), path(bam) ]
+  - bai:
+      description: |
+        Indexes of the deduplicated BAM files.
+        Structure: [ val(meta), path(bai) ]
+  - flagstat:
+      description: |
+        samtools flagstat reports of the deduplicated BAM files.
+        Structure: [ val(meta), path(flagstat) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the samtools flagstat reports.
+        Structure: [ val(meta), path(flagstat) ]
+authors:
+  - "@TCLamnidis"
+  - "@ilight1542"

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "circularmapper"
+description: Map reads to a reference with an elongated circular sequence with BWA aln, and realign them to the original coordinates with CircularMapper
+keywords:
+  - mapping
+  - circular
+  - mitochondrion
+  - circularmapper
+  - bwa
+components:
+  - fastq_align_bwaaln
+  - circularmapper/realignsamfile
+  - samtools/index
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+input:
+  - ch_reference:
+      description: |
+        Original references. Only the FASTA file is used.
+        Structure: [ val(meta), path(index), path(fasta) ]
+  - ch_elongated_reference:
+      description: |
+        BWA indexes of the elongated references.
+        Structure: [ val(meta), path(elongated_index) ]
+  - ch_elongated_chr_list:
+      description: |
+        Text file with the name of the elongated sequence of each reference.
+        Structure: [ val(meta), path(chr_list) ]
+  - ch_fastq_reads:
+      description: |
+        FASTQ files to map. The meta map needs a `single_end` entry.
+        Structure: [ val(meta), path(reads) ]
+  - val_elongation_factor:
+      type: integer
+      description: |
+        Number of bases by which the circular sequence was elongated
+output:
+  - bam:
+      description: |
+        BAM files of the realigned reads.
+        Structure: [ val(meta), path(bam) ]
+  - bai:
+      description: |
+        Indexes of the BAM files.
+        Structure: [ val(meta), path(bai) ]
+  - mqc:
+      description: |
+        Files for MultiQC. Currently always empty.
+authors:
+  - "@TCLamnidis"
+  - "@jbv2"

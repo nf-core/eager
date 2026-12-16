@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "filter_bam"
+description: Filter mapped reads by length, mapping quality and SAM flags, and convert reads to FASTQ for metagenomic screening
+keywords:
+  - bam
+  - filter
+  - mapping quality
+  - read length
+  - fastq
+components:
+  - filter/bam/fragment/length # modules/local/filter_bam_fragment_length
+  - samtools/view
+  - samtools/index
+  - samtools/flagstat
+  - samtools/fastq
+  - cat/fastq
+  - samtools/sort
+input:
+  - bam:
+      description: |
+        Coordinate-sorted BAM files with their index.
+        Structure: [ val(meta), path(bam), path(bai) ]
+output:
+  - genomics:
+      description: |
+        Filtered BAM files with their index, for the genomic analysis steps.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - metagenomics:
+      description: |
+        FASTQ files for metagenomic screening. They are made from the input BAM files, so the length and mapping quality filters do not apply.
+        Empty if metagenomic screening is off.
+        Structure: [ val(meta), path(reads) ]
+  - flagstat:
+      description: |
+        samtools flagstat reports of the filtered BAM files.
+        Empty if reads are filtered neither by length nor by mapping quality.
+        Structure: [ val(meta), path(flagstat) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the samtools flagstat reports.
+        Structure: [ val(meta), path(flagstat) ]
+authors:
+  - "@jfy133"
+  - "@ilight1542"
+  - "@TCLamnidis"

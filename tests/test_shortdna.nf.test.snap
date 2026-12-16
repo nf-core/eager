@@ -314,6 +314,8 @@
                 "fastqc_sequence_length_distribution_plot.txt",
                 "fastqc_top_overrepresented_sequences_table.txt",
                 "fiveprime_misinc_plot.txt",
+                "hops-heatmap.txt",
+                "hops.txt",
                 "length-distribution-Forward.txt",
                 "length-distribution-Reverse.txt",
                 "llms-full.txt",
@@ -368,6 +370,7 @@
                 "fastqc_sequence_length_distribution_plot.pdf",
                 "fastqc_top_overrepresented_sequences_table.pdf",
                 "fiveprime_misinc_plot.pdf",
+                "hops-heatmap.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
                 "malt-mappability-plot-cnt.pdf",
@@ -409,6 +412,7 @@
                 "fastqc_sequence_length_distribution_plot.png",
                 "fastqc_top_overrepresented_sequences_table.png",
                 "fiveprime_misinc_plot.png",
+                "hops-heatmap.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
                 "malt-mappability-plot-cnt.png",
@@ -450,6 +454,7 @@
                 "fastqc_sequence_length_distribution_plot.svg",
                 "fastqc_top_overrepresented_sequences_table.svg",
                 "fiveprime_misinc_plot.svg",
+                "hops-heatmap.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
                 "malt-mappability-plot-cnt.svg",
@@ -482,7 +487,7 @@
                 "JK2802_JK2802_AGAATAACCTACCA_L2_fastqc.zip"
             ]
         ],
-        "timestamp": "2026-11-27T15:40:52.736301199",
+        "timestamp": "2026-12-16T22:17:50.803382",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -709,6 +714,8 @@
                 "fastqc_sequence_length_distribution_plot.txt",
                 "fastqc_top_overrepresented_sequences_table.txt",
                 "fiveprime_misinc_plot.txt",
+                "hops-heatmap.txt",
+                "hops.txt",
                 "length-distribution-Forward.txt",
                 "length-distribution-Reverse.txt",
                 "llms-full.txt",
@@ -763,6 +770,7 @@
                 "fastqc_sequence_length_distribution_plot.pdf",
                 "fastqc_top_overrepresented_sequences_table.pdf",
                 "fiveprime_misinc_plot.pdf",
+                "hops-heatmap.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
                 "malt-mappability-plot-cnt.pdf",
@@ -804,6 +812,7 @@
                 "fastqc_sequence_length_distribution_plot.png",
                 "fastqc_top_overrepresented_sequences_table.png",
                 "fiveprime_misinc_plot.png",
+                "hops-heatmap.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
                 "malt-mappability-plot-cnt.png",
@@ -845,6 +854,7 @@
                 "fastqc_sequence_length_distribution_plot.svg",
                 "fastqc_top_overrepresented_sequences_table.svg",
                 "fiveprime_misinc_plot.svg",
+                "hops-heatmap.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
                 "malt-mappability-plot-cnt.svg",
@@ -861,10 +871,10 @@
                 "multiqc_report.html"
             ]
         ],
-        "timestamp": "2026-11-20T10:50:13.993260083",
+        "timestamp": "2026-12-16T22:17:50.845689",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.6"
+            "nextflow": "26.10.7"
         }
     },
     "mapping_output": {
@@ -1201,7 +1211,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/eager": "v3.0.0dev"
+                    "nf-core/eager": "v3.0.0"
                 }
             }
         ],

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "elongate_reference"
+description: Elongate the circular sequence of a reference with CircularMapper, and index the elongated reference with BWA
+keywords:
+  - reference
+  - circular
+  - elongation
+  - circularmapper
+  - index
+components:
+  - gunzip
+  - circularmapper/circulargenerator
+  - bwa/index
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+input:
+  - ch_reference:
+      description: |
+        Reference files.
+        Structure: [ val(meta), path(fasta), path(fai), path(dict), path(mapper_index) ]
+  - ch_elongated_reference:
+      description: |
+        Name of the circular sequence of each reference, and its elongated FASTA file and index if they exist already.
+        Values that were not supplied are empty strings.
+        Structure: [ val(meta), val(circular_target), path(elongated_fasta), path(elongated_index) ]
+output:
+  - circular_reference:
+      description: |
+        Elongated FASTA files with their BWA index.
+        Structure: [ val(meta), path(elongated_fasta), path(elongated_index) ]
+  - elongated_chr_list:
+      description: |
+        Text file with the name of the elongated sequence of each reference.
+        Structure: [ val(meta), path(chr_list) ]
+  - mqc:
+      description: |
+        Files for MultiQC. Currently always empty.
+authors:
+  - "@TCLamnidis"

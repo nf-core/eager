@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "pipeline_initialisation"
+description: Start and end of the nf-core/eager pipeline. PIPELINE_INITIALISATION checks the parameters and reads the samplesheet, PIPELINE_COMPLETION sends the completion email and prints the summary. The file also contains helper functions for the other subworkflows.
+keywords:
+  - utility
+  - pipeline
+  - initialise
+  - samplesheet
+  - completion
+components:
+  - utils_nfschema_plugin
+  - completionemail # function in utils_nfcore_pipeline
+  - completionsummary # function in utils_nfcore_pipeline
+  - utils_nfcore_pipeline
+  - utils_nextflow_pipeline
+  - easteregg # function in utils_nfcore_pipeline
+input:
+  - version:
+      type: boolean
+      description: |
+        Print the version and exit
+  - validate_params:
+      type: boolean
+      description: |
+        Validate the parameters against the schema
+  - monochrome_logs:
+      type: boolean
+      description: |
+        Do not use coloured log output
+  - nextflow_cli_args:
+      type: list
+      description: |
+        Positional Nextflow command-line arguments
+  - outdir:
+      type: string
+      description: |
+        Output directory of the pipeline
+  - input:
+      type: string
+      description: |
+        Path to the samplesheet
+  - help:
+      type: boolean
+      description: |
+        Print the help message and exit
+  - help_full:
+      type: boolean
+      description: |
+        Print the full help message and exit
+  - show_hidden:
+      type: boolean
+      description: |
+        Include hidden parameters in the help message
+output:
+  - samplesheet_fastqs:
+      description: |
+        FASTQ files from the samplesheet.
+        Structure: [ val(meta), [ path(reads) ] ]
+  - samplesheet_bams:
+      description: |
+        BAM files from the samplesheet.
+        Structure: [ val(meta), path(bam) ]
+  - samplesheet_vcfs:
+      description: |
+        VCF files from the samplesheet.
+        Structure: [ val(meta), path(vcf) ]
+  - versions:
+      description: |
+        Software versions. Currently always empty.
+authors:
+  - "@apeltzer"
+  - "@TCLamnidis"
+  - "@ilight1542"
+  - "@scarlhoff"
+  - "@jfy133"

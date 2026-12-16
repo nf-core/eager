@@ -241,10 +241,13 @@
                 "multiqc_data.json",
                 "multiqc_fastqc.txt",
                 "multiqc_general_stats.txt",
+                "multiqc_multivcfanalyzer.txt",
                 "multiqc_qualimap_bamqc_genome_results.txt",
                 "multiqc_samtools_flagstat.txt",
                 "multiqc_software_versions.txt",
                 "multiqc_sources.txt",
+                "mvcf-table.txt",
+                "mvcf_barplot.txt",
                 "preseq.txt",
                 "preseq_complexity_plot_molecules.txt",
                 "qualimap_coverage_histogram.txt",
@@ -286,6 +289,9 @@
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
+                "mvcf-table.pdf",
+                "mvcf_barplot-cnt.pdf",
+                "mvcf_barplot-pct.pdf",
                 "preseq_complexity_plot_molecules.pdf",
                 "qualimap_coverage_histogram.pdf",
                 "qualimap_gc_content.pdf",
@@ -326,6 +332,9 @@
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
+                "mvcf-table.png",
+                "mvcf_barplot-cnt.png",
+                "mvcf_barplot-pct.png",
                 "preseq_complexity_plot_molecules.png",
                 "qualimap_coverage_histogram.png",
                 "qualimap_gc_content.png",
@@ -366,6 +375,9 @@
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
+                "mvcf-table.svg",
+                "mvcf_barplot-cnt.svg",
+                "mvcf_barplot-pct.svg",
                 "preseq_complexity_plot_molecules.svg",
                 "qualimap_coverage_histogram.svg",
                 "qualimap_gc_content.svg",
@@ -403,10 +415,10 @@
                 "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause_filtered.flagstat"
             ]
         ],
-        "timestamp": "2026-07-06T13:44:40.546565",
+        "timestamp": "2026-12-16T22:20:59.480019",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "26.04.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
         }
     },
     "genotyping_vcfs": {
@@ -576,7 +588,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/eager": "v3.0.0dev"
+                    "nf-core/eager": "v3.0.0"
                 }
             }
         ],
@@ -802,10 +814,13 @@
                 "multiqc_data.json",
                 "multiqc_fastqc.txt",
                 "multiqc_general_stats.txt",
+                "multiqc_multivcfanalyzer.txt",
                 "multiqc_qualimap_bamqc_genome_results.txt",
                 "multiqc_samtools_flagstat.txt",
                 "multiqc_software_versions.txt",
                 "multiqc_sources.txt",
+                "mvcf-table.txt",
+                "mvcf_barplot.txt",
                 "preseq.txt",
                 "preseq_complexity_plot_molecules.txt",
                 "qualimap_coverage_histogram.txt",
@@ -847,6 +862,9 @@
                 "fiveprime_misinc_plot.pdf",
                 "length-distribution-Forward.pdf",
                 "length-distribution-Reverse.pdf",
+                "mvcf-table.pdf",
+                "mvcf_barplot-cnt.pdf",
+                "mvcf_barplot-pct.pdf",
                 "preseq_complexity_plot_molecules.pdf",
                 "qualimap_coverage_histogram.pdf",
                 "qualimap_gc_content.pdf",
@@ -887,6 +905,9 @@
                 "fiveprime_misinc_plot.png",
                 "length-distribution-Forward.png",
                 "length-distribution-Reverse.png",
+                "mvcf-table.png",
+                "mvcf_barplot-cnt.png",
+                "mvcf_barplot-pct.png",
                 "preseq_complexity_plot_molecules.png",
                 "qualimap_coverage_histogram.png",
                 "qualimap_gc_content.png",
@@ -927,6 +948,9 @@
                 "fiveprime_misinc_plot.svg",
                 "length-distribution-Forward.svg",
                 "length-distribution-Reverse.svg",
+                "mvcf-table.svg",
+                "mvcf_barplot-cnt.svg",
+                "mvcf_barplot-pct.svg",
                 "preseq_complexity_plot_molecules.svg",
                 "qualimap_coverage_histogram.svg",
                 "qualimap_gc_content.svg",
@@ -937,10 +961,10 @@
                 "multiqc_report.html"
             ]
         ],
-        "timestamp": "2026-07-06T13:44:41.372873",
+        "timestamp": "2026-12-16T22:20:59.566643",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "26.04.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
         }
     },
     "authentication": {

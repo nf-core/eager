@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "genotype"
+description: Genotype mapped reads with pileupCaller, GATK UnifiedGenotyper, GATK HaplotypeCaller, FreeBayes or ANGSD
+keywords:
+  - genotyping
+  - variant calling
+  - pileupcaller
+  - gatk
+  - freebayes
+  - angsd
+components:
+  - samtools/mpileup
+  - eigenstratdatabasetools/eigenstratsnpcoverage
+  - sequencetools/pileupcaller
+  - collect/genotypes # modules/local/collect_genotypes
+  - gatk/realignertargetcreator
+  - gatk/indelrealigner
+  - gatk/unifiedgenotyper
+  - gatk4/haplotypecaller
+  - freebayes
+  - angsd/gl
+  - bcftools/stats
+  - bcftools/index
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+input:
+  - ch_bam_bai:
+      description: |
+        BAM files with their index.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - ch_fasta_plus:
+      description: |
+        Reference FASTA files with index and sequence dictionary.
+        Structure: [ val(meta), path(fasta), path(fai), path(dict) ]
+  - ch_pileupcaller_aux_files:
+      description: |
+        Positions to genotype with pileupCaller. Required for pileupCaller, not used by the other tools.
+        Structure: [ val(meta), path(bed), path(snp) ]
+  - ch_dbsnp:
+      description: |
+        Optional dbSNP VCF file of each reference, used by the two GATK genotypers.
+        Structure: [ val(meta), path(vcf) ]
+output:
+  - eigenstrat:
+      description: |
+        pileupCaller genotypes in EIGENSTRAT format, one dataset per reference.
+        Structure: [ val(meta), path(geno), path(snp), path(ind) ]
+  - vcf:
+      description: |
+        VCF files with their index, from GATK UnifiedGenotyper, GATK HaplotypeCaller or FreeBayes.
+        Structure: [ val(meta), path(vcf), path(tbi) ]
+  - vcf_stats:
+      description: |
+        bcftools stats reports of the VCF files.
+        Structure: [ val(meta), path(stats) ]
+  - glf:
+      description: |
+        Genotype likelihoods from ANGSD.
+        Structure: [ val(meta), path(glf) ]
+  - eigenstrat_coverage:
+      description: |
+        SNP coverage of each individual in the pileupCaller genotypes.
+        Structure: [ val(meta), path(tsv) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the SNP coverage of the pileupCaller genotypes, or the bcftools stats reports.
+        Structure: [ val(meta), path(report) ]
+authors:
+  - "@TCLamnidis"

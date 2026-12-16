@@ -337,7 +337,7 @@
                     "samtools": 1.25
                 },
                 "Workflow": {
-                    "nf-core/eager": "v3.0.0dev"
+                    "nf-core/eager": "v3.0.0"
                 }
             }
         ],

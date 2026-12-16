@@ -18,4 +18,4 @@ template:
   outdir: .
   skip_features:
     - igenomes
-  version: 3.0.0dev
+  version: 3.0.0

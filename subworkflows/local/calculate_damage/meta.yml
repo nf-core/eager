@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "calculate_damage"
+description: Calculate ancient DNA damage profiles of mapped reads with DamageProfiler or mapDamage2
+keywords:
+  - ancient dna
+  - damage
+  - deamination
+  - damageprofiler
+  - mapdamage2
+components:
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+  - damageprofiler
+  - mapdamage2
+input:
+  - ch_bam_bai:
+      description: |
+        BAM files with their index.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - fasta:
+      description: |
+        Reference FASTA files.
+        Structure: [ val(meta), path(fasta) ]
+  - fasta_fai:
+      description: |
+        FASTA indexes of the references.
+        Structure: [ val(meta), path(fai) ]
+output:
+  - mqc:
+      description: |
+        Files for MultiQC: the results directory of the damage calculation tool.
+        Structure: [ val(meta), path(results) ]
+authors:
+  - "@jbv2"
+  - "@scarlhoff"

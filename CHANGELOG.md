@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v3.0.0dev - [unreleased]
+## v3.0.0 - [unreleased]
 
 ### `Added`
 
@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1274](https://github.com/nf-core/eager/pull/1274) MALT with paired-end FASTQs and `--skip_preprocessing` now stops at launch with a clear error. Previously the run aborted at `MALT_RUN` with an unexpected error. A pipeline test now checks the FASTQ extraction of unmerged read pairs (#1265).
 - [#1275](https://github.com/nf-core/eager/pull/1275) `--consensus_multivcfanalyzer_reference_gff_exclude` now excludes the positions in the given GFF file from MultiVCFAnalyzer. Previously the annotated positions of `--consensus_multivcfanalyzer_reference_gff_annotations` were excluded instead, or the run stopped with an error if no annotations were given. In the reference sheet, this column now needs a `.gff` file; it only accepted `.bed` files, which MultiVCFAnalyzer cannot read.
 - [#918](https://github.com/nf-core/eager/issues/918) DamageProfiler and MALT now use the memory of their job. Previously DamageProfiler always had 1 GB and MALT 64 GB, whatever the job requested. They and Qualimap are also retried with more memory when they run out of it, and Qualimap no longer stops the run if a BAM file has no reads.
+- [#1282](https://github.com/nf-core/eager/pull/1282) The nuclear contamination estimates (`--run_contaminationestimation_angsd`), the AMPS results (`--metagenomics_profiling_tool malt` with `--run_metagenomics_postprocessing`) and the MultiVCFAnalyzer statistics (`--run_consensus`) are now shown in the MultiQC report. Previously their files were not passed on to MultiQC.
 
 ### `Changed`
 
@@ -35,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The BBDuk module (nf-core update) names its filtered reads `*.trimmed.fastq.gz`. The published BBDuk FASTQ files keep their names (`*_complexity.fastq.gz`), but the metagenomics outputs made from them with `--metagenomics_complexityfilter_tool bbduk` now carry `.trimmed` in their names (e.g. MALT `*_complexity.trimmed.rma6`, MEGAN and MaltExtract files).
 - The MALT logs are concatenated with the nf-core `find/concatenate` module (process `FIND_CONCATENATE_MALT`) instead of the deprecated `cat/cat` module. The file name is unchanged; the logs are now concatenated in the order of their file names.
 - [#1157](https://github.com/nf-core/eager/issues/1157) The default branch of the pipeline will be `main` instead of `master` from this release on: `manifest.defaultBranch`, the schema `$id`s and links to the repository now point to `main`.
+- [#918](https://github.com/nf-core/eager/issues/918) Updated the metro map to the tools of version 3, and fixed the misspelled `preferred-citation` key and the article link in `CITATION.cff`.
 - [#918](https://github.com/nf-core/eager/issues/918) MALT, Kraken2 and KrakenUniq now request 16 CPUs and 128 GB of memory by default, and MetaPhlAn 32 GB. Set the memory to more than the size of your database in a custom config.
 
 ### `Dependencies`
@@ -55,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | nf-schema plugin (needed by the new `utils_nfschema_plugin`)                | 2.7.3           | 3.1.0                                             |
 
 - The local modules now use Seqera (Wave) containers built with `nf-core modules containers create` instead of BioContainers images, with unchanged tool versions. They were moved to the nf-core module layout (`modules/local/<name>/main.nf` with `environment.yml` and `meta.yml`).
+- [#1282](https://github.com/nf-core/eager/pull/1282) The local subworkflows were moved to the nf-core layout as well (`subworkflows/local/<name>/main.nf` with `meta.yml`), without any change to what they do.
 
 ### `Deprecated`
 

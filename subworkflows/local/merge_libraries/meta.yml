@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "merge_libraries"
+description: Merge the libraries of each sample, then sort and index the BAM files
+keywords:
+  - bam
+  - merge
+  - library merging
+  - sort
+  - index
+components:
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+  - samtools/merge
+  - samtools/sort
+  - samtools/index
+  - samtools/flagstat
+input:
+  - ch_bam_bai:
+      description: |
+        BAM files of the libraries with their index.
+        Structure: [ val(meta), path(bam), path(bai) ]
+output:
+  - bam_bai:
+      description: |
+        Sorted BAM files with their index, one per sample and reference.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - flagstat:
+      description: |
+        samtools flagstat reports of the BAM files.
+        Structure: [ val(meta), path(flagstat) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the samtools flagstat reports.
+        Structure: [ val(meta), path(flagstat) ]
+authors:
+  - "@TCLamnidis"

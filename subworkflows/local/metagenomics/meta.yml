@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "metagenomics"
+description: Screen reads for metagenomic content with optional complexity filtering, taxonomic profiling and postprocessing
+keywords:
+  - metagenomics
+  - screening
+  - taxonomic profiling
+  - ancient dna
+components:
+  - metagenomics_complexityfilter
+  - metagenomics_profiling
+  - metagenomics_postprocessing
+input:
+  - ch_bamfiltered_for_metagenomics:
+      description: |
+        FASTQ files to screen.
+        Structure: [ val(meta), path(reads) ]
+  - ch_database:
+      description: |
+        Database of the profiler: a directory, or a `.tar.gz` archive that is decompressed first.
+        Structure: [ path(database) ]
+  - ch_tax_list:
+      description: |
+        Text file with the taxa that MaltExtract should look for. Only used with MALT.
+        Structure: [ path(txt) ]
+  - ch_ncbi_dir:
+      description: |
+        Directory with the NCBI taxonomy files for MaltExtract. Only used with MALT.
+        Structure: [ path(directory) ]
+output:
+  - ch_multiqc_files:
+      description: |
+        Files for MultiQC from profiling and postprocessing, without a meta map.
+        Structure: [ path(files) ]
+authors:
+  - "@merszym"
+  - "@ilight1542"
+  - "@apeltzer"
