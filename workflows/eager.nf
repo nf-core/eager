@@ -520,7 +520,8 @@ workflow EAGER {
         contamination_input = ch_dedupped_bams
 
         ESTIMATE_CONTAMINATION(contamination_input, REFERENCE_INDEXING.out.hapmap)
-        ch_multiqc_files = ch_multiqc_files.mix(ESTIMATE_CONTAMINATION.out.mqc.collect { it[1] }.ifEmpty([]))
+        // One file for all libraries, without a meta map
+        ch_multiqc_files = ch_multiqc_files.mix(ESTIMATE_CONTAMINATION.out.mqc.collect().ifEmpty([]))
     }
 
     //
@@ -569,6 +570,7 @@ workflow EAGER {
             REFERENCE_INDEXING.out.mva,
             REFERENCE_INDEXING.out.reference,
         )
+        ch_multiqc_files = ch_multiqc_files.mix(CONSENSUS_SEQUENCE.out.mqc.collect { it[1] }.ifEmpty([]))
     }
 
     //

@@ -13,3 +13,8 @@ report_section_order:
 export_plots: true
 
 disable_version_detection: true
+
+# The file name has a prefix, which the default search pattern of MultiQC does not allow
+sp:
+  multivcfanalyzer:
+    fn: "*MultiVCFAnalyzer.json"

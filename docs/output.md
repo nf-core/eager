@@ -1108,7 +1108,7 @@ Before genotyping, the BAM files are realigned around indels with GATK Realigner
 
 </details>
 
-Consensus calling is turned on with `--run_consensus`, and requires genotyping with GATK UnifiedGenotyper (`--run_genotyping --genotyping_tool ug`). All output files are prefixed with `multivcfanalyzer_<reference_id>`.
+Consensus calling is turned on with `--run_consensus`, and requires genotyping with GATK UnifiedGenotyper (`--run_genotyping --genotyping_tool ug`). All output files are prefixed with `multivcfanalyzer_<reference_id>`. The SNP statistics of each sample are also shown in the MultiQC report.
 
 [MultiVCFAnalyzer](https://github.com/alexherbig/MultiVCFAnalyzer) is a SNP filtering and SNP alignment generation tool, designed around (but not limited to) low coverage ancient DNA data. MultiVCFanalyzer reads multiple VCF files as produced by GATK UnifiedGenotyper, performs filtering based on a number of criteria, and provides the combined genotype calls in a number of formats that are suitable for follow-up analyses such as phylogenetic reconstruction, SNP effect analyses, population genetic analyses etc. Furthermore, the results are provided in the form of various tables for manual inspection and presentation/publication purposes.
 
