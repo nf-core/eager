@@ -140,12 +140,12 @@ In many cases indexing the reference genome for alignment can be the longest ste
 - `preprocessing/`
   - `fastqc_raw/`
     - `stats/`
-      - `*_fastqc.html`: FastQC report containing quality metrics of input FASTQs.
-      - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
+      - `*_raw_fastqc.html`: FastQC report containing quality metrics of input FASTQs. For paired-end data, there is one report per read file (`*_raw_1_fastqc.html` and `*_raw_2_fastqc.html`).
+      - `*_raw_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
   - `fastqc_processed/`
     - `stats/`
-      - `*_fastqc.html`: FastQC report containing quality metrics of pipeline preprocessed FASTQs.
-      - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
+      - `*_processed_fastqc.html`: FastQC report containing quality metrics of pipeline preprocessed FASTQs. For paired-end data that is not merged, there is one report per read file.
+      - `*_processed_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
 
 </details>
 
@@ -156,6 +156,7 @@ For further reading and documentation see the [FastQC help pages](http://www.bio
 FastQC is the default sequencing QC tool (`--sequencing_qc_tool fastqc`).
 FastQC results in the `fastqc_raw/` directory contain the results of running FastQC on the 'raw' input files (with no processing by the pipeline).
 The `fastqc_processed/` directory is for reads run through either fastp or AdapterRemoval preprocessing, and therefore will only be present if preprocessing is executed.
+In the MultiQC report, the two are shown as separate samples, whose names end in `_raw` or `_processed` (followed by `_1` or `_2` for paired-end data).
 
 #### Falco
 

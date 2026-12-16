@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Fixed`
 
+- [#1286](https://github.com/nf-core/eager/pull/1286) The FastQC results of raw and preprocessed reads are now shown as separate samples in MultiQC. Previously only one of them was shown for single-end libraries and for read pairs that are not merged. The names of the FastQC files now contain `_raw` or `_processed`.
 - [#1200](https://github.com/nf-core/eager/pull/1200) The taxpasta table of runs with a single metagenomics sample is now named `<profiler>_taxpasta_table.tsv`, like that of runs with several samples.
 - [#1200](https://github.com/nf-core/eager/pull/1200) The warning about reference parameters being ignored when a reference sheet is supplied now checks the correct parameters.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Replaced outdated parameter names in the parameter help texts.
