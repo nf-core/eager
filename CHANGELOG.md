@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Merged AdapterRemoval reads saved with `--preprocessing_savepreprocessedreads` are no longer named `<sample>_<library>_L<lane>_null.merged.fastq.gz`.
 - [#1272](https://github.com/nf-core/eager/issues/1272) Host removal now also removes (or replaces with `N`) mapped reads whose FASTQ read names end in `/1` or `/2`. Previously these reads were kept in the host-removed FASTQ files without a warning. A process test with read names ending in `/1` and `/2` covers this.
 - [#1274](https://github.com/nf-core/eager/pull/1274) MALT with paired-end FASTQs and `--skip_preprocessing` now stops at launch with a clear error. Previously the run aborted at `MALT_RUN` with an unexpected error. A pipeline test now checks the FASTQ extraction of unmerged read pairs (#1265).
+- [#1275](https://github.com/nf-core/eager/pull/1275) `--consensus_multivcfanalyzer_reference_gff_exclude` now excludes the positions in the given GFF file from MultiVCFAnalyzer. Previously the annotated positions of `--consensus_multivcfanalyzer_reference_gff_annotations` were excluded instead, or the run stopped with an error if no annotations were given. In the reference sheet, this column now needs a `.gff` file; it only accepted `.bed` files, which MultiVCFAnalyzer cannot read.
 
 ### `Changed`
 
@@ -45,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | `multiqc`                                                                   | MultiQC 1.35    | MultiQC 1.35 (module tests only)                  |
 | `metaphlan/metaphlan`                                                       | MetaPhlAn 4.1.1 | MetaPhlAn 4.3 (new module interface)              |
 | `falco`                                                                     | falco 1.2.5     | falco 2.0.4 (new file names)                      |
+| `multivcfanalyzer`                                                          | 0.89.0          | 0.89.0 (the exclusion GFF file is used)           |
 | `tabix/bgzip` (deprecated upstream, never called)                           | htslib 1.21     | removed                                           |
 | `utils_nextflow_pipeline`, `utils_nfcore_pipeline`, `utils_nfschema_plugin` | -               | latest; the `utils_nfcore_pipeline` patch is kept |
 | nf-schema plugin (needed by the new `utils_nfschema_plugin`)                | 2.7.3           | 3.1.0                                             |

@@ -257,7 +257,7 @@
                     },
                     "multivcfanalyzer": {
                         "branch": "master",
-                        "git_sha": "efe94a0ea5cad01b5cad21f7112644bfab4ea2b7",
+                        "git_sha": "070dd873dc760e84ae72c34cf3c4e1f4e652b57b",
                         "installed_by": ["modules"]
                     },
                     "picard/createsequencedictionary": {
