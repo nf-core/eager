@@ -12,7 +12,21 @@ workflow METAGENOMICS_COMPLEXITYFILTER {
     //
 
     if (params.metagenomics_complexityfilter_tool == 'bbduk') {
-        BBMAP_BBDUK( ch_bamfiltered_for_metagenomics, [] )
+        // Entropy filtering only: no contaminant, barcode, side or recalibration references, no optional outputs
+        BBMAP_BBDUK(
+            ch_bamfiltered_for_metagenomics,
+            [[], []], // contaminants
+            [[], []], // barcodes
+            [[], []], // sideref
+            [[], []], // recal_sam
+            [[], []], // recal_matrices
+            false,    // save_matched
+            false,    // save_singletons
+            false,    // save_stats
+            false,    // save_hists
+            false,    // save_kmers
+            false,    // save_side
+        )
         ch_reads_for_metagenomics = BBMAP_BBDUK.out.reads
     }
     else if ( params.metagenomics_complexityfilter_tool == 'prinseq' ) {

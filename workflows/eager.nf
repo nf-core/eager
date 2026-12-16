@@ -56,11 +56,11 @@ include { PRESEQ_CCURVE                                       } from '../modules
 include { PRESEQ_LCEXTRAP                                     } from '../modules/nf-core/preseq/lcextrap/main'
 include { FALCO                                               } from '../modules/nf-core/falco/main'
 include { MTNUCRATIO                                          } from '../modules/nf-core/mtnucratio/main'
-include { HOST_REMOVAL                                        } from '../modules/local/host_removal'
+include { HOST_REMOVAL                                        } from '../modules/local/host_removal/main'
 include { ENDORSPY                                            } from '../modules/nf-core/endorspy/main'
 include { BEDTOOLS_COVERAGE as BEDTOOLS_COVERAGE_DEPTH        } from '../modules/nf-core/bedtools/coverage/main'
 include { BEDTOOLS_COVERAGE as BEDTOOLS_COVERAGE_BREADTH      } from '../modules/nf-core/bedtools/coverage/main'
-include { SAMTOOLS_VIEW_GENOME                                } from '../modules/local/samtools_view_genome'
+include { SAMTOOLS_VIEW_GENOME                                } from '../modules/local/samtools_view_genome/main'
 include { QUALIMAP_BAMQC as QUALIMAP_BAMQC_NOBED              } from '../modules/nf-core/qualimap/bamqc/main'
 include { QUALIMAP_BAMQC as QUALIMAP_BAMQC_WITHBED            } from '../modules/nf-core/qualimap/bamqc/main'
 
@@ -614,7 +614,7 @@ workflow EAGER {
     // MODULE: MultiQC
     //
     ch_multiqc_files = ch_multiqc_files.mix(ch_collated_versions)
-    def ch_summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
+    def ch_summary_params = paramsSummaryMap(parameters_schema: "nextflow_schema.json")
     def ch_workflow_summary = channel.value(paramsSummaryMultiqc(ch_summary_params))
     ch_multiqc_files = ch_multiqc_files.mix(ch_workflow_summary.collectFile(name: 'workflow_summary_mqc.yaml'))
     def ch_multiqc_custom_methods_description = multiqc_methods_description

@@ -143,9 +143,9 @@
             "consensus_multivcfanalyzer_reference_gff_exclude": {
                 "type": "string",
                 "format": "file-path",
-                "pattern": "^\\S+\\.bed(\\.gz)?$",
+                "pattern": "^\\S+\\.gff$",
                 "exists": true,
-                "errorMessage": "BED files for exclusion in MultiVCFAnalyzer must not contain any spaces and have file extensions '.bed' or '.bed.gz'."
+                "errorMessage": "GFF files with positions to exclude in MultiVCFAnalyzer must not contain any spaces and have file extension '.gff'."
             },
             "consensus_multivcfanalyzer_reference_snpeff_results": {
                 "type": "string",

@@ -4,10 +4,10 @@
 
 include { addNewMetaFromAttributes                        } from '../../subworkflows/local/utils_nfcore_eager_pipeline/main'
 
-include { BUILD_INTERVALS                                 } from '../../modules/local/build_intervals'
+include { BUILD_INTERVALS                                 } from '../../modules/local/build_intervals/main'
 include { BAM_SPLIT_BY_REGION                             } from '../../subworkflows/nf-core/bam_split_by_region/main'
 include { PICARD_MARKDUPLICATES                           } from '../../modules/nf-core/picard/markduplicates/main'
-include { DEDUP                                           } from '../../modules/nf-core/dedup/main'
+include { DEDUPRS                                         } from '../../modules/nf-core/deduprs/main'
 include { SAMTOOLS_MERGE    as SAMTOOLS_MERGE_DEDUPPED    } from '../../modules/nf-core/samtools/merge/main'
 include { SAMTOOLS_SORT     as SAMTOOLS_SORT_DEDUPPED     } from '../../modules/nf-core/samtools/sort/main'
 include { SAMTOOLS_INDEX    as SAMTOOLS_INDEX_DEDUPPED    } from '../../modules/nf-core/samtools/index/main'
@@ -98,9 +98,10 @@ workflow DEDUPLICATE {
                 [ meta, bam ]
             }
 
-        DEDUP( ch_dedup_input )
+        // dedup-rs, the successor of DeDup. BAM input needs no reference (only CRAM input does).
+        DEDUPRS( ch_dedup_input, [[], [], []] )
 
-        ch_dedupped_bam = DEDUP.out.bam
+        ch_dedupped_bam = DEDUPRS.out.bam
     }
 
     if ( params.deduplication_skipregionsplit ) {
