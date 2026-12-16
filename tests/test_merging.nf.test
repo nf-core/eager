@@ -107,4 +107,41 @@ nextflow_pipeline {
             )
         }
     }
+    // A library with a paired-end and a single-end lane whose read pairs are not merged (JK2782 lib1):
+    // the pairs are screened as pairs, and the reads of the single-end lane on their own.
+    test("Unmerged read pairs: metagenomic screening of a library with paired-end and single-end lanes") {
+
+        when {
+            params {
+                outdir                          = "$outputDir"
+                preprocessing_skippairmerging   = true
+                run_metagenomics                = true
+                metagenomics_input_savefastq    = true
+                metagenomics_profiling_tool     = 'kraken2'
+                metagenomics_profiling_database = 'https://raw.githubusercontent.com/nf-core/test-datasets/eager/databases/kraken/eager_test.tar.gz'
+            }
+        }
+
+        then {
+            def library = "JK2782_lib1"
+            def fastqs  = "$outputDir/read_filtering/fastq/data/${library}_Mammoth_MT_Krause_metagenomics_fastq_unmapped"
+            def reports = "$outputDir/metagenomics/kraken2/stats"
+
+            def countReads    = { fastq -> path(fastq).linesGzip.size() / 4 as Integer }
+            // Reads (or pairs) at the level of 'unclassified' and 'root' add up to everything Kraken2 was given
+            def countScreened = { report -> path(report).readLines()*.split('\t').findAll { row -> row[3] in ['U', 'R'] }.sum { row -> row[1] as Integer } }
+
+            def pairs    = countReads("${fastqs}_1.fastq.gz")
+            def unpaired = countReads("${fastqs}_other.fastq.gz")
+
+            assertAll(
+                { assert workflow.success },
+                { assert pairs > 0 && unpaired > 0 },
+                { assert countScreened("${reports}/${library}_Mammoth_MT_Krause.kraken2.report.txt") == pairs },
+                { assert countScreened("${reports}/${library}_unpaired_Mammoth_MT_Krause.kraken2.report.txt") == unpaired },
+                // Only the library with both types of lanes gets a second report
+                { assert snapshot( getAllFilesFromDir(reports, includeDir: false, ignore: null, ignoreFile: null, include: ['*.report.txt'])*.name ).match("kraken2_reports") },
+            )
+        }
+    }
 }
