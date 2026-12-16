@@ -1,4 +1,7 @@
 lint:
+  files_exist:
+    - conf/igenomes.config
+    - conf/igenomes_ignored.config
   files_unchanged:
     - .github/workflows/linting.yml
   nextflow_config: false
@@ -13,4 +16,6 @@ template:
   name: eager
   org: nf-core
   outdir: .
+  skip_features:
+    - igenomes
   version: 3.0.0dev

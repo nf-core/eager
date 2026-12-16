@@ -21,15 +21,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Merged AdapterRemoval reads saved with `--preprocessing_savepreprocessedreads` are no longer named `<sample>_<library>_L<lane>_null.merged.fastq.gz`.
 - [#1272](https://github.com/nf-core/eager/issues/1272) Host removal now also removes (or replaces with `N`) mapped reads whose FASTQ read names end in `/1` or `/2`. Previously these reads were kept in the host-removed FASTQ files without a warning. A process test with read names ending in `/1` and `/2` covers this.
 - [#1274](https://github.com/nf-core/eager/pull/1274) MALT with paired-end FASTQs and `--skip_preprocessing` now stops at launch with a clear error. Previously the run aborted at `MALT_RUN` with an unexpected error. A pipeline test now checks the FASTQ extraction of unmerged read pairs (#1265).
+- [#918](https://github.com/nf-core/eager/issues/918) DamageProfiler and MALT now use the memory of their job. Previously DamageProfiler always had 1 GB and MALT 64 GB, whatever the job requested. They and Qualimap are also retried with more memory when they run out of it, and Qualimap no longer stops the run if a BAM file has no reads.
 
 ### `Changed`
 
 - [#1157](https://github.com/nf-core/eager/issues/1157) The default branch of the pipeline will be `main` instead of `master` from this release on: `manifest.defaultBranch`, the schema `$id`s and links to the repository now point to `main`.
+- [#918](https://github.com/nf-core/eager/issues/918) MALT, Kraken2 and KrakenUniq now request 16 CPUs and 128 GB of memory by default, and MetaPhlAn 32 GB. Set the memory to more than the size of your database in a custom config.
 
 ### `Dependencies`
 
 ### `Deprecated`
 
+- [#1280](https://github.com/nf-core/eager/issues/1280) Removed `--genome`, `--igenomes_base` and `--igenomes_ignore`. iGenomes references were not used, so `--genome` had no effect. Supply references with `--fasta` or `--fasta_sheet`.
 - The parameter `--dedup_all_merged` has been deprecated. DeDup should NOT be ran unless the data going into it is ONLY merged reads.
 - Removed support for running DeDup in runs that include any SE data. Now it can only be used exclusively on collapsed reads from PE data.
 
