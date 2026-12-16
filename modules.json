@@ -147,7 +147,7 @@
                     },
                     "falco": {
                         "branch": "master",
-                        "git_sha": "6d1e33fcc1aa589cb9973a5b135ca60e28a0d59a",
+                        "git_sha": "0f57c3a446f47d3ada3f855e4cf6bbd02c77d443",
                         "installed_by": ["modules"]
                     },
                     "fastp": {
