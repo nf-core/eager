@@ -255,6 +255,7 @@ workflow EAGER {
         DEDUPLICATE(ch_reads_for_deduplication, ch_fasta_for_deduplication.fasta, ch_fasta_for_deduplication.fasta_fai)
         ch_dedupped_bams = DEDUPLICATE.out.bam.join(DEDUPLICATE.out.bai)
         ch_dedupped_flagstat = DEDUPLICATE.out.flagstat
+        ch_multiqc_files = ch_multiqc_files.mix(DEDUPLICATE.out.mqc.collect { _meta, results -> results }.ifEmpty([]))
     }
     else {
         ch_dedupped_bams = ch_reads_for_deduplication
@@ -579,6 +580,7 @@ workflow EAGER {
             GENOTYPE.out.vcf,
             REFERENCE_INDEXING.out.mitochondrion_header,
         )
+        ch_multiqc_files = ch_multiqc_files.mix(CLASSIFY_MTDNA_HAPLOGROUP.out.haplogroups.collect { _meta, results -> results }.ifEmpty([]))
     }
 
     //

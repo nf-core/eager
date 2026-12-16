@@ -186,10 +186,6 @@ The GC content of reads longer than 100 bp can still differ, because FastQC shor
 
 FASTQ files without any reads, for example if no reads are left after preprocessing, do not get a Falco report.
 
-:::note
-MultiQC 1.35 does not recognise reports of Falco 2, and shows them in a section called 'FastQC'. The values in this section are those of Falco.
-:::
-
 #### AdapterRemoval
 
 <details markdown="1">
@@ -815,6 +811,8 @@ It can therefore only be used on merged reads: `--deduplication_tool dedup` requ
 Compared to DeDup 0.12, which earlier versions of nf-core/eager used, merged reads mapped to opposite strands are no longer duplicates of each other, so slightly fewer reads are removed, most of all at high depth (e.g. mitochondrial DNA).
 Secondary and supplementary alignments are kept as they are and not counted as duplicates.
 
+The MultiQC report shows the duplication rate, the cluster factor (mapped reads before deduplication divided by mapped reads after it) and the number of removed reads for each library and reference. If the BAM files were split by contig, these values are calculated from the read counts of all parts.
+
 ### Final BAM files
 
 <details markdown="1">
@@ -1121,5 +1119,7 @@ Consensus calling is turned on with `--run_consensus`, and requires genotyping w
 </details>
 
 [Haplogrep 3](https://haplogrep.readthedocs.io/en/latest/) classifies human mitochondrial DNA into haplogroups based on a phylogenetic tree of known mtDNA variation (Phylotree). In nf-core/eager it is run on the VCF file of each sample produced by the genotyping step (GATK UnifiedGenotyper, GATK HaplotypeCaller or FreeBayes), after restricting the VCF file to the mitochondrial contig of the reference genome (as specified with `--mitochondrion_header`) with `bcftools view`. The mitochondrial sequence of the reference genome must be rCRS or RSRS (see `--mtdnahaplogroup_reference`).
+
+The MultiQC report shows the haplogroup and its quality score for each sample and reference.
 
 A table that only contains the header line means that no variants were found on the mitochondrial contig. In that case check that `--mitochondrion_header` matches the name of the mitochondrial contig in your reference FASTA.

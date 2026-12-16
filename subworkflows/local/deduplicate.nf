@@ -102,6 +102,22 @@ workflow DEDUPLICATE {
         DEDUPRS( ch_dedup_input, [[], [], []] )
 
         ch_dedupped_bam = DEDUPRS.out.bam
+
+        // dedup-rs writes one report per genomic region, MultiQC needs one per library and reference
+        ch_dedup_report = DEDUPRS.out.json
+            .map {
+                meta, json ->
+                [ meta.findAll{ entry -> entry.key != 'genomic_region' }, json ]
+            }
+            .groupTuple()
+            .collectFile {
+                meta, jsons ->
+                def name = "${meta.sample_id}_${meta.library_id}_${meta.reference}"
+                [ "${name}.dedup.json", combineDeduprsReports( name, jsons ) ]
+            }
+            .map { report -> [ [ id: report.baseName ], report ] }
+
+        ch_multiqc_files = ch_multiqc_files.mix( ch_dedup_report )
     }
 
     if ( params.deduplication_skipregionsplit ) {
@@ -168,4 +184,21 @@ workflow DEDUPLICATE {
     bai         = ch_dedup_bai
     flagstat    = ch_dedup_flagstat
     mqc         = ch_multiqc_files
+}
+
+// Add up the read counts of the dedup-rs reports of all genomic regions of a library, and calculate the rates from the sums
+def combineDeduprsReports( sample_name, reports ) {
+    def regions = reports.collect { report -> new groovy.json.JsonSlurper().parseText( report.text ) }
+    def metrics = [ 'total_reads', 'mapped_reads', 'merged_removed', 'forward_removed', 'total_removed', 'reverse_removed' ]
+        .collectEntries { metric -> [ metric, regions.sum { region -> region.metrics[metric] as long } ] }
+    def kept    = metrics.mapped_reads - metrics.total_removed
+    def rates   = [
+        dup_rate:      metrics.mapped_reads ? metrics.total_removed / metrics.mapped_reads : 0,
+        clusterfactor: kept ? metrics.mapped_reads / kept : 0,
+    ]
+    def report  = [
+        metadata: regions[0].metadata + [ sample_name: sample_name ],
+        metrics:  metrics + rates,
+    ]
+    return groovy.json.JsonOutput.prettyPrint( groovy.json.JsonOutput.toJson( report ) )
 }
