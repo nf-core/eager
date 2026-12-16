@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "reference_indexing"
+description: Decompress and index one or more references, and collect the reference-specific files for the later steps
+keywords:
+  - reference
+  - index
+  - fasta
+  - reference sheet
+components:
+  - reference_indexing_single
+  - reference_indexing_multi
+  - gunzip
+  - elongate_reference
+input:
+  - fasta:
+      description: |
+        FASTA file, or a reference sheet (CSV or TSV) with one or more references.
+  - fasta_fai:
+      description: |
+        FASTA index. An empty list if it should be created. Ignored with a reference sheet.
+  - fasta_dict:
+      description: |
+        Sequence dictionary. An empty list if it should be created. Ignored with a reference sheet.
+  - fasta_mapperindexdir:
+      description: |
+        Directory with the index of the mapper. An empty list if it should be created. Ignored with a reference sheet.
+output:
+  - reference:
+      description: |
+        Decompressed FASTA file of each reference with all its indexes.
+        Structure: [ val(meta), path(fasta), path(fai), path(dict), path(mapper_index) ]
+  - elongated_reference:
+      description: |
+        With CircularMapper: the elongated FASTA file of each reference and its BWA index.
+        Structure: [ val(meta), path(elongated_fasta), path(elongated_index) ]
+        With other mappers the input is passed on unchanged, and the structure is
+        [ val(meta), val(circular_target), path(elongated_fasta), path(elongated_index) ]
+  - elongated_chr_list:
+      description: |
+        Text file with the name of the elongated sequence of each reference. Empty with other mappers than CircularMapper.
+        Structure: [ val(meta), path(chr_list) ]
+  - mitochondrion_header:
+      description: |
+        Name of the mitochondrial sequence in each reference. References without one are left out.
+        Structure: [ val(meta), val(mitochondrion_header) ]
+  - hapmap:
+      description: |
+        HapMap file for the contamination estimation with ANGSD. References without one are left out.
+        Structure: [ val(meta), path(hapmap) ]
+  - pmd_masking:
+      description: |
+        Masked FASTA file and BED file with the positions to mask for PMDtools. Empty strings for files that were not supplied.
+        Structure: [ val(meta), path(masked_fasta), path(bed) ]
+  - pmd_bed_for_masking:
+      description: |
+        BED file with the positions to mask in the reference for PMDtools. An empty string for references without one.
+        Structure: [ val(meta), path(bed) ]
+  - snp_capture_bed:
+      description: |
+        BED file with the positions of the SNP capture. An empty string for references without one.
+        Structure: [ val(meta), path(bed) ]
+  - pileupcaller_bed_snp:
+      description: |
+        BED and SNP files for genotyping with pileupCaller. References without one are left out.
+        Structure: [ val(meta), path(bed), path(snp) ]
+  - sexdeterrmine_bed:
+      description: |
+        BED file with the positions for Sex.DetERRmine. References without one are left out.
+        Structure: [ val(meta), path(bed) ]
+  - bedtools_feature:
+      description: |
+        BED or GFF file with the features for the coverage statistics with bedtools. References without one are left out.
+        Structure: [ val(meta), path(feature_file) ]
+  - dbsnp:
+      description: |
+        dbSNP VCF file for genotyping with GATK. References without one are left out.
+        Structure: [ val(meta), path(vcf) ]
+  - mva:
+      description: |
+        Files for MultiVCFAnalyzer: gene annotations, positions to exclude, and SnpEff results. Empty strings for files that were not supplied.
+        Structure: [ val(meta), path(gff_annotations), path(gff_exclude), path(snpeff_results) ]
+authors:
+  - "@TCLamnidis"
+  - "@jfy133"
+  - "@scarlhoff"
+  - "@apeltzer"

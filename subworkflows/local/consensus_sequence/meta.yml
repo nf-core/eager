@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "consensus_sequence"
+description: Create consensus sequences, SNP alignments and SNP tables from genotyped VCF files with MultiVCFAnalyzer
+keywords:
+  - consensus
+  - snp
+  - alignment
+  - multivcfanalyzer
+  - vcf
+components:
+  - multivcfanalyzer
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+input:
+  - ch_genotypes_vcf:
+      description: |
+        Genotyped VCF files with their index.
+        Structure: [ val(meta), path(vcf), path(tbi) ]
+  - ch_samplesheet_vcfs:
+      description: |
+        Additional VCF files from the samplesheet. `vcf_reference_id` in the meta map is the reference they belong to.
+        Structure: [ val(meta), path(vcf) ]
+  - ch_mva_files:
+      description: |
+        Gene annotations, positions to exclude, and SnpEff results of each reference. Empty strings for files that were not supplied.
+        Structure: [ val(meta), path(gff_annotations), path(gff_exclude), path(snpeff_results) ]
+  - ch_fasta:
+      description: |
+        Reference files. Only the FASTA file is used.
+        Structure: [ val(meta), path(fasta), path(fai), path(dict), path(mapper_index) ]
+output:
+  - full_alignment_mva:
+      description: |
+        Alignment of all positions.
+        Structure: [ val(meta), path(fasta) ]
+  - info_mva:
+      description: |
+        Information about the MultiVCFAnalyzer run.
+        Structure: [ val(meta), path(txt) ]
+  - snp_alignment_mva:
+      description: |
+        Alignment of the SNP positions.
+        Structure: [ val(meta), path(fasta) ]
+  - snp_genome_alignment_mva:
+      description: |
+        Alignment of the SNP positions, including the reference genome.
+        Structure: [ val(meta), path(fasta) ]
+  - snp_statistics_mva:
+      description: |
+        SNP statistics of each sample.
+        Structure: [ val(meta), path(tsv) ]
+  - snp_table_mva:
+      description: |
+        Table of the SNP calls.
+        Structure: [ val(meta), path(tsv) ]
+  - snp_table_snpeff_mva:
+      description: |
+        Table of the SNP calls as input for SnpEff.
+        Structure: [ val(meta), path(tsv) ]
+  - snp_table_uncertainty_mva:
+      description: |
+        Table of the SNP calls, including uncertain calls.
+        Structure: [ val(meta), path(tsv) ]
+  - structure_genotypes_mva:
+      description: |
+        Genotypes as input for STRUCTURE.
+        Structure: [ val(meta), path(tsv) ]
+  - structure_genotypes_nomissing_mva:
+      description: |
+        Genotypes as input for STRUCTURE, without positions that have missing data.
+        Structure: [ val(meta), path(tsv) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the MultiVCFAnalyzer JSON file.
+        Structure: [ val(meta), path(json) ]
+authors:
+  - "@TCLamnidis"
+  - "@aidaanva"

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "metagenomics_profiling"
+description: Assign reads to taxa with MALT, MetaPhlAn, KrakenUniq or Kraken2
+keywords:
+  - metagenomics
+  - taxonomic profiling
+  - malt
+  - metaphlan
+  - krakenuniq
+  - kraken2
+components:
+  - malt/run
+  - kraken2/kraken2
+  - krakenuniq/preloadedkrakenuniq
+  - metaphlan/metaphlan
+  - find/concatenate
+  - untar
+input:
+  - ch_reads:
+      description: |
+        FASTQ files to screen.
+        Structure: [ val(meta), path(reads) ]
+  - ch_database:
+      description: |
+        Database of the profiler: a directory, or a `.tar.gz` archive that is decompressed first.
+        Structure: [ path(database) ]
+output:
+  - postprocessing_input:
+      description: |
+        Results of the profiler: RMA6 files from MALT, reports from Kraken2 or KrakenUniq, or profiles from MetaPhlAn.
+        Structure: [ val(meta), path(results) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the MALT log files, or the Kraken2 or KrakenUniq reports. Empty for MetaPhlAn.
+        Structure: [ val(meta), path(report) ]
+authors:
+  - "@ilight1542"
+  - "@merszym"
+  - "@apeltzer"

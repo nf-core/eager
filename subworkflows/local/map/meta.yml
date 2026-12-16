@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "map"
+description: Map reads with BWA aln, BWA-MEM, Bowtie 2, CircularMapper, mapAD or BreWeRY, and merge the lanes of each library
+keywords:
+  - mapping
+  - alignment
+  - lane merging
+  - fastq
+  - bam
+components:
+  - seqkit/split2
+  - fastq_align_bwaaln
+  - mapad/map
+  - brewery/aln
+  - bwa/mem
+  - bowtie2/align
+  - samtools/merge
+  - samtools/sort
+  - samtools/index
+  - samtools/flagstat
+  - circularmapper
+input:
+  - reads:
+      description: |
+        FASTQ files to map.
+        Structure: [ val(meta), path(reads) ]
+  - input_bams:
+      description: |
+        BAM files of libraries that are also supplied as FASTQ. They are merged with the mapped lanes of the same library.
+        Structure: [ val(meta), path(bam) ]
+  - index:
+      description: |
+        Mapper index and FASTA file of each reference.
+        Structure: [ val(meta), path(index), path(fasta) ]
+  - elogated_index:
+      description: |
+        Elongated FASTA file and index of each reference. Only used by CircularMapper.
+        Structure: [ val(meta), path(elongated_fasta), path(elongated_index) ]
+  - elongated_chr_list:
+      description: |
+        Text file with the name of the elongated sequence of each reference. Only used by CircularMapper.
+        Structure: [ val(meta), path(chr_list) ]
+output:
+  - bam:
+      description: |
+        Sorted BAM files, one per library and reference.
+        Structure: [ val(meta), path(bam) ]
+  - bai:
+      description: |
+        Indexes of the BAM files.
+        Structure: [ val(meta), path(bai) ]
+  - flagstat:
+      description: |
+        samtools flagstat reports of the BAM files.
+        Structure: [ val(meta), path(flagstat) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the samtools flagstat reports.
+        Structure: [ val(meta), path(flagstat) ]
+authors:
+  - "@TCLamnidis"
+  - "@jfy133"
+  - "@jch-13"
+  - "@scarlhoff"
+  - "@apeltzer"
+  - "@shyama-mama"

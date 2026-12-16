@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "merge_lanes_inputbam"
+description: Merge the lanes of libraries that are supplied as BAM files, then sort and index the BAM files
+keywords:
+  - bam
+  - merge
+  - lane merging
+  - sort
+  - index
+components:
+  - samtools/merge
+  - samtools/sort
+  - samtools/index
+  - samtools/flagstat
+input:
+  - bams:
+      description: |
+        BAM files from the samplesheet, one per lane.
+        Structure: [ val(meta), path(bam) ]
+output:
+  - bam:
+      description: |
+        Sorted BAM files, one per library.
+        Structure: [ val(meta), path(bam) ]
+  - bai:
+      description: |
+        Indexes of the BAM files.
+        Structure: [ val(meta), path(bai) ]
+  - flagstat:
+      description: |
+        samtools flagstat reports of the BAM files.
+        Structure: [ val(meta), path(flagstat) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the samtools flagstat reports.
+        Structure: [ val(meta), path(flagstat) ]
+authors:
+  - "@jbv2"
+  - "@apeltzer"

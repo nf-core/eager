@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "metagenomics_postprocessing"
+description: Check MALT results for ancient DNA characteristics with MaltExtract and AMPS, and standardise the taxonomic profiles of all profilers with taxpasta
+keywords:
+  - metagenomics
+  - authentication
+  - maltextract
+  - amps
+  - taxpasta
+components:
+  - maltextract
+  - amps
+  - taxpasta/merge
+  - taxpasta/standardise
+  - megan/rma2info
+input:
+  - ch_postprocessing_input:
+      description: |
+        Results of the profiler: RMA6 files from MALT, reports from Kraken2 or KrakenUniq, or profiles from MetaPhlAn.
+        Structure: [ val(meta), path(results) ]
+  - ch_tax_list:
+      description: |
+        Text file with the taxa that MaltExtract should look for. Only used with MALT.
+        Structure: [ path(txt) ]
+  - ch_ncbi_dir:
+      description: |
+        Directory with the NCBI taxonomy files for MaltExtract. Only used with MALT.
+        Structure: [ path(directory) ]
+output:
+  - mqc:
+      description: |
+        Files for MultiQC: the AMPS JSON file, without a meta map. Empty for other profilers than MALT.
+        Structure: [ path(json) ]
+authors:
+  - "@merszym"
+  - "@ilight1542"
+  - "@apeltzer"

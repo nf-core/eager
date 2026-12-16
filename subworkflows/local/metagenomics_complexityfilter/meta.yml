@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "metagenomics_complexityfilter"
+description: Remove reads with low sequence complexity with BBDuk or PRINSEQ++
+keywords:
+  - metagenomics
+  - complexity
+  - entropy
+  - bbduk
+  - prinseqplusplus
+components:
+  - bbmap/bbduk
+  - prinseqplusplus
+input:
+  - ch_bamfiltered_for_metagenomics:
+      description: |
+        FASTQ files to filter.
+        Structure: [ val(meta), path(reads) ]
+output:
+  - fastq:
+      description: |
+        FASTQ files with the reads that passed the filter.
+        Structure: [ val(meta), path(reads) ]
+authors:
+  - "@merszym"

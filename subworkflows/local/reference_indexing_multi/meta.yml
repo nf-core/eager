@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "reference_indexing_multi"
+description: Read a reference sheet, and decompress and index the references in it
+keywords:
+  - reference
+  - index
+  - fasta
+  - reference sheet
+components:
+  - gunzip
+  - bwa/index
+  - bowtie2/build
+  - samtools/faidx
+  - picard/createsequencedictionary
+  - mapad/index
+  - brewery/index
+input:
+  - referencesheet:
+      description: |
+        Reference sheet (CSV or TSV) with one or more references.
+output:
+  - reference:
+      description: |
+        Decompressed FASTA file of each reference with all its indexes.
+        Structure: [ val(meta), path(fasta), path(fai), path(dict), path(mapper_index) ]
+  - elongated_reference:
+      description: |
+        Name of the circular sequence of each reference, and its elongated FASTA file and index if they were supplied.
+        Values that were not supplied are empty strings.
+        Structure: [ val(meta), val(circular_target), path(elongated_fasta), path(elongated_index) ]
+  - mitochondrion_header:
+      description: |
+        Name of the mitochondrial sequence in each reference. An empty string for references without one.
+        Structure: [ val(meta), val(mitochondrion_header) ]
+  - hapmap:
+      description: |
+        HapMap file for the contamination estimation with ANGSD. An empty string for references without one.
+        Structure: [ val(meta), path(hapmap) ]
+  - pmd_masked_fasta:
+      description: |
+        Masked FASTA file for PMDtools. An empty string for references without one.
+        Structure: [ val(meta), path(fasta) ]
+  - pmd_bed_for_masking:
+      description: |
+        BED file with the positions to mask in the reference for PMDtools. An empty string for references without one.
+        Structure: [ val(meta), path(bed) ]
+  - snp_capture_bed:
+      description: |
+        BED file with the positions of the SNP capture. An empty string for references without one.
+        Structure: [ val(meta), path(bed) ]
+  - pileupcaller_bed_snp:
+      description: |
+        BED and SNP files for genotyping with pileupCaller. An empty string for references without one.
+        Structure: [ val(meta), path(bed), path(snp) ]
+  - sexdeterrmine_bed:
+      description: |
+        BED file with the positions for Sex.DetERRmine. An empty string for references without one.
+        Structure: [ val(meta), path(bed) ]
+  - bedtools_feature:
+      description: |
+        BED or GFF file with the features for the coverage statistics with bedtools. An empty string for references without one.
+        Structure: [ val(meta), path(feature_file) ]
+  - dbsnp:
+      description: |
+        dbSNP VCF file for genotyping with GATK. An empty string for references without one.
+        Structure: [ val(meta), path(vcf) ]
+  - mva:
+      description: |
+        Files for MultiVCFAnalyzer: gene annotations, positions to exclude, and SnpEff results. Empty strings for files that were not supplied.
+        Structure: [ val(meta), path(gff_annotations), path(gff_exclude), path(snpeff_results) ]
+authors:
+  - "@jfy133"
+  - "@TCLamnidis"
+  - "@scarlhoff"

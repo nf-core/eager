@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "preprocessing_fastp"
+description: Trim adapters and merge read pairs with fastp
+keywords:
+  - preprocessing
+  - adapter trimming
+  - read merging
+  - fastp
+  - fastq
+components:
+  - fastp
+input:
+  - reads:
+      description: |
+        Raw FASTQ files.
+        Structure: [ val(meta), path(reads) ]
+  - adapterlist:
+      description: |
+        FASTA file with adapter sequences. An empty list if there is none.
+output:
+  - reads:
+      description: |
+        Preprocessed FASTQ files. Libraries with merged read pairs have `single_end: true` in the meta map.
+        Structure: [ val(meta), path(reads) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the fastp JSON reports.
+        Structure: [ val(meta), path(json) ]
+authors:
+  - "@jfy133"

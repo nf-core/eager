@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "manipulate_damage"
+description: Reduce the effect of ancient DNA damage by rescaling base qualities with mapDamage2, filtering reads with PMDtools, or trimming read ends with BamUtil
+keywords:
+  - ancient dna
+  - damage
+  - rescaling
+  - trimming
+  - pmdtools
+components:
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+  - bedtools/maskfasta
+  - mapdamage2
+  - pmdtools/filter
+  - bamutil/trimbam
+  - samtools/index
+  - samtools/flagstat
+input:
+  - ch_bam_bai:
+      description: |
+        BAM files with their index.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - ch_fasta:
+      description: |
+        Reference FASTA files.
+        Structure: [ val(meta), path(fasta) ]
+  - ch_pmd_masking:
+      description: |
+        Masked FASTA file, or BED file with the positions to mask in the reference, for PMDtools. Empty strings for files that were not supplied.
+        Structure: [ val(meta), path(masked_fasta), path(bed) ]
+output:
+  - rescaled:
+      description: |
+        BAM files with rescaled base qualities. Libraries with full damage treatment are passed on unchanged.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - filtered:
+      description: |
+        BAM files with the reads that PMDtools kept.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - trimmed:
+      description: |
+        BAM files with trimmed read ends. They are made from the PMDtools output if PMDtools is run as well.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - flagstat:
+      description: |
+        samtools flagstat reports of the PMDtools output.
+        Structure: [ val(meta), path(flagstat) ]
+authors:
+  - "@TCLamnidis"
+  - "@scarlhoff"
+  - "@apeltzer"

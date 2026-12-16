@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "preprocessing_adapterremoval"
+description: Trim adapters and merge read pairs with AdapterRemoval
+keywords:
+  - preprocessing
+  - adapter trimming
+  - read merging
+  - adapterremoval
+  - fastq
+components:
+  - adapterremoval
+  - cat/fastq
+input:
+  - reads:
+      description: |
+        Raw FASTQ files.
+        Structure: [ val(meta), path(reads) ]
+  - adapterlist:
+      description: |
+        Text file with adapter sequences. An empty list if there is none.
+output:
+  - reads:
+      description: |
+        Preprocessed FASTQ files. Libraries with merged read pairs have `single_end: true` in the meta map.
+        Structure: [ val(meta), path(reads) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the AdapterRemoval settings files.
+        Structure: [ val(meta), path(settings) ]
+authors:
+  - "@jfy133"

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "classify_mtdna_haplogroup"
+description: Classify human mitochondrial haplogroups from genotyped VCF files with Haplogrep3
+keywords:
+  - mitochondrion
+  - mtdna
+  - haplogroup
+  - haplogrep3
+  - vcf
+components:
+  - bcftools/view
+  - haplogrep3/classify
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+input:
+  - ch_genotypes_vcf:
+      description: |
+        Genotyped VCF files with their index.
+        Structure: [ val(meta), path(vcf), path(tbi) ]
+  - ch_mitochondrion_header:
+      description: |
+        Name of the mitochondrial sequence in each reference. VCF files of references without one are skipped.
+        Structure: [ val(meta), val(mitochondrion_header) ]
+output:
+  - haplogroups:
+      description: |
+        Haplogrep3 reports with the haplogroup of each sample.
+        Structure: [ val(meta), path(txt) ]
+authors:
+  - "@VerbalCant"

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "estimate_contamination"
+description: Estimate nuclear contamination of male individuals from the X chromosome with ANGSD
+keywords:
+  - contamination
+  - x chromosome
+  - angsd
+  - ancient dna
+components:
+  - addnewmetafromattributes # function in utils_nfcore_eager_pipeline
+  - bam_docounts_contamination_angsd
+  - print/contamination/angsd # modules/local/print_contamination_angsd
+input:
+  - contamination_input:
+      description: |
+        BAM files with their index.
+        Structure: [ val(meta), path(bam), path(bai) ]
+  - hapmap_input:
+      description: |
+        HapMap file of each reference. BAM files of references without one are skipped.
+        Structure: [ val(meta), path(hapmap) ]
+output:
+  - contam_angsd_print:
+      description: |
+        Table with the estimates of all libraries.
+        Structure: [ path(txt) ]
+  - mqc:
+      description: |
+        Files for MultiQC: the estimates of all libraries, without a meta map.
+        Structure: [ path(json) ]
+authors:
+  - "@scarlhoff"
