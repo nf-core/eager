@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Bedtools breadth of coverage (`BEDTOOLS_COVERAGE_BREADTH`) is now run alongside depth of coverage.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Updated the usage and output documentation to the DSL2 version of the pipeline.
 - [#1234](https://github.com/nf-core/eager/issues/1234) Added BreWeRY as an alternative mapper for ancient DNA (`--mapping_tool brewery`), with its damage model estimated from the reads by default.
+- [#1268](https://github.com/nf-core/eager/issues/1268) The MultiQC report now shows the mitochondrial haplogroups from Haplogrep3, and the duplication rate and read counts of each library from Picard MarkDuplicates or dedup-rs. The SAMtools `flagstat` results after deduplication are now in the report too.
 
 ### `Fixed`
 
@@ -28,7 +29,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1285](https://github.com/nf-core/eager/issues/1285) `--sequencing_qc_tool falco` now runs Falco 2.0.4 instead of 1.2.5. It is run with `--orig-dups --orig-gc --groups`, so that duplication, GC content and the grouping of base positions are computed as in FastQC. Some pass/warn/fail grades can still differ from Falco 1.2.5.
   - The file names now contain `_raw` or `_processed`, and those of paired-end data start with `<sample>_<library>_L<lane>` instead of the name of the input FASTQ file. Raw and preprocessed reads are therefore separate samples in the MultiQC report.
   - FASTQ files without any reads no longer get a Falco report.
-  - MultiQC 1.35 shows the results of Falco 2 in a section called 'FastQC'.
 - MetaPhlAn 4.3 (nf-core module update) no longer writes a BIOM file next to the profile: the `*.biom` file is not published any more, and the Bowtie2 output is published as `*.mapout.bz2` instead of `*.bowtie2out.txt`. The `*_profile.txt` file and the taxpasta output are unchanged in format.
 - The BBDuk module (nf-core update) names its filtered reads `*.trimmed.fastq.gz`. The published BBDuk FASTQ files keep their names (`*_complexity.fastq.gz`), but the metagenomics outputs made from them with `--metagenomics_complexityfilter_tool bbduk` now carry `.trimmed` in their names (e.g. MALT `*_complexity.trimmed.rma6`, MEGAN and MaltExtract files).
 - The MALT logs are concatenated with the nf-core `find/concatenate` module (process `FIND_CONCATENATE_MALT`) instead of the deprecated `cat/cat` module. The file name is unchanged; the logs are now concatenated in the order of their file names.
@@ -43,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | `dedup` replaced by `deduprs`                                               | DeDup 0.12.9    | dedup-rs 1.0.0                                    |
 | `cat/cat` (deprecated upstream) replaced by `find/concatenate`              | pigz 2.8        | coreutils 9.4, findutils 4.6.0, pigz 2.8          |
 | `bbmap/bbduk`                                                               | BBMap 40.06     | BBMap 40.06 (new module interface, rebuilt image) |
-| `multiqc`                                                                   | MultiQC 1.35    | MultiQC 1.35 (module tests only)                  |
+| `multiqc`                                                                   | MultiQC 1.35    | MultiQC 1.36                                      |
 | `metaphlan/metaphlan`                                                       | MetaPhlAn 4.1.1 | MetaPhlAn 4.3 (new module interface)              |
 | `falco`                                                                     | falco 1.2.5     | falco 2.0.4 (new file names)                      |
 | `multivcfanalyzer`                                                          | 0.89.0          | 0.89.0 (the exclusion GFF file is used)           |

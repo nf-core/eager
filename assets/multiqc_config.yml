@@ -13,3 +13,7 @@ report_section_order:
 export_plots: true
 
 disable_version_detection: true
+
+# Haplogrep 3 reports contain only the sample name. The file name also contains the reference.
+use_filename_as_sample_name:
+  - haplogrep3
