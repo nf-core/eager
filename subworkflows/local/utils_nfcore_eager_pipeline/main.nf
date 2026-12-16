@@ -180,7 +180,7 @@ workflow PIPELINE_INITIALISATION {
             .toSortedList()
             .subscribe { library_ids ->
                 if ( library_ids ) {
-                    log.warn("[nf-core/eager] WARNING: pileupCaller cannot remove ancient DNA damage from unmerged reads of single-stranded, paired-end libraries, so damage can end up in the genotypes. This affects: ${library_ids.join(', ')}. To avoid this, only use merged reads (--preprocessing_excludeunmerged, without --preprocessing_skippairmerging or --skip_preprocessing), or leave out transitions (--genotyping_pileupcaller_transitions_mode 'SkipTransitions').")
+                    log.warn("[nf-core/eager] WARNING: pileupCaller cannot remove ancient DNA damage from unmerged reads of single-stranded, paired-end libraries, so damage artefacts could end up in the called genotypes. This affects: ${library_ids.join(', ')}. To avoid this, only use merged reads (--preprocessing_excludeunmerged, without --preprocessing_skippairmerging or --skip_preprocessing), or leave out transitions altogether (--genotyping_pileupcaller_transitions_mode 'SkipTransitions').")
                 }
             }
     }
