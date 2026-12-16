@@ -90,9 +90,14 @@ workflow FILTER_BAM {
         SAMTOOLS_SORT_NAME_METAGENOMICS ( ch_bam_for_metagenomics_fastq.paired, [[], [], []], '' )
         SAMTOOLS_FASTQ_METAGENOMICS ( ch_bam_for_metagenomics_fastq.single.mix( SAMTOOLS_SORT_NAME_METAGENOMICS.out.bam ), false )
 
-        // Libraries with unmerged read pairs are screened as pairs (read 1 and read 2 files),
-        // their singletons and reads without pair information are not screened
+        // Libraries with unmerged read pairs are screened as pairs (read 1 and read 2 files), their singletons are not screened
         ch_paired_fastq_for_cat_metagenomics = SAMTOOLS_FASTQ_METAGENOMICS.out.fastq.filter { meta, _fastq -> !meta.single_end }
+
+        // Reads without pair information in such libraries come from single-end lanes or input BAMs. The profilers cannot
+        // take them together with the pairs, so they are screened on their own, as '<library_id>_unpaired'
+        ch_unpaired_fastq_for_metagenomics = SAMTOOLS_FASTQ_METAGENOMICS.out.other
+                                        .filter { meta, fastq -> !meta.single_end && fastq.countFastq( limit: 1 ) > 0 }
+                                        .map { meta, fastq -> [ meta + [ library_id: "${meta.library_id}_unpaired", single_end: true ], fastq ] }
 
         if ( params.preprocessing_skippairmerging ) {
             // Splitting of paired vs single end data
@@ -109,6 +114,8 @@ workflow FILTER_BAM {
                                         .filter { meta, _fastq -> meta.single_end }
                                         .mix( ch_paired_fastq_for_cat_metagenomics )
         }
+
+        ch_fastq_for_metagenomics = ch_fastq_for_metagenomics.mix( ch_unpaired_fastq_for_metagenomics )
     } else {
         ch_fastq_for_metagenomics = Channel.empty()
     }

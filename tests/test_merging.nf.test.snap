@@ -226,5 +226,23 @@
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
         }
+    },
+    "kraken2_reports": {
+        "content": [
+            [
+                "JK2782_lib1_Mammoth_MT_Krause.kraken2.report.txt",
+                "JK2782_lib1_unpaired_Mammoth_MT_Krause.kraken2.report.txt",
+                "JK2782_lib2_Mammoth_MT_Krause.kraken2.report.txt",
+                "JK2782_lib3_Mammoth_MT_Krause.kraken2.report.txt",
+                "JK2802_lib1_Mammoth_MT_Krause.kraken2.report.txt",
+                "JK2802_lib2_Mammoth_MT_Krause.kraken2.report.txt",
+                "JK2802_lib3_Mammoth_MT_Krause.kraken2.report.txt"
+            ]
+        ],
+        "timestamp": "2026-12-16T14:18:38.335922",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
     }
 }
