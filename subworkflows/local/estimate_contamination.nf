@@ -5,7 +5,7 @@
 include { addNewMetaFromAttributes         } from '../../subworkflows/local/utils_nfcore_eager_pipeline/main'
 
 include { BAM_DOCOUNTS_CONTAMINATION_ANGSD } from '../../subworkflows/nf-core/bam_docounts_contamination_angsd/main'
-include { PRINT_CONTAMINATION_ANGSD        } from '../../modules/local/print_contamination_angsd'
+include { PRINT_CONTAMINATION_ANGSD        } from '../../modules/local/print_contamination_angsd/main'
 
 workflow ESTIMATE_CONTAMINATION {
 

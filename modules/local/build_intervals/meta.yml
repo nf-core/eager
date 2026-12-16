@@ -1,0 +1,86 @@
+name: build_intervals
+description: Create a BED file of whole-sequence intervals from a FASTA index
+keywords:
+  - bed
+  - intervals
+  - fasta index
+tools:
+  - gawk:
+      description: GNU awk, a pattern scanning and processing language.
+      homepage: https://www.gnu.org/software/gawk/
+      documentation: https://www.gnu.org/software/gawk/manual/
+      licence:
+        - "GPL-3.0-or-later"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - index:
+        type: file
+        description: FASTA index file
+        pattern: "*.fai"
+        ontologies: []
+output:
+  bed:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "*.bed":
+          type: file
+          description: BED file with one interval per reference sequence
+          pattern: "*.bed"
+          ontologies: []
+  versions_gawk:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - gawk:
+          type: string
+          description: The name of the tool
+      - "awk -Wversion | sed '1!d; s/.*Awk //; s/,.*//'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - gawk:
+          type: string
+          description: The name of the tool
+      - "awk -Wversion | sed '1!d; s/.*Awk //; s/,.*//'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@TCLamnidis"
+maintainers:
+  - "@TCLamnidis"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/gawk:5.1.0--e2a485f195d5814e
+      build_id: bd-e2a485f195d5814e_1
+      scan_id: sc-9e25bc3c16672746_2
+    linux/arm64:
+      name: community.wave.seqera.io/library/gawk:5.1.0--d139e8df338826fc
+      build_id: bd-d139e8df338826fc_1
+      scan_id: sc-569682fc58530de8_2
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/gawk:5.1.0--0456a18a28384b35
+      build_id: bd-0456a18a28384b35_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1f/1f29457f9c134798f1c76ccda431bae4036c5a710ff35423f7964528c7aed629/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/gawk:5.1.0--9d814d07eeeb6d2b
+      build_id: bd-9d814d07eeeb6d2b_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c1/c1819ccdfcaef475099e8c9c789698ba515311326887600c7465e375a00463fd/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/build_intervals/.conda-lock/linux_amd64-bd-e2a485f195d5814e_1.txt
+    linux/arm64:
+      lock_file: modules/local/build_intervals/.conda-lock/linux_arm64-bd-d139e8df338826fc_1.txt

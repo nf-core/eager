@@ -149,7 +149,7 @@ Only the `reference_name`, and `fasta` columns are mandatory, whereas all other 
 | genotyping_reference_ploidy                          | No       | Optional integer to specify organism ploidy for genotyping with GATK or FreeBayes.                                          |
 | genotyping_gatk_dbsnp                                | No       | Optional path to SNP annotation file for genotyping with GATK.                                                              |
 | consensus_multivcfanalyzer_reference_gff_annotations | No       | Optional path to the reference genome annotations in '.gff' format.                                                         |
-| consensus_multivcfanalyzer_reference_gff_exclude     | No       | Optional path to the positions to be excluded by MultiVCFAnalyzer, in '.bed' format.                                        |
+| consensus_multivcfanalyzer_reference_gff_exclude     | No       | Optional path to the positions to be excluded by MultiVCFAnalyzer, in uncompressed '.gff' format.                           |
 | consensus_multivcfanalyzer_reference_snpeff_results  | No       | Optional path to existing SnpEff results ('.txt') for MultiVCFAnalyzer.                                                     |
 
 The reference sheet and `--fasta` are mutually exclusive: supply exactly one of them.
