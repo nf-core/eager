@@ -169,6 +169,22 @@ workflow PIPELINE_INITIALISATION {
             [ meta, r1, r2, bam, vcf ]
         }
 
+    // - Warn about single-stranded libraries with unmerged read pairs when genotyping with pileupCaller:
+    //   its --singleStrandMode does not remove the damage in unmerged R2 reads (https://github.com/stschiff/sequenceTools/issues/24). Without transitions, damage does not matter.
+    def keeps_unmerged_reads = params.skip_preprocessing || params.preprocessing_skippairmerging || !params.preprocessing_excludeunmerged
+    if ( params.run_genotyping && params.genotyping_tool == 'pileupcaller' && params.genotyping_pileupcaller_transitions_mode == 'AllSites' && keeps_unmerged_reads ) {
+        ch_samplesheet_for_branch.fastq
+            .filter { meta, _r1, _r2, _bam, _vcf -> meta.pairment == "paired" && meta.strandedness == "single" }
+            .map { meta, _r1, _r2, _bam, _vcf -> meta.library_id }
+            .unique()
+            .toSortedList()
+            .subscribe { library_ids ->
+                if ( library_ids ) {
+                    log.warn("[nf-core/eager] WARNING: pileupCaller cannot remove ancient DNA damage from unmerged reads of single-stranded, paired-end libraries, so damage artefacts could end up in the called genotypes. This affects: ${library_ids.join(', ')}. To avoid this, only use merged reads (--preprocessing_excludeunmerged, without --preprocessing_skippairmerging or --skip_preprocessing), or leave out transitions altogether (--genotyping_pileupcaller_transitions_mode 'SkipTransitions').")
+                }
+            }
+    }
+
     // - Only single-ended specified for BAM files
     ch_samplesheet_for_branch.bam
         .map {
