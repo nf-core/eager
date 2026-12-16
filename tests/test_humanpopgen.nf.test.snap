@@ -327,22 +327,22 @@
                 "JK2067_downsampled_JK2067_downsampled_L1.fastp.html",
                 "JK2067_downsampled_JK2067_downsampled_L1.fastp.json",
                 "JK2067_downsampled_JK2067_downsampled_L1.fastp.log",
-                "JK2067_JK2067_L1_fastqc.html",
-                "JK2067_JK2067_L1_fastqc.zip",
-                "JK2067_downsampled_JK2067_downsampled_L1_fastqc.html",
-                "JK2067_downsampled_JK2067_downsampled_L1_fastqc.zip",
-                "JK2067_JK2067_L1_fastqc.html",
-                "JK2067_JK2067_L1_fastqc.zip",
-                "JK2067_downsampled_JK2067_downsampled_L1_fastqc.html",
-                "JK2067_downsampled_JK2067_downsampled_L1_fastqc.zip",
+                "JK2067_JK2067_L1_processed_fastqc.html",
+                "JK2067_JK2067_L1_processed_fastqc.zip",
+                "JK2067_downsampled_JK2067_downsampled_L1_processed_fastqc.html",
+                "JK2067_downsampled_JK2067_downsampled_L1_processed_fastqc.zip",
+                "JK2067_JK2067_L1_raw_fastqc.html",
+                "JK2067_JK2067_L1_raw_fastqc.zip",
+                "JK2067_downsampled_JK2067_downsampled_L1_raw_fastqc.html",
+                "JK2067_downsampled_JK2067_downsampled_L1_raw_fastqc.zip",
                 "JK2067_JK2067_hs37d5_chr21-MT_filtered.flagstat",
                 "JK2067_downsampled_JK2067_downsampled_hs37d5_chr21-MT_filtered.flagstat"
             ]
         ],
-        "timestamp": "2026-11-20T10:18:46.707738544",
+        "timestamp": "2026-12-16T12:15:19.059165",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.6"
+            "nextflow": "26.10.7"
         }
     },
     "read_filtering": {
@@ -550,20 +550,20 @@
                 "JK2067_JK2067_L1.fastp.log",
                 "JK2067_downsampled_JK2067_downsampled_L1.fastp.html",
                 "JK2067_downsampled_JK2067_downsampled_L1.fastp.log",
-                "JK2067_JK2067_L1_fastqc.html",
-                "JK2067_JK2067_L1_fastqc.zip",
-                "JK2067_downsampled_JK2067_downsampled_L1_fastqc.html",
-                "JK2067_downsampled_JK2067_downsampled_L1_fastqc.zip",
-                "JK2067_JK2067_L1_fastqc.html",
-                "JK2067_JK2067_L1_fastqc.zip",
-                "JK2067_downsampled_JK2067_downsampled_L1_fastqc.html",
-                "JK2067_downsampled_JK2067_downsampled_L1_fastqc.zip"
+                "JK2067_JK2067_L1_processed_fastqc.html",
+                "JK2067_JK2067_L1_processed_fastqc.zip",
+                "JK2067_downsampled_JK2067_downsampled_L1_processed_fastqc.html",
+                "JK2067_downsampled_JK2067_downsampled_L1_processed_fastqc.zip",
+                "JK2067_JK2067_L1_raw_fastqc.html",
+                "JK2067_JK2067_L1_raw_fastqc.zip",
+                "JK2067_downsampled_JK2067_downsampled_L1_raw_fastqc.html",
+                "JK2067_downsampled_JK2067_downsampled_L1_raw_fastqc.zip"
             ]
         ],
-        "timestamp": "2025-08-15T10:45:18.757095",
+        "timestamp": "2026-12-16T12:15:19.192039",
         "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "24.10.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
         }
     },
     "metagenomics": {
