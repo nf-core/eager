@@ -56,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | nf-schema plugin (needed by the new `utils_nfschema_plugin`)                | 2.7.3           | 3.1.0                                             |
 
 - The local modules now use Seqera (Wave) containers built with `nf-core modules containers create` instead of BioContainers images, with unchanged tool versions. They were moved to the nf-core module layout (`modules/local/<name>/main.nf` with `environment.yml` and `meta.yml`).
+- [#1282](https://github.com/nf-core/eager/pull/1282) The local subworkflows were moved to the nf-core layout as well (`subworkflows/local/<name>/main.nf`), without any change to what they do.
 
 ### `Deprecated`
 

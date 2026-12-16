@@ -21,22 +21,22 @@ include { addNewMetaFromAttributes                            } from '../subwork
 //
 
 // TODO rename to active: index_reference, filter_bam etc.
-include { REFERENCE_INDEXING                                  } from '../subworkflows/local/reference_indexing'
-include { PREPROCESSING                                       } from '../subworkflows/local/preprocessing'
-include { MAP                                                 } from '../subworkflows/local/map'
-include { MERGE_LANES_INPUTBAM                                } from '../subworkflows/local/merge_lanes_inputbam'
-include { FILTER_BAM                                          } from '../subworkflows/local/bamfiltering.nf'
-include { DEDUPLICATE                                         } from '../subworkflows/local/deduplicate'
-include { MANIPULATE_DAMAGE                                   } from '../subworkflows/local/manipulate_damage'
-include { METAGENOMICS                                        } from '../subworkflows/local/metagenomics'
-include { ESTIMATE_CONTAMINATION                              } from '../subworkflows/local/estimate_contamination'
-include { CALCULATE_DAMAGE                                    } from '../subworkflows/local/calculate_damage'
-include { RUN_SEXDETERRMINE                                   } from '../subworkflows/local/run_sex_determination'
-include { CLASSIFY_MTDNA_HAPLOGROUP                           } from '../subworkflows/local/classify_mtdna_haplogroup'
-include { MERGE_LIBRARIES                                     } from '../subworkflows/local/merge_libraries'
-include { MERGE_LIBRARIES as MERGE_LIBRARIES_GENOTYPING       } from '../subworkflows/local/merge_libraries'
-include { GENOTYPE                                            } from '../subworkflows/local/genotype'
-include { CONSENSUS_SEQUENCE                                  } from '../subworkflows/local/consensus_sequence'
+include { REFERENCE_INDEXING                                  } from '../subworkflows/local/reference_indexing/main'
+include { PREPROCESSING                                       } from '../subworkflows/local/preprocessing/main'
+include { MAP                                                 } from '../subworkflows/local/map/main'
+include { MERGE_LANES_INPUTBAM                                } from '../subworkflows/local/merge_lanes_inputbam/main'
+include { FILTER_BAM                                          } from '../subworkflows/local/bamfiltering/main'
+include { DEDUPLICATE                                         } from '../subworkflows/local/deduplicate/main'
+include { MANIPULATE_DAMAGE                                   } from '../subworkflows/local/manipulate_damage/main'
+include { METAGENOMICS                                        } from '../subworkflows/local/metagenomics/main'
+include { ESTIMATE_CONTAMINATION                              } from '../subworkflows/local/estimate_contamination/main'
+include { CALCULATE_DAMAGE                                    } from '../subworkflows/local/calculate_damage/main'
+include { RUN_SEXDETERRMINE                                   } from '../subworkflows/local/run_sex_determination/main'
+include { CLASSIFY_MTDNA_HAPLOGROUP                           } from '../subworkflows/local/classify_mtdna_haplogroup/main'
+include { MERGE_LIBRARIES                                     } from '../subworkflows/local/merge_libraries/main'
+include { MERGE_LIBRARIES as MERGE_LIBRARIES_GENOTYPING       } from '../subworkflows/local/merge_libraries/main'
+include { GENOTYPE                                            } from '../subworkflows/local/genotype/main'
+include { CONSENSUS_SEQUENCE                                  } from '../subworkflows/local/consensus_sequence/main'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
