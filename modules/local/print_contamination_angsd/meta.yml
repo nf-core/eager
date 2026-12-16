@@ -1,0 +1,82 @@
+name: print_contamination_angsd
+description: Summarise ANGSD nuclear contamination estimates into a table and a MultiQC JSON
+keywords:
+  - contamination
+  - angsd
+  - multiqc
+tools:
+  - python:
+      description: The Python programming language, used to run a pipeline-bundled script from bin/.
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3/
+      licence:
+        - "PSF-2.0"
+      identifier: ""
+input:
+  - angsd_output:
+      type: file
+      description: ANGSD contamination estimate output file(s)
+      pattern: "*"
+      ontologies: []
+output:
+  txt:
+    - "nuclear_contamination.txt":
+        type: file
+        description: Table of nuclear contamination estimates
+        pattern: "nuclear_contamination.txt"
+        ontologies: []
+  json:
+    - "nuclear_contamination_mqc.json":
+        type: file
+        description: MultiQC custom content JSON of nuclear contamination estimates
+        pattern: "nuclear_contamination_mqc.json"
+        ontologies: []
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - "python --version | sed 's/Python //g'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - "python --version | sed 's/Python //g'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@scarlhoff"
+maintainers:
+  - "@scarlhoff"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/python:3.8.3--b7387422bfbf7dac
+      build_id: bd-b7387422bfbf7dac_1
+      scan_id: sc-1f1187e6b13f80e6_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/python:3.8.3--4d73b5498c5cb7af
+      build_id: bd-4d73b5498c5cb7af_1
+      scan_id: sc-94117a3d03c08da8_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/python:3.8.3--0eec890f2f5e0755
+      build_id: bd-0eec890f2f5e0755_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cc/cc4c80ef7e01b0f9b10fc0e1eedcdaa0f1b7afad37fe21330dc71f474fc5959e/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/python:3.8.3--85e54dd36d81c3f7
+      build_id: bd-85e54dd36d81c3f7_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3b/3b950641dfdd01798a3180fbcd3c0926d387b4319d01a296d8e880469f00a150/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/print_contamination_angsd/.conda-lock/linux_amd64-bd-b7387422bfbf7dac_1.txt
+    linux/arm64:
+      lock_file: modules/local/print_contamination_angsd/.conda-lock/linux_arm64-bd-4d73b5498c5cb7af_1.txt

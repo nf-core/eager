@@ -1,0 +1,107 @@
+name: filter_bam_fragment_length
+description: Filter BAM records by fragment length
+keywords:
+  - bam
+  - filter
+  - fragment length
+tools:
+  - python:
+      description: The Python programming language, used to run a pipeline-bundled script from bin/.
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3/
+      licence:
+        - "PSF-2.0"
+      identifier: ""
+  - pysam:
+      description: Python module for reading and manipulating SAM/BAM/CRAM files.
+      homepage: https://github.com/pysam-developers/pysam
+      documentation: https://pysam.readthedocs.io/
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - bam:
+        type: file
+        description: BAM file
+        pattern: "*.bam"
+        ontologies: []
+    - bai:
+        type: file
+        description: BAM index file
+        pattern: "*.bai"
+        ontologies: []
+output:
+  bam:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "*filtered.bam":
+          type: file
+          description: Length-filtered BAM file
+          pattern: "*filtered.bam"
+          ontologies: []
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - "python --version | sed 's/Python //g'":
+          type: eval
+          description: The expression to obtain the version of the tool
+  versions_pysam:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pysam:
+          type: string
+          description: The name of the tool
+      - "python -c 'import pysam; print(pysam.__version__)'":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - "python --version | sed 's/Python //g'":
+          type: eval
+          description: The expression to obtain the version of the tool
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pysam:
+          type: string
+          description: The name of the tool
+      - "python -c 'import pysam; print(pysam.__version__)'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@jfy133"
+maintainers:
+  - "@jfy133"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/pysam_python:b77a00b51f3817a6
+      build_id: bd-b77a00b51f3817a6_1
+      scan_id: sc-da6d19bd8f988d15_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pysam_python:339c54f142ae95e3
+      build_id: bd-339c54f142ae95e3_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0b/0b8b63c83b0ef6fcd3248a54aebdd8cf4e65f604859f0101ffde660da4ebfe8a/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/filter_bam_fragment_length/.conda-lock/linux_amd64-bd-b77a00b51f3817a6_1.txt

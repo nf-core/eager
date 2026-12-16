@@ -4,12 +4,12 @@
 
 // Much taken from nf-core/taxprofile subworkflows/local/profiling.nf
 
-include { MALT_RUN                       } from '../../modules/nf-core/malt/run/main'
-include { KRAKEN2_KRAKEN2                } from '../../modules/nf-core/kraken2/kraken2/main'
-include { KRAKENUNIQ_PRELOADEDKRAKENUNIQ } from '../../modules/nf-core/krakenuniq/preloadedkrakenuniq/main'
-include { METAPHLAN_METAPHLAN            } from '../../modules/nf-core/metaphlan/metaphlan/main'
-include { CAT_CAT as CAT_CAT_MALT        } from '../../modules/nf-core/cat/cat/main'
-include { UNTAR as UNTAR_METAGENOMICS    } from '../../modules/nf-core/untar/main'
+include { MALT_RUN                                  } from '../../modules/nf-core/malt/run/main'
+include { KRAKEN2_KRAKEN2                           } from '../../modules/nf-core/kraken2/kraken2/main'
+include { KRAKENUNIQ_PRELOADEDKRAKENUNIQ            } from '../../modules/nf-core/krakenuniq/preloadedkrakenuniq/main'
+include { METAPHLAN_METAPHLAN                       } from '../../modules/nf-core/metaphlan/metaphlan/main'
+include { FIND_CONCATENATE as FIND_CONCATENATE_MALT } from '../../modules/nf-core/find/concatenate/main'
+include { UNTAR as UNTAR_METAGENOMICS               } from '../../modules/nf-core/untar/main'
 
 workflow METAGENOMICS_PROFILING {
 
@@ -115,7 +115,7 @@ workflow METAGENOMICS_PROFILING {
                     log -> [['id': label], log]
                 }
 
-        CAT_CAT_MALT ( ch_log_for_cat )
+        FIND_CONCATENATE_MALT ( ch_log_for_cat )
 
         ch_multiqc_files        = MALT_RUN.out.log
         ch_postprocessing_input = MALT_RUN.out.rma6
@@ -127,10 +127,11 @@ workflow METAGENOMICS_PROFILING {
             .combine(ch_database)
             .multiMap{ meta, reads, db ->
                 reads: [meta, reads]
-                database: db
+                database: [[id: 'metaphlan_db'], db]
             }
 
-        METAPHLAN_METAPHLAN ( ch_metaphlan_input.reads , ch_metaphlan_input.database, false )
+        // No markers to ignore, no SAM output
+        METAPHLAN_METAPHLAN ( ch_metaphlan_input.reads , ch_metaphlan_input.database, [[], []], false )
         ch_postprocessing_input = METAPHLAN_METAPHLAN.out.profile
 
     }

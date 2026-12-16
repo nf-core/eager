@@ -166,10 +166,10 @@ In the MultiQC report, the two are shown as separate samples, whose names end in
 - `preprocessing/`
   - `falco_raw/`
     - `stats/`
-      - `*_report.html`, `*_fastqc_data.txt`, `*_summary.txt`: Falco report and raw data containing quality metrics of input FASTQs. For paired-end data, there is one set of files per read file, named after the input FASTQ file (`<fastq_name>_fastqc_report.html` etc.).
+      - `*_raw_report.html`, `*_raw_fastqc_data.txt`, `*_raw_summary.txt`: Falco report and raw data containing quality metrics of input FASTQs. For paired-end data, there is one set of files per read file (`*_raw_1_report.html` and `*_raw_2_report.html` etc.).
   - `falco_processed/`
     - `stats/`
-      - `*_report.html`, `*_fastqc_data.txt`, `*_summary.txt`: Falco report and raw data containing quality metrics of pipeline preprocessed FASTQs.
+      - `*_processed_report.html`, `*_processed_fastqc_data.txt`, `*_processed_summary.txt`: Falco report and raw data containing quality metrics of pipeline preprocessed FASTQs. For paired-end data that is not merged, there is one set of files per read file.
 
 </details>
 
@@ -179,8 +179,17 @@ For further reading and documentation see the [Falco GitHub repository](https://
 
 Falco results in the `falco_raw/` directory contain the results of running Falco on the 'raw' input files (with no processing by the pipeline).
 The `falco_processed/` directory is for reads run through either fastp or AdapterRemoval preprocessing, and therefore will only be present if preprocessing is executed.
+In the MultiQC report, the two are shown as separate samples, whose names end in `_raw` or `_processed` (followed by `_1` or `_2` for paired-end data).
 Falco is only run if `--sequencing_qc_tool falco` is supplied, in place of FastQC.
 These Falco results occur in both .html (the report) and .txt format (raw data), and should provide the same information as with FastQC.
+The pipeline runs Falco with `--orig-dups --orig-gc --groups`, so that duplication, GC content and the grouping of base positions are computed as in FastQC.
+The GC content of reads longer than 100 bp can still differ, because FastQC shortens these reads for this metric and Falco does not.
+
+FASTQ files without any reads, for example if no reads are left after preprocessing, do not get a Falco report.
+
+:::note
+MultiQC 1.35 does not recognise reports of Falco 2, and shows them in a section called 'FastQC'. The values in this section are those of Falco.
+:::
 
 #### AdapterRemoval
 
@@ -643,8 +652,7 @@ The `.sam` files will only be generated if you supply the `--metagenomics_malt_s
 
 - `metagenomics/metaphlan/`
   - `stats/`
-    - `*.biom`: taxonomic profile in BIOM format
-    - `*.bowtie2out.txt`: BowTie2 alignment information (can be re-used for skipping alignment when re-running MetaPhlAn with different parameters)
+    - `*.mapout.bz2`: Bowtie2 alignment information, compressed (can be re-used for skipping alignment when re-running MetaPhlAn with different parameters)
     - `*_profile.txt`: MetaPhlAn taxonomic profile including abundance estimates
 
 </details>
@@ -653,7 +661,7 @@ The main taxonomic profiling file from MetaPhlAn is the `*_profile.txt` file.
 This provides the abundance estimates from MetaPhlAn however does not include raw counts by default.
 With `--run_metagenomics_postprocessing`, the profiling-file is further processed by taxpasta to provide a standardised tabular output for the Metaphlan abundance estimates.
 
-Raw counts can be inferred from the Bowtie2 output `.bowtie2out.txt`, which presents a condensed representation of the mapping results of the sequencing reads to MetaPhlAn's marker gene sequences.
+Raw counts can be inferred from the Bowtie2 output `.mapout.bz2`, which presents a condensed representation of the mapping results of the sequencing reads to MetaPhlAn's marker gene sequences.
 The alignments are listed in tab-separated columns, including Read ID and Marker Gene ID, with each alignment represented on a separate line. No hits to the marker genes results in an empty file.
 
 #### Kraken2
@@ -798,11 +806,15 @@ To speed up deduplication of large references, each BAM file is by default split
 
 [Picard](http://broadinstitute.github.io/picard/) is a toolkit for general BAM file manipulation with many different functions. nf-core/eager most visibly uses the 'markduplicates' tool, for the removal of exact PCR duplicates that can occur during library amplification and results in false inflated coverages (and overly-confident genotyping calls).
 
-#### DeDup
+#### DeDup (dedup-rs)
 
 [DeDup](https://github.com/apeltzer/DeDup) is a merged-read deduplication tool capable of performing merged-read deduplication on paired-end sequencing data in BAM files.
 In contrast to MarkDuplicates, which only considers the 5' position of a read, DeDup considers both ends of merged reads.
 It can therefore only be used on merged reads: `--deduplication_tool dedup` requires `--preprocessing_excludeunmerged`, and cannot be used on runs that include single-end data.
+
+`--deduplication_tool dedup` runs [dedup-rs](https://github.com/apeltzer/dedup-rs), a Rust port of DeDup 0.13.0 that keeps the same reads and is several times faster.
+Compared to DeDup 0.12, which earlier versions of nf-core/eager used, merged reads mapped to opposite strands are no longer duplicates of each other, so slightly fewer reads are removed, most of all at high depth (e.g. mitochondrial DNA).
+Secondary and supplementary alignments are kept as they are and not counted as duplicates.
 
 ### Final BAM files
 

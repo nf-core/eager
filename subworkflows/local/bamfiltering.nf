@@ -2,7 +2,7 @@
 // Filter BAMs for mapping quality, length, unmapped etc.
 //
 
-include { FILTER_BAM_FRAGMENT_LENGTH                             } from '../../modules/local/filter_bam_fragment_length'
+include { FILTER_BAM_FRAGMENT_LENGTH                             } from '../../modules/local/filter_bam_fragment_length/main'
 include { SAMTOOLS_VIEW  as SAMTOOLS_VIEW_BAM_FILTERING          } from '../../modules/nf-core/samtools/view/main'
 include { SAMTOOLS_INDEX as SAMTOOLS_LENGTH_FILTER_INDEX         } from '../../modules/nf-core/samtools/index/main'
 include { SAMTOOLS_INDEX as SAMTOOLS_FILTER_INDEX                } from '../../modules/nf-core/samtools/index/main'

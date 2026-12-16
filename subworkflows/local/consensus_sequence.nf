@@ -4,7 +4,6 @@
 
 include { MULTIVCFANALYZER         } from '../../modules/nf-core/multivcfanalyzer'
 include { addNewMetaFromAttributes } from '../../subworkflows/local/utils_nfcore_eager_pipeline/main'
-include { TABIX_BGZIP as UG_BGZIP  } from '../../modules/nf-core/tabix/bgzip'
 include { GUNZIP as REF_MVA_GUNZIP } from '../../modules/nf-core/gunzip'
 
 workflow CONSENSUS_SEQUENCE {
