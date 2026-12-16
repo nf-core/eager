@@ -20,14 +20,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Merged AdapterRemoval reads saved with `--preprocessing_savepreprocessedreads` are no longer named `<sample>_<library>_L<lane>_null.merged.fastq.gz`.
 - [#1272](https://github.com/nf-core/eager/issues/1272) Host removal now also removes (or replaces with `N`) mapped reads whose FASTQ read names end in `/1` or `/2`. Previously these reads were kept in the host-removed FASTQ files without a warning. A process test with read names ending in `/1` and `/2` covers this.
 - [#1274](https://github.com/nf-core/eager/pull/1274) MALT with paired-end FASTQs and `--skip_preprocessing` now stops at launch with a clear error. Previously the run aborted at `MALT_RUN` with an unexpected error. A pipeline test now checks the FASTQ extraction of unmerged read pairs (#1265).
+- [#1275](https://github.com/nf-core/eager/pull/1275) `--consensus_multivcfanalyzer_reference_gff_exclude` now excludes the positions in the given GFF file from MultiVCFAnalyzer. Previously the annotated positions of `--consensus_multivcfanalyzer_reference_gff_annotations` were excluded instead, or the run stopped with an error if no annotations were given. In the reference sheet, this column now needs a `.gff` file; it only accepted `.bed` files, which MultiVCFAnalyzer cannot read.
 - [#918](https://github.com/nf-core/eager/issues/918) DamageProfiler and MALT now use the memory of their job. Previously DamageProfiler always had 1 GB and MALT 64 GB, whatever the job requested. They and Qualimap are also retried with more memory when they run out of it, and Qualimap no longer stops the run if a BAM file has no reads.
 
 ### `Changed`
 
+- [#1269](https://github.com/nf-core/eager/issues/1269) `--deduplication_tool dedup` now runs [dedup-rs](https://github.com/apeltzer/dedup-rs), a Rust port of DeDup 0.13.0, instead of DeDup 0.12.9. The parameter value, the checks (merged paired-end reads only) and the output files stay the same. **This changes results**: merged reads mapped to opposite strands are no longer duplicates of each other, so fewer reads are removed (most of all at high depth, e.g. mitochondrial DNA), and secondary and supplementary alignments are passed through and not counted as duplicates.
+- [#1285](https://github.com/nf-core/eager/issues/1285) `--sequencing_qc_tool falco` now runs Falco 2.0.4 instead of 1.2.5. It is run with `--orig-dups --orig-gc --groups`, so that duplication, GC content and the grouping of base positions are computed as in FastQC. Some pass/warn/fail grades can still differ from Falco 1.2.5.
+  - The file names now contain `_raw` or `_processed`, and those of paired-end data start with `<sample>_<library>_L<lane>` instead of the name of the input FASTQ file. Raw and preprocessed reads are therefore separate samples in the MultiQC report.
+  - FASTQ files without any reads no longer get a Falco report.
+  - MultiQC 1.35 shows the results of Falco 2 in a section called 'FastQC'.
+- MetaPhlAn 4.3 (nf-core module update) no longer writes a BIOM file next to the profile: the `*.biom` file is not published any more, and the Bowtie2 output is published as `*.mapout.bz2` instead of `*.bowtie2out.txt`. The `*_profile.txt` file and the taxpasta output are unchanged in format.
+- The BBDuk module (nf-core update) names its filtered reads `*.trimmed.fastq.gz`. The published BBDuk FASTQ files keep their names (`*_complexity.fastq.gz`), but the metagenomics outputs made from them with `--metagenomics_complexityfilter_tool bbduk` now carry `.trimmed` in their names (e.g. MALT `*_complexity.trimmed.rma6`, MEGAN and MaltExtract files).
+- The MALT logs are concatenated with the nf-core `find/concatenate` module (process `FIND_CONCATENATE_MALT`) instead of the deprecated `cat/cat` module. The file name is unchanged; the logs are now concatenated in the order of their file names.
 - [#1157](https://github.com/nf-core/eager/issues/1157) The default branch of the pipeline will be `main` instead of `master` from this release on: `manifest.defaultBranch`, the schema `$id`s and links to the repository now point to `main`.
 - [#918](https://github.com/nf-core/eager/issues/918) MALT, Kraken2 and KrakenUniq now request 16 CPUs and 128 GB of memory by default, and MetaPhlAn 32 GB. Set the memory to more than the size of your database in a custom config.
 
 ### `Dependencies`
+
+- [#1269](https://github.com/nf-core/eager/issues/1269) Updated nf-core modules and subworkflows:
+
+| Module / subworkflow                                                        | Before          | Now                                               |
+| --------------------------------------------------------------------------- | --------------- | ------------------------------------------------- |
+| `dedup` replaced by `deduprs`                                               | DeDup 0.12.9    | dedup-rs 1.0.0                                    |
+| `cat/cat` (deprecated upstream) replaced by `find/concatenate`              | pigz 2.8        | coreutils 9.4, findutils 4.6.0, pigz 2.8          |
+| `bbmap/bbduk`                                                               | BBMap 40.06     | BBMap 40.06 (new module interface, rebuilt image) |
+| `multiqc`                                                                   | MultiQC 1.35    | MultiQC 1.35 (module tests only)                  |
+| `metaphlan/metaphlan`                                                       | MetaPhlAn 4.1.1 | MetaPhlAn 4.3 (new module interface)              |
+| `falco`                                                                     | falco 1.2.5     | falco 2.0.4 (new file names)                      |
+| `multivcfanalyzer`                                                          | 0.89.0          | 0.89.0 (the exclusion GFF file is used)           |
+| `tabix/bgzip` (deprecated upstream, never called)                           | htslib 1.21     | removed                                           |
+| `utils_nextflow_pipeline`, `utils_nfcore_pipeline`, `utils_nfschema_plugin` | -               | latest; the `utils_nfcore_pipeline` patch is kept |
+| nf-schema plugin (needed by the new `utils_nfschema_plugin`)                | 2.7.3           | 3.1.0                                             |
+
+- The local modules now use Seqera (Wave) containers built with `nf-core modules containers create` instead of BioContainers images, with unchanged tool versions. They were moved to the nf-core module layout (`modules/local/<name>/main.nf` with `environment.yml` and `meta.yml`).
 
 ### `Deprecated`
 

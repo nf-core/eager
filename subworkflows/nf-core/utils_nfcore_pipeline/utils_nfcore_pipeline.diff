@@ -1,8 +1,9 @@
 Changes in component 'nf-core/utils_nfcore_pipeline'
+'subworkflows/nf-core/utils_nfcore_pipeline/meta.yml' is unchanged
 Changes in 'utils_nfcore_pipeline/main.nf':
 --- subworkflows/nf-core/utils_nfcore_pipeline/main.nf
 +++ subworkflows/nf-core/utils_nfcore_pipeline/main.nf
-@@ -353,3 +353,14 @@
+@@ -376,3 +376,14 @@
          log.info("-${colors.purple}[${workflow.manifest.name}]${colors.red} Pipeline completed with errors${colors.reset}-")
      }
  }
@@ -18,12 +19,9 @@ Changes in 'utils_nfcore_pipeline/main.nf':
 +    }
 +}
 
-'subworkflows/nf-core/utils_nfcore_pipeline/meta.yml' is unchanged
-'subworkflows/nf-core/utils_nfcore_pipeline/tests/nextflow.config' is unchanged
-'subworkflows/nf-core/utils_nfcore_pipeline/tests/main.function.nf.test.snap' is unchanged
-'subworkflows/nf-core/utils_nfcore_pipeline/tests/main.workflow.nf.test.snap' was created
 'subworkflows/nf-core/utils_nfcore_pipeline/tests/main.nf.test' is unchanged
 'subworkflows/nf-core/utils_nfcore_pipeline/tests/main.nf.test.snap' is unchanged
-'subworkflows/nf-core/utils_nfcore_pipeline/tests/main.workflow.nf.test' was created
+'subworkflows/nf-core/utils_nfcore_pipeline/tests/main.function.nf.test.snap' is unchanged
+'subworkflows/nf-core/utils_nfcore_pipeline/tests/nextflow.config' is unchanged
 'subworkflows/nf-core/utils_nfcore_pipeline/tests/main.function.nf.test' is unchanged
 ************************************************************
