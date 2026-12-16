@@ -797,6 +797,8 @@ Deduplication can be skipped with `--skip_deduplication`.
 
 To speed up deduplication of large references, each BAM file is by default split by contig (or groups of contigs) before deduplication, and the deduplicated parts are merged back together afterwards. This can be turned off with `--deduplication_skipregionsplit`.
 
+The MultiQC report shows the duplication rate and the number of removed reads for each library and reference. If the BAM files were split, these values are calculated from the read counts of all parts.
+
 #### picard MarkDuplicates
 
 [Picard](http://broadinstitute.github.io/picard/) is a toolkit for general BAM file manipulation with many different functions. nf-core/eager most visibly uses the 'markduplicates' tool, for the removal of exact PCR duplicates that can occur during library amplification and results in false inflated coverages (and overly-confident genotyping calls).
@@ -811,7 +813,7 @@ It can therefore only be used on merged reads: `--deduplication_tool dedup` requ
 Compared to DeDup 0.12, which earlier versions of nf-core/eager used, merged reads mapped to opposite strands are no longer duplicates of each other, so slightly fewer reads are removed, most of all at high depth (e.g. mitochondrial DNA).
 Secondary and supplementary alignments are kept as they are and not counted as duplicates.
 
-The MultiQC report shows the duplication rate, the cluster factor (mapped reads before deduplication divided by mapped reads after it) and the number of removed reads for each library and reference. If the BAM files were split by contig, these values are calculated from the read counts of all parts.
+For dedup-rs, the MultiQC report also shows the cluster factor: mapped reads before deduplication divided by mapped reads after it.
 
 ### Final BAM files
 

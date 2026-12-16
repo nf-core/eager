@@ -89,7 +89,8 @@ workflow DEDUPLICATE {
                 ch_markduplicates_input.fasta
             )
 
-            ch_dedupped_bam = PICARD_MARKDUPLICATES.out.bam
+            ch_dedupped_bam   = PICARD_MARKDUPLICATES.out.bam
+            ch_region_reports = PICARD_MARKDUPLICATES.out.metrics
 
     } else if ( params.deduplication_tool == "dedup" ) {
         ch_dedup_input = input_for_deduplication
@@ -101,24 +102,27 @@ workflow DEDUPLICATE {
         // dedup-rs, the successor of DeDup. BAM input needs no reference (only CRAM input does).
         DEDUPRS( ch_dedup_input, [[], [], []] )
 
-        ch_dedupped_bam = DEDUPRS.out.bam
-
-        // dedup-rs writes one report per genomic region, MultiQC needs one per library and reference
-        ch_dedup_report = DEDUPRS.out.json
-            .map {
-                meta, json ->
-                [ meta.findAll{ entry -> entry.key != 'genomic_region' }, json ]
-            }
-            .groupTuple()
-            .collectFile {
-                meta, jsons ->
-                def name = "${meta.sample_id}_${meta.library_id}_${meta.reference}"
-                [ "${name}.dedup.json", combineDeduprsReports( name, jsons ) ]
-            }
-            .map { report -> [ [ id: report.baseName ], report ] }
-
-        ch_multiqc_files = ch_multiqc_files.mix( ch_dedup_report )
+        ch_dedupped_bam   = DEDUPRS.out.bam
+        ch_region_reports = DEDUPRS.out.json
     }
+
+    // Both tools write one report per genomic region, MultiQC needs one per library and reference
+    ch_dedup_report = ch_region_reports
+        .map {
+            meta, report ->
+            [ meta.findAll{ entry -> entry.key != 'genomic_region' }, report ]
+        }
+        .groupTuple()
+        .collectFile {
+            meta, reports ->
+            def name = "${meta.sample_id}_${meta.library_id}_${meta.reference}"
+            params.deduplication_tool == 'dedup'
+                ? [ "${name}.dedup.json", combineDeduprsReports( name, reports ) ]
+                : [ "${name}.markdup.txt", combineMarkduplicatesMetrics( reports ) ]
+        }
+        .map { report -> [ [ id: report.baseName ], report ] }
+
+    ch_multiqc_files = ch_multiqc_files.mix( ch_dedup_report )
 
     if ( params.deduplication_skipregionsplit ) {
 
@@ -201,4 +205,34 @@ def combineDeduprsReports( sample_name, reports ) {
         metrics:  metrics + rates,
     ]
     return groovy.json.JsonOutput.prettyPrint( groovy.json.JsonOutput.toJson( report ) )
+}
+
+// Add up the read counts of the MarkDuplicates metrics of all genomic regions of a library, and calculate the rate from the sums.
+// The header with the command line is left out, because MultiQC would take the sample name from it.
+def combineMarkduplicatesMetrics( reports ) {
+    def tables = reports.collect { report ->
+        report.readLines()
+            .dropWhile { line -> !line.startsWith( '## METRICS CLASS' ) }
+            .drop( 1 )
+            .takeWhile { line -> line }
+            .collect { line -> line.split( '\t', -1 ).toList() }
+    }
+    def columns = tables[0][0]
+    def rows    = tables.collectMany { table -> table.drop( 1 ).collect { row -> [ columns, row ].transpose().collectEntries() } }
+    def total   = ( columns - [ 'LIBRARY', 'PERCENT_DUPLICATION', 'ESTIMATED_LIBRARY_SIZE' ] )
+        .collectEntries { column -> [ column, rows.sum( 0L ) { row -> row[column] as long } ] }
+    // Pairs are counted as one, but consist of two reads
+    def reads      = total.UNPAIRED_READS_EXAMINED + 2 * total.READ_PAIRS_EXAMINED
+    def duplicates = total.UNPAIRED_READ_DUPLICATES + 2 * total.READ_PAIR_DUPLICATES
+    def summary    = total + [
+        LIBRARY:                rows.collect { row -> row.LIBRARY }.unique().sort().join( '/' ),
+        PERCENT_DUPLICATION:    reads ? duplicates / reads : 0,
+        // An estimate for each region cannot be combined into one for the library
+        ESTIMATED_LIBRARY_SIZE: rows.size() == 1 ? rows[0].ESTIMATED_LIBRARY_SIZE : '',
+    ]
+    return [
+        '## METRICS CLASS\tpicard.sam.DuplicationMetrics',
+        columns.join( '\t' ),
+        columns.collect { column -> summary[column] }.join( '\t' ),
+    ].join( '\n' ) + '\n'
 }

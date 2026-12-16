@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Bedtools breadth of coverage (`BEDTOOLS_COVERAGE_BREADTH`) is now run alongside depth of coverage.
 - [#1200](https://github.com/nf-core/eager/pull/1200) Updated the usage and output documentation to the DSL2 version of the pipeline.
 - [#1234](https://github.com/nf-core/eager/issues/1234) Added BreWeRY as an alternative mapper for ancient DNA (`--mapping_tool brewery`), with its damage model estimated from the reads by default.
-- [#1268](https://github.com/nf-core/eager/issues/1268) The MultiQC report now shows the mitochondrial haplogroups from Haplogrep3, and the duplication rate, cluster factor and read counts from dedup-rs (`--deduplication_tool dedup`). The SAMtools `flagstat` results after deduplication are now in the report too.
+- [#1268](https://github.com/nf-core/eager/issues/1268) The MultiQC report now shows the mitochondrial haplogroups from Haplogrep3, and the duplication rate and read counts of each library from Picard MarkDuplicates or dedup-rs. The SAMtools `flagstat` results after deduplication are now in the report too.
 
 ### `Fixed`
 
