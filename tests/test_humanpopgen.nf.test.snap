@@ -134,12 +134,12 @@
                 "JK2067_hs37d5_chr21-MT.bam.bai",
                 "JK2067_downsampled_hs37d5_chr21-MT.flagstat",
                 "JK2067_hs37d5_chr21-MT.flagstat",
-                "JK2067_downsampled_hs37d5_chr21-MT.bam",
-                "JK2067_downsampled_hs37d5_chr21-MT.bam.bai",
-                "JK2067_hs37d5_chr21-MT.bam",
-                "JK2067_hs37d5_chr21-MT.bam.bai",
-                "JK2067_downsampled_hs37d5_chr21-MT.flagstat",
-                "JK2067_hs37d5_chr21-MT.flagstat",
+                "JK2067_downsampled_trimmed_hs37d5_chr21-MT.bam",
+                "JK2067_downsampled_trimmed_hs37d5_chr21-MT.bam.bai",
+                "JK2067_trimmed_hs37d5_chr21-MT.bam",
+                "JK2067_trimmed_hs37d5_chr21-MT.bam.bai",
+                "JK2067_downsampled_trimmed_hs37d5_chr21-MT.flagstat",
+                "JK2067_trimmed_hs37d5_chr21-MT.flagstat",
                 "pileupcaller_genotypes_hs37d5_chr21-MT.geno",
                 "pileupcaller_genotypes_hs37d5_chr21-MT.ind",
                 "pileupcaller_genotypes_hs37d5_chr21-MT.snp",
@@ -627,18 +627,18 @@
             [
                 "JK2067_downsampled_hs37d5_chr21-MT.flagstat:md5,55f47dd89a4d4b149fd806a93b99b9d6",
                 "JK2067_hs37d5_chr21-MT.flagstat:md5,c57530365095bc0a7ebefc7319924f12",
-                "JK2067_downsampled_hs37d5_chr21-MT.flagstat:md5,55f47dd89a4d4b149fd806a93b99b9d6",
-                "JK2067_hs37d5_chr21-MT.flagstat:md5,c57530365095bc0a7ebefc7319924f12"
+                "JK2067_downsampled_trimmed_hs37d5_chr21-MT.flagstat:md5,55f47dd89a4d4b149fd806a93b99b9d6",
+                "JK2067_trimmed_hs37d5_chr21-MT.flagstat:md5,c57530365095bc0a7ebefc7319924f12"
             ],
             [
                 "JK2067_downsampled_hs37d5_chr21-MT.bam",
                 "JK2067_downsampled_hs37d5_chr21-MT.bam.bai",
                 "JK2067_hs37d5_chr21-MT.bam",
                 "JK2067_hs37d5_chr21-MT.bam.bai",
-                "JK2067_downsampled_hs37d5_chr21-MT.bam",
-                "JK2067_downsampled_hs37d5_chr21-MT.bam.bai",
-                "JK2067_hs37d5_chr21-MT.bam",
-                "JK2067_hs37d5_chr21-MT.bam.bai"
+                "JK2067_downsampled_trimmed_hs37d5_chr21-MT.bam",
+                "JK2067_downsampled_trimmed_hs37d5_chr21-MT.bam.bai",
+                "JK2067_trimmed_hs37d5_chr21-MT.bam",
+                "JK2067_trimmed_hs37d5_chr21-MT.bam.bai"
             ]
         ],
         "timestamp": "2025-08-15T10:45:18.440048",
