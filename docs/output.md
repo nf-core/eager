@@ -491,6 +491,7 @@ Bedtools allows one to intersect, merge, count, complement, and shuffle genomic 
 The `bedtools coverage` tool computes both the depth and breadth of coverage of features.
 Depth of coverage is the number of reads that overlap each reference position, while breadth of coverage is the fraction of reference positions that are covered at a given coverage.
 Bedtools coverage is only run if `--run_mapstats_bedtools` is supplied together with a feature file (BED or GFF) with `--mapstats_bedtools_featurefile`, or with the `bedtools_feature_file` column of the reference sheet. The statistics are computed for each feature in this file, on the deduplicated BAM file of each sample (all libraries merged).
+The pipeline stops at launch if no feature file is supplied. If only some references of a reference sheet have one, bedtools is run for those references, and a warning lists the others.
 
 The output from this module can be useful for things such as checking for the presence/absence of virulence factors in ancient pathogen genomes, or getting coverage statistics on SNP capture positions.
 

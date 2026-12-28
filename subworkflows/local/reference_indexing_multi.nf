@@ -70,6 +70,22 @@ workflow REFERENCE_INDEXING_MULTI {
         mva: [meta, consensus_multivcfanalyzer_reference_gff_annotations, consensus_multivcfanalyzer_reference_gff_exclude, consensus_multivcfanalyzer_reference_snpeff_results]
     }
 
+    // Bedtools coverage is only run for references with a feature file: stop if there is none at all, warn if only some references have one
+    if ( params.run_mapstats_bedtools ) {
+        ch_input_from_referencesheet.bedtools_feature
+            .toList()
+            .map { references ->
+                def without_feature = references.findAll { _meta, bedtools_feature -> bedtools_feature == "" }.collect { meta, _bedtools_feature -> meta.id }
+                if ( without_feature.size() == references.size() ) {
+                    exit 1, "[nf-core/eager] ERROR: Calculating feature coverage with bedtools (--run_mapstats_bedtools) requires a BED or GFF file in the 'bedtools_feature_file' column of the reference sheet (--fasta_sheet) for at least one reference."
+                }
+                if ( without_feature ) {
+                    log.warn("[nf-core/eager] WARNING: Feature coverage with bedtools (--run_mapstats_bedtools) will not be calculated for references without a 'bedtools_feature_file' in the reference sheet: ${without_feature.join(', ')}.")
+                }
+                references
+            }
+    }
+
     // Detect if fasta is gzipped or not
     ch_fasta_for_gunzip = ch_input_from_referencesheet.generated.branch { meta, fasta, fai, dict, mapper_index ->
         forgunzip: fasta.extension == "gz"
