@@ -1505,7 +1505,7 @@
                     "type": "boolean",
                     "description": "Specify to turn on calculation of number of reads, depth and breadth coverage of features in reference with bedtools.",
                     "fa_icon": "fas fa-power-off",
-                    "help_text": "Specify to turn on the bedtools module, producing statistics for breadth (or percent coverage), and depth (or X fold) coverages.\n\n> Modifies bedtools coverage parameter: `-mean`"
+                    "help_text": "Specify to turn on the bedtools module, producing statistics for breadth (or percent coverage), and depth (or X fold) coverages. Requires a feature file, supplied with `--mapstats_bedtools_featurefile` or in the `bedtools_feature_file` column of the reference sheet (`--fasta_sheet`).\n\n> Modifies bedtools coverage parameter: `-mean`"
                 },
                 "mapstats_bedtools_featurefile": {
                     "type": "string",
