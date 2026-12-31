@@ -378,7 +378,7 @@ def toolCitationText() {
 
     def text_damage_calculation = [
         "Ancient DNA damage patterns were calculated with",
-        params.damagecalculation_tool == "mapdamage" ? "mapDamage2 (Jónsson et al. 2013)." : "DamageProfiler (Neukamm et al. 2021).",
+        params.damagecalculation_tool == "mapdamage" ? "mapDamage2 (Jónsson et al. 2013)." : "damageprofiler-rs, a Rust rewrite of DamageProfiler (Neukamm et al. 2021).",
     ].join(' ').trim()
 
     def text_damage_manipulation = [

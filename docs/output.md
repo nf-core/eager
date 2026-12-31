@@ -926,7 +926,7 @@ Damage estimation is run on the deduplicated BAM file of each library, with the 
 
 </details>
 
-[DamageProfiler](https://github.com/Integrative-Transcriptomics/DamageProfiler) is a tool which calculates a variety of standard 'aDNA' metrics from a BAM file. The primary plots here are the misincorporation and length distribution plots. Ancient DNA undergoes depurination and hydrolysis, causing fragmentation of molecules into gradually shorter fragments, and cytosine to thymine deamination damage, that occur on the subsequent single-stranded overhangs at the ends of molecules.
+[damageprofiler-rs](https://github.com/apeltzer/damageprofiler-rs), a Rust rewrite of [DamageProfiler](https://github.com/Integrative-Transcriptomics/DamageProfiler) that writes the same text and JSON files as DamageProfiler 1.1, calculates a variety of standard 'aDNA' metrics from a BAM file. The primary plots here are the misincorporation and length distribution plots. Ancient DNA undergoes depurination and hydrolysis, causing fragmentation of molecules into gradually shorter fragments, and cytosine to thymine deamination damage, that occur on the subsequent single-stranded overhangs at the ends of molecules.
 
 #### mapDamage2
 

@@ -791,7 +791,7 @@ nextflow run ../main.nf -profile docker,test_multiref --outdir results_endorspy_
 
 ```bash
 ## DamageProfiler with default parameters
-## Expect:damageprofiler directory with txt, pdf, svg for each library (19 files total per library).
+## Expect:damageprofiler directory with txt, pdf, svg for each library (18 files total per library).
 nextflow run main.nf -profile test,conda --outdir ./results -resume
 ```
 

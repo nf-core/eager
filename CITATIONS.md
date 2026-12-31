@@ -124,7 +124,7 @@
 
   > QualiMap Okonechnikov, K., Conesa, A., & García-Alcalde, F. (2016). Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data. Bioinformatics , 32(2), 292–294. doi: [10.1093/bioinformatics/btv566](https://doi.org/10.1093/bioinformatics/btv566).
 
-- [DamageProfiler](https://doi.org/10.1093/bioinformatics/btab190)
+- [damageprofiler-rs](https://github.com/apeltzer/damageprofiler-rs), a Rust rewrite of [DamageProfiler](https://doi.org/10.1093/bioinformatics/btab190)
 
   > DamageProfiler Neukamm, J., Peltzer, A., & Nieselt, K. (2021). DamageProfiler: Fast damage pattern calculation for ancient DNA. Bioinformatics, 37(20), 3652–3653. doi: [10.1093/bioinformatics/btab190](https://doi.org/10.1093/bioinformatics/btab190).
 

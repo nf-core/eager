@@ -11,7 +11,6 @@
                 "DamagePlot.pdf",
                 "DamagePlot_five_prime.svg",
                 "DamagePlot_three_prime.svg",
-                "DamageProfiler.log",
                 "Length_plot.pdf",
                 "Length_plot_combined_data.svg",
                 "Length_plot_forward_reverse_separated.svg",
@@ -214,8 +213,8 @@
                 "BWA_INDEX": {
                     "bwa": "0.7.19-r1273"
                 },
-                "DAMAGEPROFILER": {
-                    "damageprofiler": 1.1
+                "DAMAGEPROFILERRS_LEGACY": {
+                    "damageprofiler-rs": "1.0.0"
                 },
                 "ENDORSPY": {
                     "endorspy": 1.3
