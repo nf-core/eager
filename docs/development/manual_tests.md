@@ -795,6 +795,14 @@ nextflow run ../main.nf -profile docker,test_multiref --outdir results_endorspy_
 nextflow run main.nf -profile test,conda --outdir ./results -resume
 ```
 
+#### With damageprofiler-rs
+
+```bash
+## damageprofiler-rs with default parameters
+## Expect: damageprofiler-rs directory with report.html, damageprofiler-rs.json, 7 tsv files and 4 svg plots for each library.
+nextflow run main.nf -profile test,docker --outdir ./results --damagecalculation_tool damageprofiler-rs
+```
+
 #### With mapDamage2
 
 ```bash

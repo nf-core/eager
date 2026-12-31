@@ -1,0 +1,41 @@
+nextflow_pipeline {
+
+    name "Test pipeline: NFCORE_EAGER"
+    script "main.nf"
+    tag "pipeline"
+    tag "nfcore_eager"
+    tag "test_damageprofilerrs"
+    profile "test_minimal" // One library of each damage treatment (none, half, full)
+
+    test("Damage calculation with damageprofiler-rs") {
+
+        when {
+            params {
+                outdir                 = "$outputDir"
+                skip_damagecalculation = false
+                damagecalculation_tool = 'damageprofiler-rs'
+            }
+        }
+
+        then {
+            def damage_dir     = "$outputDir/authentication/damageprofiler-rs"
+            def stable_content = getAllFilesFromDir(damage_dir, includeDir: false, ignore: null, ignoreFile: null, include: ['**/*.tsv'] )
+            def stable_name    = getAllFilesFromDir(damage_dir, includeDir: false, ignore: null, ignoreFile: null, include: ['**/*.{json,html,svg}'] )
+
+            // Library type and damage treatment come from the samplesheet
+            def settings = path("$damage_dir/stats").list().sort().collectEntries { dir ->
+                [ dir.fileName.toString(), path("$dir/damageprofiler-rs.json").json.settings.subMap(['library', 'treatment', 'window']) ]
+            }
+
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(
+                    settings,
+                    stable_content,
+                    stable_name*.name,
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_eager_software_mqc_versions.yml"),
+                ).match() },
+            )
+        }
+    }
+}

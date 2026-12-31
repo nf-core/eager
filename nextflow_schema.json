@@ -1449,7 +1449,7 @@
             "description": "Options for calculating and filtering for characteristic ancient DNA damage patterns.",
             "default": "",
             "fa_icon": "fas fa-chart-line",
-            "help_text": "More documentation can be found at the follow links for:\n\n[DamageProfiler](https://github.com/Integrative-Transcriptomics/DamageProfiler)\n\nIf using TSV input, DamageProfiler is performed per library, i.e. after lane merging. BAM Trimming is only performed on non-UDG and half-UDG treated data.",
+            "help_text": "More documentation can be found at the follow links for:\n\n[DamageProfiler](https://github.com/Integrative-Transcriptomics/DamageProfiler)\n\n[damageprofiler-rs](https://github.com/apeltzer/damageprofiler-rs)\n\nIf using TSV input, damage calculation is performed per library, i.e. after lane merging. BAM Trimming is only performed on non-UDG and half-UDG treated data.",
             "properties": {
                 "skip_damagecalculation": {
                     "type": "boolean",
@@ -1460,30 +1460,30 @@
                 "damagecalculation_tool": {
                     "type": "string",
                     "default": "damageprofiler",
-                    "enum": ["damageprofiler", "mapdamage"],
+                    "enum": ["damageprofiler", "damageprofiler-rs", "mapdamage"],
                     "fa_icon": "fas fa-hammer",
                     "description": "Specify the tool to use for damage calculation.",
-                    "help_text": "Specify the tool to be used for damage calculation. DamageProfiler is generally faster than mapDamage2, but the latter has an option to limit the number of reads used. This can significantly speed up the processing of very large files, where the damage estimates are already accurate after processing only a fraction of the input."
+                    "help_text": "Specify the tool to be used for damage calculation.\n\n- `damageprofiler` writes the files of DamageProfiler 1.1, calculated by its Rust rewrite damageprofiler-rs.\n- `damageprofiler-rs` runs the `profile` command of the same program, which takes the strandedness and the damage treatment of each library into account, counts the two reads of an unmerged pair as one molecule, and writes tables and an HTML report. Its results are not shown in the MultiQC report yet.\n- `mapdamage` runs mapDamage2.\n\nBoth `damageprofiler` options are generally faster than mapDamage2, but the latter has an option to limit the number of reads used. This can significantly speed up the processing of very large files, where the damage estimates are already accurate after processing only a fraction of the input."
                 },
                 "damagecalculation_yaxis": {
                     "type": "number",
                     "default": 0.3,
                     "description": "Specify the maximum misincorporation frequency that should be displayed on damage plot.",
-                    "help_text": "Specify the maximum misincorporation frequency that should be displayed in the damage plot.\n\n> Modifies DamageProfiler parameter: `-yaxis_dp_max` or mapDamage2 parameter: `--ymax`",
+                    "help_text": "Specify the maximum misincorporation frequency that should be displayed in the damage plot.\n\n> Modifies DamageProfiler parameter: `-yaxis_dp_max`, damageprofiler-rs parameter: `--ymax` or mapDamage2 parameter: `--ymax`",
                     "fa_icon": "fas fa-ruler-combined"
                 },
                 "damagecalculation_xaxis": {
                     "type": "integer",
                     "default": 25,
                     "description": "Specify number of bases of each read to be considered for plotting damage estimation.",
-                    "help_text": "Specify the number of bases to be considered for plotting nucleotide misincorporations.\n\n> Modifies DamageProfiler parameter: `-t` or mapDamage2 parameter: `-m`",
+                    "help_text": "Specify the number of bases to be considered for plotting nucleotide misincorporations.\n\n> Modifies DamageProfiler parameter: `-t`, damageprofiler-rs parameters: `--plot-positions` and, above 25, `--window`, or mapDamage2 parameter: `-m`",
                     "fa_icon": "far fa-chart-bar"
                 },
                 "damagecalculation_damageprofiler_length": {
                     "type": "integer",
                     "default": 100,
                     "description": "Specify the length filter for DamageProfiler.",
-                    "help_text": "Specify the number of bases which are considered for frequency computations.\n\n> Modifies DamageProfiler parameter: `-l`",
+                    "help_text": "Specify the number of bases which are considered for frequency computations. Only used with `--damagecalculation_tool damageprofiler`.\n\n> Modifies DamageProfiler parameter: `-l`",
                     "fa_icon": "fas fa-ruler-horizontal"
                 },
                 "damagecalculation_mapdamage_downsample": {

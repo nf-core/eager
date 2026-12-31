@@ -130,6 +130,11 @@
                         "git_sha": "96bb7c9fe740b116a997cfa9c5a73c774fcdbc1b",
                         "installed_by": ["modules"]
                     },
+                    "damageprofilerrs/profile": {
+                        "branch": "master",
+                        "git_sha": "2a8f0c1d8aed34e313611e788bc40665b5c8c08f",
+                        "installed_by": ["modules"]
+                    },
                     "deduprs": {
                         "branch": "master",
                         "git_sha": "3a17fb4d7a0520e7a16782a8af3394d09ddefeb8",

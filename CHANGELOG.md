@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1200](https://github.com/nf-core/eager/pull/1200) Updated the usage and output documentation to the DSL2 version of the pipeline.
 - [#1234](https://github.com/nf-core/eager/issues/1234) Added BreWeRY as an alternative mapper for ancient DNA (`--mapping_tool brewery`), with its damage model estimated from the reads by default.
 - [#1054](https://github.com/nf-core/eager/issues/1054) Added a warning when genotyping with pileupCaller would include unmerged reads of single-stranded, paired-end libraries, as their damage is not removed by `--singleStrandMode`.
+- [#1291](https://github.com/nf-core/eager/pull/1291) Added `--damagecalculation_tool damageprofiler-rs`, which runs the `profile` command of [damageprofiler-rs](https://github.com/apeltzer/damageprofiler-rs). It takes the strandedness and the damage treatment of each library into account and writes tables, plots and an HTML report. The results are not shown in the MultiQC report yet.
 
 ### `Fixed`
 
