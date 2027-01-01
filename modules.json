@@ -125,9 +125,9 @@
                         "git_sha": "f5408179d4b14af7c2429fa5cf8ef1075b3a4071",
                         "installed_by": ["modules"]
                     },
-                    "damageprofilerrs/legacy": {
+                    "damageprofiler": {
                         "branch": "master",
-                        "git_sha": "96bb7c9fe740b116a997cfa9c5a73c774fcdbc1b",
+                        "git_sha": "5098e2cbd2d64197239b65388ca218ec016eb11e",
                         "installed_by": ["modules"]
                     },
                     "damageprofilerrs/profile": {

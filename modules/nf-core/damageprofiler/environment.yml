@@ -4,4 +4,4 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconda::damageprofiler-rs=1.0.0
+  - bioconda::damageprofiler=1.1

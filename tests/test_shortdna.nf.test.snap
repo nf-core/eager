@@ -11,6 +11,7 @@
                 "DamagePlot.pdf",
                 "DamagePlot_five_prime.svg",
                 "DamagePlot_three_prime.svg",
+                "DamageProfiler.log",
                 "Length_plot.pdf",
                 "Length_plot_combined_data.svg",
                 "Length_plot_forward_reverse_separated.svg",
@@ -29,6 +30,7 @@
                 "DamagePlot.pdf",
                 "DamagePlot_five_prime.svg",
                 "DamagePlot_three_prime.svg",
+                "DamageProfiler.log",
                 "Length_plot.pdf",
                 "Length_plot_combined_data.svg",
                 "Length_plot_forward_reverse_separated.svg",
@@ -47,6 +49,7 @@
                 "DamagePlot.pdf",
                 "DamagePlot_five_prime.svg",
                 "DamagePlot_three_prime.svg",
+                "DamageProfiler.log",
                 "Length_plot.pdf",
                 "Length_plot_combined_data.svg",
                 "Length_plot_forward_reverse_separated.svg",
@@ -925,6 +928,7 @@
                 "DamagePlot.pdf",
                 "DamagePlot_five_prime.svg",
                 "DamagePlot_three_prime.svg",
+                "DamageProfiler.log",
                 "Length_plot.pdf",
                 "Length_plot_combined_data.svg",
                 "Length_plot_forward_reverse_separated.svg",
@@ -942,6 +946,7 @@
                 "DamagePlot.pdf",
                 "DamagePlot_five_prime.svg",
                 "DamagePlot_three_prime.svg",
+                "DamageProfiler.log",
                 "Length_plot.pdf",
                 "Length_plot_combined_data.svg",
                 "Length_plot_forward_reverse_separated.svg",
@@ -959,6 +964,7 @@
                 "DamagePlot.pdf",
                 "DamagePlot_five_prime.svg",
                 "DamagePlot_three_prime.svg",
+                "DamageProfiler.log",
                 "Length_plot.pdf",
                 "Length_plot_combined_data.svg",
                 "Length_plot_forward_reverse_separated.svg",
@@ -1062,8 +1068,8 @@
                 "BUILD_INTERVALS": {
                     "gawk": "5.1.0"
                 },
-                "DAMAGEPROFILERRS_LEGACY": {
-                    "damageprofiler-rs": "1.0.0"
+                "DAMAGEPROFILER": {
+                    "damageprofiler": 1.1
                 },
                 "ENDORSPY": {
                     "endorspy": 1.3

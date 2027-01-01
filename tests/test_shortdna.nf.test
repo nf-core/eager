@@ -49,6 +49,7 @@ nextflow_pipeline {
                 '**/mapped_reads_nucleotide_content.txt',
                 '**/genome_gc_content_per_window.png',
                 '**/*.{svg,pdf,html,png,json}',
+                '**/DamageProfiler.log',
                 '**/{3,5}p_freq_misincorporations.txt',
                 '**/DNA_comp_genome.txt',
                 '**/DNA_composition_sample.txt',

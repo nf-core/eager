@@ -4,7 +4,7 @@
 
 include { addNewMetaFromAttributes           } from '../../subworkflows/local/utils_nfcore_eager_pipeline/main'
 
-include { DAMAGEPROFILERRS_LEGACY            } from '../../modules/nf-core/damageprofilerrs/legacy/main'
+include { DAMAGEPROFILER                     } from '../../modules/nf-core/damageprofiler/main'
 include { DAMAGEPROFILERRS_PROFILE           } from '../../modules/nf-core/damageprofilerrs/profile/main'
 include { MAPDAMAGE2 as CALCULATE_MAPDAMAGE2 } from '../../modules/nf-core/mapdamage2/main'
 
@@ -43,13 +43,13 @@ workflow CALCULATE_DAMAGE {
             }
     // Calculate damage
     if ( params.damagecalculation_tool == 'damageprofiler' ) {
-        DAMAGEPROFILERRS_LEGACY(
+        DAMAGEPROFILER(
                 ch_damagetool_input.bam,
                 ch_damagetool_input.fasta,
                 ch_damagetool_input.fasta_fai,
                 []
             )
-            ch_multiqc_files  = ch_multiqc_files.mix( DAMAGEPROFILERRS_LEGACY.out.results )
+            ch_multiqc_files  = ch_multiqc_files.mix( DAMAGEPROFILER.out.results )
     } else if ( params.damagecalculation_tool == 'damageprofiler-rs' ) {
         DAMAGEPROFILERRS_PROFILE(
                 ch_damagetool_input.bam_bai,
