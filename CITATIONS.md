@@ -128,6 +128,10 @@
 
   > DamageProfiler Neukamm, J., Peltzer, A., & Nieselt, K. (2021). DamageProfiler: Fast damage pattern calculation for ancient DNA. Bioinformatics, 37(20), 3652–3653. doi: [10.1093/bioinformatics/btab190](https://doi.org/10.1093/bioinformatics/btab190).
 
+- [damageprofiler-rs](https://github.com/apeltzer/damageprofiler-rs)
+
+  > Peltzer, A. (2026). damageprofiler-rs. GitHub Repository: [https://github.com/apeltzer/damageprofiler-rs](https://github.com/apeltzer/damageprofiler-rs)
+
 - [GATK 3.5](https://console.cloud.google.com/storage/browser/gatk)
 
   > DePristo M, Banks E, Poplin R, Garimella K, Maguire J, Hartl C, Philippakis A, del Angel G, Rivas MA, Hanna M, McKenna A, Fennell T, Kernytsky A, Sivachenko A, Cibulskis K, Gabriel S, Altshuler D, Daly M. (2011). A framework for variation discovery and genotyping using next-generation DNA sequencing data. Nature Genetics, 43(5), 491–498. doi: [10.1038/ng.806](https://doi.org/10.1038/ng.806).

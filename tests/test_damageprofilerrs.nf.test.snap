@@ -1,0 +1,138 @@
+{
+    "Damage calculation with damageprofiler-rs": {
+        "content": [
+            {
+                "JK2782_JK2782_TGGCCGATCAACGA_BAM_Mammoth_MT_Krause": {
+                    "library": "ds",
+                    "treatment": "half",
+                    "window": 25
+                },
+                "JK2782_JK2782_TGGCCGATCAACGA_Mammoth_MT_Krause": {
+                    "library": "ds",
+                    "treatment": "none",
+                    "window": 25
+                },
+                "JK2802_JK2802_AGAATAACCTACCA_Mammoth_MT_Krause": {
+                    "library": "ds",
+                    "treatment": "full",
+                    "window": 25
+                }
+            },
+            [
+                "composition.tsv:md5,9ac22a98d2ce05018314d5aeea338741",
+                "counts.tsv:md5,37636137ba7009d7708e87d6defeb06c",
+                "edit_distance.tsv:md5,68d39fd9b060125498d4fb690fd5431f",
+                "frequencies.tsv:md5,328def7c36e277f38a455cba5e051377",
+                "identity.tsv:md5,f0febb2af342571c1079f690adef9eaa",
+                "lengths.tsv:md5,07daedee4e200958b08505ddd3368946",
+                "strata.tsv:md5,c1bbd7df8958ebbd33eafecbf2fbc8a5",
+                "composition.tsv:md5,43b2cc5300ca6a6a367fe69714ac5e75",
+                "counts.tsv:md5,709b8ab403d32124d137ac27bb089537",
+                "edit_distance.tsv:md5,1cb244e9f4efb851d4757fabe2c14436",
+                "frequencies.tsv:md5,9ebe2598de0d44fcc8c36593cdbd064f",
+                "identity.tsv:md5,763d197e920b92ac79e7fcb273de2feb",
+                "lengths.tsv:md5,c95146faf7fd8bfbfc663adc10f2174d",
+                "strata.tsv:md5,da45cba9a1f339a2e9c4f6b9e361dd21",
+                "composition.tsv:md5,f7d03b800a251a6bca19020616f83017",
+                "counts.tsv:md5,9aaf650484ce32f3f15fa93fd2a80c14",
+                "edit_distance.tsv:md5,4f4127525f39b54bc49c328ac4647c7e",
+                "frequencies.tsv:md5,3d5721f5128622e6f4d51cdc4fed1f65",
+                "identity.tsv:md5,4189e663ae9b40ff3d943acbe313de7c",
+                "lengths.tsv:md5,ddce4484ff9279abcf3adc88cdd86bd0",
+                "strata.tsv:md5,a36eb7878d7a21585e80463f18dfd56c"
+            ],
+            [
+                "damageprofiler-rs.json",
+                "damage.svg",
+                "edit_distance.svg",
+                "identity.svg",
+                "lengths.svg",
+                "report.html",
+                "damageprofiler-rs.json",
+                "damage.svg",
+                "edit_distance.svg",
+                "identity.svg",
+                "lengths.svg",
+                "report.html",
+                "damageprofiler-rs.json",
+                "damage.svg",
+                "edit_distance.svg",
+                "identity.svg",
+                "lengths.svg",
+                "report.html"
+            ],
+            {
+                "BWA_ALN": {
+                    "bwa": "0.7.19-r1273"
+                },
+                "BWA_INDEX": {
+                    "bwa": "0.7.19-r1273"
+                },
+                "BWA_SAMPE": {
+                    "bwa": "0.7.19-r1273",
+                    "samtools": "1.22.1"
+                },
+                "BWA_SAMSE": {
+                    "bwa": "0.7.19-r1273",
+                    "samtools": "1.22.1"
+                },
+                "DAMAGEPROFILERRS_PROFILE": {
+                    "damageprofiler-rs": "1.0.0"
+                },
+                "ENDORSPY": {
+                    "endorspy": 1.3
+                },
+                "FASTQC": {
+                    "fastqc": "0.13.0"
+                },
+                "PICARD_CREATESEQUENCEDICTIONARY": {
+                    "picard": "3.5.0"
+                },
+                "SAMTOOLS_FAIDX": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT_MERGED_LIBRARIES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX_MERGED_LIBRARIES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_MERGE_LIBRARIES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT_MERGED_LANES": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT_MERGED_LANES_BAMINPUT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT_MERGED_LIBRARIES": {
+                    "samtools": 1.25
+                },
+                "Workflow": {
+                    "nf-core/eager": "v3.0.0dev"
+                }
+            }
+        ],
+        "timestamp": "2026-12-31T18:30:37.606346",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    }
+}

@@ -33,7 +33,7 @@
 - Read mapping to reference using (`bwa aln`, `bwa mem`, `CircularMapper`, `bowtie2`, `mapAD`, or `BreWeRY`)
 - Post-mapping processing, statistics and conversion to bam (`samtools`)
 - Endogenous DNA and clonality calculation (`endorS.py`)
-- Ancient DNA C-to-T damage pattern visualisation (`DamageProfiler` or `mapDamage2`)
+- Ancient DNA C-to-T damage pattern visualisation (`DamageProfiler`, `damageprofiler-rs` or `mapDamage2`)
 - PCR duplicate removal (`dedup-rs`, the successor of `DeDup`, or `MarkDuplicates`)
 - Post-mapping statistics and BAM quality control (`Qualimap`)
 - Library Complexity Estimation (`preseq`)

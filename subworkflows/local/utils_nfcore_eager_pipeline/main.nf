@@ -378,7 +378,7 @@ def toolCitationText() {
 
     def text_damage_calculation = [
         "Ancient DNA damage patterns were calculated with",
-        params.damagecalculation_tool == "mapdamage" ? "mapDamage2 (Jónsson et al. 2013)." : "DamageProfiler (Neukamm et al. 2021).",
+        params.damagecalculation_tool == "mapdamage" ? "mapDamage2 (Jónsson et al. 2013)." : params.damagecalculation_tool == "damageprofiler-rs" ? "damageprofiler-rs (Peltzer 2026)." : "DamageProfiler (Neukamm et al. 2021).",
     ].join(' ').trim()
 
     def text_damage_manipulation = [
@@ -482,7 +482,8 @@ def toolBibliographyText() {
     ].join(' ').trim()
 
     def text_damage = [
-        !params.skip_damagecalculation && params.damagecalculation_tool != "mapdamage" ? "<li>Neukamm, J., Peltzer, A., & Nieselt, K. (2021). DamageProfiler: fast damage pattern calculation for ancient DNA. Bioinformatics, 37(20), 3652–3653. doi: <a href='https://doi.org/10.1093/bioinformatics/btab190'>10.1093/bioinformatics/btab190</a></li>" : "",
+        !params.skip_damagecalculation && params.damagecalculation_tool == "damageprofiler-rs" ? "<li>Peltzer, A. (2026). damageprofiler-rs. URL: <a href='https://github.com/apeltzer/damageprofiler-rs'>https://github.com/apeltzer/damageprofiler-rs</a></li>" : "",
+        !params.skip_damagecalculation && params.damagecalculation_tool == "damageprofiler" ? "<li>Neukamm, J., Peltzer, A., & Nieselt, K. (2021). DamageProfiler: fast damage pattern calculation for ancient DNA. Bioinformatics, 37(20), 3652–3653. doi: <a href='https://doi.org/10.1093/bioinformatics/btab190'>10.1093/bioinformatics/btab190</a></li>" : "",
         (!params.skip_damagecalculation && params.damagecalculation_tool == "mapdamage") || params.run_damagemanipulation_rescale ? "<li>Jónsson, H., Ginolhac, A., Schubert, M., Johnson, P. L. F., & Orlando, L. (2013). mapDamage2.0: fast approximate Bayesian estimates of ancient DNA damage parameters. Bioinformatics, 29(13), 1682–1684. doi: <a href='https://doi.org/10.1093/bioinformatics/btt193'>10.1093/bioinformatics/btt193</a></li>" : "",
         params.run_damagemanipulation_pmdfilter ? "<li>Skoglund, P., Northoff, B. H., Shunkov, M. V., Derevianko, A. P., Pääbo, S., Krause, J., & Jakobsson, M. (2014). Separating endogenous ancient DNA from modern day contamination in a Siberian Neandertal. Proceedings of the National Academy of Sciences, 111(6), 2229–2234. doi: <a href='https://doi.org/10.1073/pnas.1318934111'>10.1073/pnas.1318934111</a></li>" : "",
         params.run_damagemanipulation_bamutils ? "<li>Jun, G., Wing, M. K., Abecasis, G. R., & Kang, H. M. (2015). An efficient and scalable analysis framework for variant extraction and refinement from population-scale DNA sequence data. Genome Research, 25(6), 918–925. doi: <a href='https://doi.org/10.1101/gr.176552.114'>10.1101/gr.176552.114</a></li>" : "",

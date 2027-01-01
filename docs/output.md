@@ -911,7 +911,7 @@ The number of bases trimmed can be set separately for the 5' and 3' ends, and fo
 
 ### Damage estimation
 
-Damage estimation is run on the deduplicated BAM file of each library, with the tool selected with `--damagecalculation_tool` (`damageprofiler`, the default, or `mapdamage`). It can be skipped with `--skip_damagecalculation`.
+Damage estimation is run on the deduplicated BAM file of each library, with the tool selected with `--damagecalculation_tool` (`damageprofiler`, the default, `damageprofiler-rs` or `mapdamage`). It can be skipped with `--skip_damagecalculation`.
 
 #### DamageProfiler
 
@@ -927,6 +927,27 @@ Damage estimation is run on the deduplicated BAM file of each library, with the 
 </details>
 
 [DamageProfiler](https://github.com/Integrative-Transcriptomics/DamageProfiler) is a tool which calculates a variety of standard 'aDNA' metrics from a BAM file. The primary plots here are the misincorporation and length distribution plots. Ancient DNA undergoes depurination and hydrolysis, causing fragmentation of molecules into gradually shorter fragments, and cytosine to thymine deamination damage, that occur on the subsequent single-stranded overhangs at the ends of molecules.
+
+#### damageprofiler-rs
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `authentication/damageprofiler-rs/`
+  - `stats/`
+    - `<sample_id>_<library_id>_<reference_id>/`: one directory per library and reference, containing the results of `damageprofiler-rs profile`.
+      - `report.html`: report with all plots, in one file.
+      - `damageprofiler-rs.json`: settings, read counts and the damage at both ends.
+      - `frequencies.tsv`, `counts.tsv`: frequencies and counts of each substitution by position from both ends of the molecules.
+      - `lengths.tsv`, `edit_distance.tsv`, `identity.tsv`, `composition.tsv`: fragment lengths, edit distances, identities to the reference and base composition.
+      - `strata.tsv`: number of reads in each group of reads.
+      - `plots/*.svg`: plots of the damage, fragment lengths, edit distances and identities.
+
+</details>
+
+With `--damagecalculation_tool damageprofiler-rs`, the `profile` command of [damageprofiler-rs](https://github.com/apeltzer/damageprofiler-rs) is run. It uses the `strandedness` and `damage_treatment` of each library in the samplesheet to decide which substitutions show damage: C to T at both ends for single-stranded libraries, and only positions that can still be damaged after UDG treatment. The two reads of an unmerged pair are counted as the two ends of one molecule. The numbers can therefore differ from those of `damageprofiler`.
+
+> ⚠️ These results are not shown in the MultiQC report yet.
 
 #### mapDamage2
 

@@ -5,6 +5,7 @@
 include { addNewMetaFromAttributes           } from '../../subworkflows/local/utils_nfcore_eager_pipeline/main'
 
 include { DAMAGEPROFILER                     } from '../../modules/nf-core/damageprofiler/main'
+include { DAMAGEPROFILERRS_PROFILE           } from '../../modules/nf-core/damageprofilerrs/profile/main'
 include { MAPDAMAGE2 as CALCULATE_MAPDAMAGE2 } from '../../modules/nf-core/mapdamage2/main'
 
 workflow CALCULATE_DAMAGE {
@@ -35,8 +36,10 @@ workflow CALCULATE_DAMAGE {
             .multiMap{
                 ignore_me, meta, bam, bai, meta2, fasta_, fasta_fai_ ->
                 bam: [ meta, bam ]
+                bam_bai: [ meta, bam, bai ]
                 fasta: fasta_
                 fasta_fai: fasta_fai_
+                reference: [ meta2, fasta_, fasta_fai_ ]
             }
     // Calculate damage
     if ( params.damagecalculation_tool == 'damageprofiler' ) {
@@ -47,6 +50,17 @@ workflow CALCULATE_DAMAGE {
                 []
             )
             ch_multiqc_files  = ch_multiqc_files.mix( DAMAGEPROFILER.out.results )
+    } else if ( params.damagecalculation_tool == 'damageprofiler-rs' ) {
+        DAMAGEPROFILERRS_PROFILE(
+                ch_damagetool_input.bam_bai,
+                ch_damagetool_input.reference,
+                [], // regions
+                [], // mask_bed
+                []  // references_file
+            )
+
+        // MultiQC up to 1.35 does not read this file and ignores it
+        ch_multiqc_files = ch_multiqc_files.mix( DAMAGEPROFILERRS_PROFILE.out.json )
     } else if ( params.damagecalculation_tool == 'mapdamage' ) {
         CALCULATE_MAPDAMAGE2 ( ch_damagetool_input.bam, ch_damagetool_input.fasta )
 
